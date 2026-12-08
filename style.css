@@ -31,7 +31,7 @@ a { color: var(--akzent); }
   border-bottom: 1px solid var(--linie);
 }
 .kopf .breite { display: flex; align-items: center; gap: 24px; height: 64px; }
-.marke { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--text); font-size: 15px; }
+.marke { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--text); font-size: 26px; /* 15 px + 75 % */ }
 .marke span { color: var(--akzent); }
 .kopf nav { margin-left: auto; display: flex; gap: 22px; }
 .kopf nav a { color: var(--leise); text-decoration: none; font-size: 15px; }
@@ -209,6 +209,10 @@ a { color: var(--akzent); }
 @media (max-width: 720px) {
   .kopf nav { gap: 14px; }
   .kopf nav a.nur-gross { display: none; }
+  /* Handy: Schriftzug in eigener Zeile, Menü darunter */
+  .kopf .breite { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 2px; }
+  .marke { font-size: 21px; white-space: nowrap; }
+  .kopf nav { margin-left: 0; }
   .held { grid-template-columns: 1fr; padding-top: 44px; }
   .raster { grid-template-columns: 1fr; }
   .fuss .breite { grid-template-columns: 1fr; }
