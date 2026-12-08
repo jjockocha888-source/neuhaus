@@ -31,6 +31,7 @@ function karteBauen(p) {
           ${fassungBauen("Windows-Programm (Standalone)", p.standalone)}
           ${fassungBauen("Android-App", p.android)}
         </div>
+        ${midiBauen(p)}
       </div>
     </article>`;
 }
@@ -48,6 +49,20 @@ function bundleBauen(p) {
         <span class="bundle-preis">${euro(p.bundlePreis)}</span>
         <span class="preis-hinweis">geplanter Preis</span>
       </div>
+    </div>`;
+}
+
+// MIDI: was VST3, Windows-Programm und Android-App per MIDI können (nur vorhandene Einträge)
+function midiBauen(p) {
+  if (!p.midi) return "";
+  const zeilen = [["vst3", "VST3-Plug-in"], ["standalone", "Windows-Programm"], ["android", "Android-App"]]
+    .filter(([k]) => p.midi[k])
+    .map(([k, titel]) => `<div class="midi-zeile"><span class="midi-name">${titel}</span><span class="midi-text">${p.midi[k]}</span></div>`);
+  if (!zeilen.length) return "";
+  return `
+    <div class="midi">
+      <div class="hoerproben-titel">MIDI-Verbindung</div>
+      ${zeilen.join("")}
     </div>`;
 }
 

@@ -123,6 +123,11 @@ a { color: var(--akzent); }
 .fassungen { margin-top: 14px; border-top: 1px dashed var(--linie); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
 .fassung { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
 .fassung-name { color: var(--leise); }
+.midi { margin-top: 14px; border-top: 1px dashed var(--linie); padding-top: 12px; display: flex; flex-direction: column; gap: 7px; }
+.midi-zeile { display: grid; grid-template-columns: 128px 1fr; gap: 10px; font-size: 14px; line-height: 1.4; }
+.midi-name { color: var(--leise); }
+.midi-text { color: var(--text); }
+@media (max-width: 520px) { .midi-zeile { grid-template-columns: 1fr; gap: 2px; } }
 
 /* ---------- Abschnitte ---------- */
 .abschnitt { padding: 56px 0; border-top: 1px solid var(--linie); }

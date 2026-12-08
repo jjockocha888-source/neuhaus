@@ -27,6 +27,8 @@ const EINSTELLUNGEN = {
 //   standalone / android: "bald"    = gibt es schon, Download folgt bald (noch kein Knopf)
 //                         "geplant" = noch nicht gebaut, Knopf zeigt „bald verfügbar“
 //                         später Dateiname im Ordner "downloads" = Download-Knopf wird aktiv
+//   midi: was die Fassungen per MIDI können { vst3, standalone, android } – nur eintragen, was es wirklich gibt
+//         (fehlt ein Eintrag, erscheint dazu keine Zeile; Master Plug ist ein Effekt ohne MIDI)
 const PRODUKTE = [
   {
     name: "Neuhaus Stahlwerk",
@@ -58,6 +60,9 @@ const PRODUKTE = [
     bundlePreis: 59,
     demo: "Neuhaus_Stahlwerk_Demo.zip",
     anleitung: "anleitungen/Neuhaus_Stahlwerk_Anleitung.pdf",
+    midi: {
+      vst3: "MIDI-Eingang: spielbar aus der Musiksoftware oder mit dem MIDI-Keyboard",
+    },
     standalone: "geplant",
     android: "geplant",
   },
@@ -90,6 +95,9 @@ const PRODUKTE = [
     bundlePreis: 69,
     demo: "Neuhaus_Drum_Machine_Demo.zip",
     anleitung: "anleitungen/Neuhaus_Drum_Machine_Anleitung.pdf",
+    midi: {
+      vst3: "MIDI-Eingang: Noten 36–51 spielen die 16 Spuren",
+    },
     standalone: "geplant",
     android: "geplant",
   },
@@ -123,6 +131,11 @@ const PRODUKTE = [
     bundlePreis: 79,
     demo: "Neuhaus_UKW_Sampler_Demo.zip",
     anleitung: "anleitungen/Neuhaus_UKW_Sampler_Anleitung.pdf",
+    midi: {
+      vst3: "MIDI rein und raus: empfängt Noten und sendet die Noten seiner Sequenzer (Schalter MIDI-Ausgabe)",
+      standalone: "MIDI-Keyboard anschließen; sendet seine Sequenzer-Noten an andere Neuhaus-Programme, z. B. Vakuum Synthesizer oder Drone Voice Synth (über ein virtuelles MIDI-Kabel)",
+      android: "spielbar mit einem USB-MIDI-Keyboard",
+    },
     standalone: "bald",
     android: "bald",
   },
@@ -156,6 +169,9 @@ const PRODUKTE = [
     bundlePreis: 59,
     demo: "Neuhaus_Vakuum_Voice_Synthesizer_Demo.zip",
     anleitung: "anleitungen/Neuhaus_Vakuum_Voice_Synthesizer_Anleitung.pdf",
+    midi: {
+      vst3: "MIDI-Eingang: singt und spricht die Noten aus der Musiksoftware oder vom MIDI-Keyboard",
+    },
     standalone: "geplant",
     android: "geplant",
   },
@@ -189,6 +205,11 @@ const PRODUKTE = [
     bundlePreis: 49,
     demo: "Neuhaus_Vakuum_Synthesizer_Demo.zip",
     anleitung: "anleitungen/Neuhaus_Vakuum_Synthesizer_Anleitung.pdf",
+    midi: {
+      vst3: "MIDI-Eingang: spielbar aus der Musiksoftware oder mit dem MIDI-Keyboard",
+      standalone: "empfängt MIDI vom Keyboard oder von UKW Sampler und Drone Voice Synth (über ein virtuelles MIDI-Kabel)",
+      android: "spielbar mit einem USB-MIDI-Keyboard",
+    },
     standalone: "bald",
     android: "bald",
   },
@@ -222,6 +243,10 @@ const PRODUKTE = [
     bundlePreis: 49,
     demo: "Neuhaus_Drone_Voice_Synth_Demo.zip",
     anleitung: "anleitungen/Neuhaus_Drone_Voice_Synth_Anleitung.pdf",
+    midi: {
+      vst3: "MIDI In, Out und Thru: empfängt Noten und gibt MIDI an andere Instrumente weiter",
+      standalone: "MIDI-Keyboard anschließen; sendet MIDI an andere Neuhaus-Programme, z. B. Vakuum Synthesizer oder UKW Sampler (über ein virtuelles MIDI-Kabel)",
+    },
     standalone: "bald",
     android: "geplant",
   },
@@ -255,6 +280,9 @@ const PRODUKTE = [
     bundlePreis: 59,
     demo: "FM_Master_Plug_Demo.zip",
     anleitung: "anleitungen/FM_Master_Plug_Anleitung.pdf",
+    midi: {
+      vst3: "MIDI-Eingang mit voller Steuerung über CC und Programmwechsel",
+    },
     standalone: "geplant",
     android: "geplant",
   },
