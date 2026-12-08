@@ -18,6 +18,7 @@ const EINSTELLUNGEN = {
 };
 
 // Jedes Plug-in ist ein Block { ... }.
+//   id:    kurzer Name für die Adresse der eigenen Seite (produkt.html?id=...) – nicht mehr ändern, sonst gehen Links kaputt
 //   preis: Zahl in Euro (ohne €-Zeichen) – nur das VST3-Plug-in
 //   bundlePreis: Zahl in Euro für das Bundle (VST3 + Windows-Programm + Android-App)
 //   demo:  Dateiname im Ordner "downloads" (z. B. "Neuhaus_Stahlwerk_Demo.zip").
@@ -31,6 +32,7 @@ const EINSTELLUNGEN = {
 //         (fehlt ein Eintrag, erscheint dazu keine Zeile; Master Plug ist ein Effekt ohne MIDI)
 const PRODUKTE = [
   {
+    id: "stahlwerk",
     name: "Neuhaus Stahlwerk",
     art: "Instrument",
     bild: "bilder/neuhaus-stahlwerk.png",
@@ -67,6 +69,7 @@ const PRODUKTE = [
     android: "geplant",
   },
   {
+    id: "drum-machine",
     name: "Neuhaus Drum Machine",
     art: "Instrument",
     bild: "bilder/neuhaus-drum-machine.png?v=2",
@@ -102,6 +105,7 @@ const PRODUKTE = [
     android: "geplant",
   },
   {
+    id: "ukw-sampler",
     name: "Neuhaus UKW Sampler",
     art: "Instrument + Programm",
     bild: "bilder/neuhaus-ukw-sampler.png",
@@ -140,6 +144,7 @@ const PRODUKTE = [
     android: "bald",
   },
   {
+    id: "vakuum-voice",
     name: "Neuhaus Vakuum Voice Synthesizer",
     art: "Instrument",
     bild: "bilder/neuhaus-vakuum-voice.png",
@@ -176,6 +181,7 @@ const PRODUKTE = [
     android: "geplant",
   },
   {
+    id: "vakuum-synthesizer",
     name: "Neuhaus Vakuum Synthesizer",
     art: "Instrument + Programm",
     bild: "bilder/neuhaus-vakuum-synthesizer.png",
@@ -214,6 +220,7 @@ const PRODUKTE = [
     android: "bald",
   },
   {
+    id: "drone-voice-synth",
     name: "Neuhaus Drone Voice Synth",
     art: "Instrument + Programm",
     bild: "bilder/neuhaus-drone-voice-synth.png",
@@ -251,6 +258,7 @@ const PRODUKTE = [
     android: "geplant",
   },
   {
+    id: "fm-master-plug",
     name: "FM Master Plug",
     art: "Instrument",
     bild: "bilder/fm-master-plug.png",
@@ -287,6 +295,7 @@ const PRODUKTE = [
     android: "geplant",
   },
   {
+    id: "master-plug",
     name: "Neuhaus Master Plug",
     art: "Effekt",
     bild: "bilder/neuhaus-master-plug.png",

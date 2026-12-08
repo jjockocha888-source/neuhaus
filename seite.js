@@ -1,23 +1,48 @@
-// Baut die Produktkarten aus produkte.js. Hier musst du normalerweise nichts ändern.
+// Baut die Startseite (kleine Vorschauen) und die Instrument-Seiten (produkt.html?id=...) aus produkte.js.
+// Hier musst du normalerweise nichts ändern.
 
 function euro(zahl) {
   return zahl.toLocaleString("de-DE", { minimumFractionDigits: 0 }) + " €";
 }
 
-function karteBauen(p) {
+function seiteVon(p) {
+  return "produkt.html?id=" + encodeURIComponent(p.id);
+}
+
+// ------------------------------------------------------------ Startseite: kleine, anklickbare Vorschau
+const VORSCHAU_PUNKTE = 3; // so viele Stichpunkte zeigt die Vorschau
+
+function vorschauBauen(p) {
+  return `
+    <a class="vorschau" href="${seiteVon(p)}" aria-label="${p.name} ansehen">
+      <img class="vorschau-bild" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy">
+      <div class="vorschau-inhalt">
+        <div class="art">${p.art}</div>
+        <h3>${p.name}</h3>
+        <p class="kurz">${p.kurz}</p>
+        <ul>${p.punkte.slice(0, VORSCHAU_PUNKTE).map((x) => `<li>${x}</li>`).join("")}</ul>
+        <div class="vorschau-fuss">
+          <span><span class="vorschau-preis">${euro(p.preis)}</span> <span class="preis-hinweis">geplant</span></span>
+          <span class="vorschau-mehr">Ansehen →</span>
+        </div>
+      </div>
+    </a>`;
+}
+
+// ------------------------------------------------------------ Instrument-Seite: alles zu einem Instrument
+function produktSeiteBauen(p) {
   const demoKnopf = p.demo
     ? `<a class="knopf haupt" href="downloads/${encodeURI(p.demo)}" download>Demo kostenlos laden</a>`
     : `<span class="knopf haupt" aria-disabled="true" title="Die Demo-Fassung wird gerade vorbereitet">Demo folgt bald</span>`;
 
   return `
-    <article class="karte">
-      <img class="bild" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy">
-      <div class="inhalt">
+    <a class="zurueck" href="index.html#plugins">← Alle Instrumente</a>
+    <div class="produkt-oben">
+      <img class="bild produkt-bild" src="${p.bild}" alt="Oberfläche von ${p.name}">
+      <div class="tafel produkt-kasse">
         <div class="art">${p.art}</div>
-        <h3>${p.name}</h3>
+        <h1>${p.name}</h1>
         <p class="kurz">${p.kurz}</p>
-        <ul class="eigenschaften">${p.punkte.map((x) => `<li>${x}</li>`).join("")}</ul>
-        ${hoerprobenBauen(p)}
         <div class="preiszeile">
           <span class="preis">${euro(p.preis)}</span>
           <span class="preis-hinweis"><b>VST3-Plug-in</b> · ${EINSTELLUNGEN.preisHinweis}</span>
@@ -31,9 +56,18 @@ function karteBauen(p) {
           ${fassungBauen("Windows-Programm (Standalone)", p.standalone)}
           ${fassungBauen("Android-App", p.android)}
         </div>
+      </div>
+    </div>
+    <div class="produkt-unten">
+      <div class="tafel">
+        <div class="hoerproben-titel">Eigenschaften</div>
+        <ul class="eigenschaften">${p.punkte.map((x) => `<li>${x}</li>`).join("")}</ul>
+      </div>
+      <div class="tafel">
+        ${hoerprobenBauen(p)}
         ${midiBauen(p)}
       </div>
-    </article>`;
+    </div>`;
 }
 
 // Bundle: VST3 + Windows-Programm + Android-App zu einem eigenen (höheren) Preis, noch ohne Kauf-Knopf
@@ -94,33 +128,56 @@ function fassungBauen(titel, wert) {
     <span class="knopf klein" aria-disabled="true">${hinweis}</span></div>`;
 }
 
-document.getElementById("produkte").innerHTML = PRODUKTE.map(karteBauen).join("");
-document.getElementById("anzahl").textContent = PRODUKTE.length;
+// ------------------------------------------------------------ welche Seite ist offen?
+const startRaster = document.getElementById("produkte");
+if (startRaster) {
+  startRaster.innerHTML = PRODUKTE.map(vorschauBauen).join("");
+  document.getElementById("anzahl").textContent = PRODUKTE.length;
+}
+
+const produktBereich = document.getElementById("produkt");
+if (produktBereich) {
+  const id = new URLSearchParams(location.search).get("id");
+  const p = PRODUKTE.find((x) => x.id === id);
+  if (p) {
+    document.title = p.name + " – Neuhaus Instruments";
+    const beschreibung = document.querySelector('meta[name="description"]');
+    if (beschreibung) beschreibung.content = p.name + ": " + p.kurz + " Demo kostenlos.";
+    produktBereich.innerHTML = produktSeiteBauen(p);
+    document.getElementById("weitere").innerHTML = PRODUKTE.filter((x) => x !== p).map(vorschauBauen).join("");
+  } else {
+    produktBereich.innerHTML = `<a class="zurueck" href="index.html#plugins">← Alle Instrumente</a>
+      <h1>Dieses Instrument gibt es hier nicht.</h1>`;
+    document.getElementById("weitere").innerHTML = PRODUKTE.map(vorschauBauen).join("");
+  }
+}
 
 // Spenden-Knopf: mit Link → öffnet die Spendenseite, ohne Link → kurzer Hinweis
 const spendenKnopf = document.getElementById("spenden-knopf");
-if (EINSTELLUNGEN.spendenLink) {
+if (spendenKnopf && EINSTELLUNGEN.spendenLink) {
   spendenKnopf.href = EINSTELLUNGEN.spendenLink;
   spendenKnopf.target = "_blank";
   spendenKnopf.rel = "noopener";
-} else {
+} else if (spendenKnopf) {
   spendenKnopf.addEventListener("click", (e) => {
     e.preventDefault();
     document.getElementById("spende-notiz").style.display = "block";
   });
 }
 
-// Klick auf ein Bild zeigt es groß
+// Klick auf das große Bild der Instrument-Seite zeigt es groß
 const gross = document.getElementById("gross");
-document.addEventListener("click", (e) => {
-  if (e.target.classList.contains("bild")) {
-    gross.querySelector("img").src = e.target.src;
-    gross.classList.add("offen");
-  } else if (e.target.closest("#gross")) {
-    gross.classList.remove("offen");
-  }
-});
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") gross.classList.remove("offen"); });
+if (gross) {
+  document.addEventListener("click", (e) => {
+    if (e.target.classList.contains("bild")) {
+      gross.querySelector("img").src = e.target.src;
+      gross.classList.add("offen");
+    } else if (e.target.closest("#gross")) {
+      gross.classList.remove("offen");
+    }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") gross.classList.remove("offen"); });
+}
 
 // Hörproben abspielen: immer nur eine gleichzeitig, zweiter Klick hält an
 const spieler = new Audio();
@@ -152,4 +209,5 @@ spieler.addEventListener("timeupdate", () => {
 });
 spieler.addEventListener("ended", probeStop);
 
-document.getElementById("jahr").textContent = new Date().getFullYear();
+const jahr = document.getElementById("jahr");
+if (jahr) jahr.textContent = new Date().getFullYear();

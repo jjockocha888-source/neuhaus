@@ -49,7 +49,7 @@ a { color: var(--akzent); }
 .vst-logo { width: 104px; height: auto; display: block; }
 
 /* ---------- Produktkarten ---------- */
-.raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 26px; padding-bottom: 40px; }
+.raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; padding-bottom: 40px; }
 .karte {
   background: var(--flaeche);
   border: 1px solid var(--linie);
@@ -128,6 +128,50 @@ a { color: var(--akzent); }
 .midi-name { color: var(--leise); }
 .midi-text { color: var(--text); }
 @media (max-width: 520px) { .midi-zeile { grid-template-columns: 1fr; gap: 2px; } }
+
+/* ---------- Startseite: kleine, anklickbare Vorschauen ---------- */
+.vorschau {
+  display: flex; flex-direction: column; text-decoration: none; color: var(--text);
+  background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); overflow: hidden;
+  transition: transform .2s, border-color .2s;
+}
+.vorschau:hover, .vorschau:focus-visible { transform: translateY(-3px); border-color: var(--akzent-dunkel); outline: none; }
+.vorschau-bild { aspect-ratio: 16 / 9; width: 100%; display: block; object-fit: contain; background: #0b0b0c; padding: 6px; border-bottom: 1px solid var(--linie); }
+.vorschau-inhalt { padding: 16px 16px 16px; display: flex; flex-direction: column; flex: 1;
+  background: var(--flaeche) url("bilder/hex-marmor.svg?v=2") repeat; background-size: 600px 600px; }
+.vorschau h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.25; }
+.vorschau .kurz { color: var(--leise); margin: 0 0 10px; font-size: 14px; line-height: 1.45; }
+.vorschau ul { margin: 0 0 14px; padding-left: 16px; font-size: 13px; line-height: 1.4; }
+.vorschau li { margin-bottom: 3px; }
+.vorschau li::marker { color: var(--akzent); }
+.vorschau-fuss { margin-top: auto; border-top: 1px solid var(--linie); padding-top: 10px;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.vorschau-preis { font-size: 20px; font-weight: 700; color: var(--akzent); }
+.vorschau-mehr { font-size: 14px; font-weight: 600; color: var(--akzent); white-space: nowrap; }
+.vorschau:hover .vorschau-mehr { text-decoration: underline; }
+
+/* ---------- Instrument-Seite (produkt.html) ---------- */
+.produkt-seite { padding: 28px 0 40px; }
+.zurueck { display: inline-block; margin-bottom: 18px; color: var(--leise); text-decoration: none; font-size: 15px; }
+.zurueck:hover { color: var(--text); }
+.tafel { background: var(--flaeche) url("bilder/hex-marmor.svg?v=2") repeat; background-size: 600px 600px;
+  border: 1px solid var(--linie); border-radius: var(--radius); padding: 22px; }
+.produkt-oben { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.produkt-bild { width: 100%; display: block; background: #0b0b0c; border: 1px solid var(--linie); border-radius: var(--radius);
+  padding: 10px; cursor: zoom-in; }
+.produkt-kasse h1 { margin: 0 0 8px; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; }
+.produkt-kasse .kurz { color: var(--leise); margin: 0 0 16px; }
+.produkt-kasse .preiszeile { margin-top: 0; }
+.produkt-unten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; margin-top: 22px; align-items: start; }
+.produkt-unten ul.eigenschaften { margin: 6px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.5; }
+.produkt-unten ul.eigenschaften li { margin-bottom: 5px; }
+.produkt-unten ul.eigenschaften li::marker { color: var(--akzent); }
+.produkt-unten .hoerproben { margin-bottom: 0; }
+.produkt-unten .midi { margin-top: 18px; }
+.weitere-titel { font-size: 22px; margin: 44px 0 16px; }
+@media (max-width: 900px) {
+  .produkt-oben, .produkt-unten { grid-template-columns: 1fr; }
+}
 
 /* ---------- Abschnitte ---------- */
 .abschnitt { padding: 56px 0; border-top: 1px solid var(--linie); }
