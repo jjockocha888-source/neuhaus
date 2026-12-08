@@ -1,0 +1,166 @@
+/* Neuhaus Instruments – Aussehen der Seite
+   Farben stehen ganz oben: hier lässt sich der ganze Look ändern. */
+:root {
+  --grund: #131315;        /* Hintergrund */
+  --flaeche: #1c1c1f;      /* Karten */
+  --linie: #2c2c31;        /* feine Linien */
+  --text: #ecebe8;         /* Haupttext */
+  --leise: #9d9b96;        /* Nebentext */
+  --akzent: #e3a23b;       /* Bernstein: Knöpfe, Preise */
+  --akzent-dunkel: #b97d1f;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  line-height: 1.55;
+}
+a { color: var(--akzent); }
+.breite { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Kopfzeile ---------- */
+.kopf {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(19, 19, 21, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linie);
+}
+.kopf .breite { display: flex; align-items: center; gap: 24px; height: 64px; }
+.marke { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--text); font-size: 15px; }
+.marke span { color: var(--akzent); }
+.kopf nav { margin-left: auto; display: flex; gap: 22px; }
+.kopf nav a { color: var(--leise); text-decoration: none; font-size: 15px; }
+.kopf nav a:hover { color: var(--text); }
+
+/* ---------- Begrüßung ---------- */
+.held { padding: 72px 0 40px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+.held h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -.01em; }
+.held h1 em { font-style: normal; color: var(--akzent); }
+.held p { color: var(--leise); font-size: 18px; max-width: 620px; margin: 0 0 26px; }
+.held .fakten { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { border: 1px solid var(--linie); border-radius: 99px; padding: 6px 14px; font-size: 14px; color: var(--leise); }
+
+/* Das VST-Logo: Steinberg verlangt mindestens ca. 20 mm Breite */
+.vst-logo { width: 104px; height: auto; display: block; }
+
+/* ---------- Produktkarten ---------- */
+.raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 26px; padding-bottom: 40px; }
+.karte {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform .2s, border-color .2s;
+}
+.karte:hover { transform: translateY(-3px); border-color: #3d3d44; }
+.karte .bild { aspect-ratio: 16 / 9; background: #0b0b0c; display: block; width: 100%; object-fit: contain; padding: 10px; border-bottom: 1px solid var(--linie); cursor: zoom-in; }
+.karte .inhalt { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1;
+  /* feine Sechseck-Marmorierung (3D), höchstens 30 % heller/dunkler als das Kartengrau */
+  background: var(--flaeche) url("bilder/hex-marmor.svg?v=2") repeat; background-size: 600px 600px; }
+.art { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--akzent); margin-bottom: 6px; }
+.karte h3 { margin: 0 0 8px; font-size: 22px; }
+.karte .kurz { color: var(--leise); margin: 0 0 14px; }
+.karte ul { margin: 0 0 20px; padding-left: 18px; font-size: 15px; }
+.karte li { margin-bottom: 4px; }
+.karte li::marker { color: var(--akzent); }
+
+.preiszeile { margin-top: auto; border-top: 1px solid var(--linie); padding-top: 16px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.preis { font-size: 28px; font-weight: 700; color: var(--akzent); }
+.preis-hinweis { font-size: 13px; color: var(--leise); }
+.preis-hinweis b { color: var(--text); font-weight: 600; }
+
+/* Bundle: VST3 + Windows-Programm + Android-App */
+.bundle { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 12px 14px; border: 1px solid #4a3b20; border-radius: 10px; background: rgba(227, 162, 59, .07); }
+.bundle-links { display: flex; flex-direction: column; gap: 2px; }
+.bundle-titel { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--akzent); font-weight: 700; }
+.bundle-inhalt { font-size: 14px; color: var(--text); }
+.bundle-rechts { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.bundle-preis { font-size: 22px; font-weight: 700; color: var(--akzent); }
+
+.knoepfe { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 15px;
+  text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit;
+}
+.knopf.haupt { background: var(--akzent); color: #1a1205; }
+.knopf.haupt:hover { background: #f0b552; }
+.knopf.neben { border-color: var(--linie); color: var(--text); background: transparent; }
+.knopf.neben:hover { border-color: var(--leise); }
+.knopf[aria-disabled="true"] { background: #2a2a2e; color: var(--leise); cursor: default; }
+.knopf.klein { padding: 6px 12px; font-size: 13px; font-weight: 600; border-radius: 8px; }
+
+/* Eigenschaften: etwas kompakter, weil es jetzt 10+ sind */
+.karte ul.eigenschaften { font-size: 14px; line-height: 1.45; }
+.karte ul.eigenschaften li { margin-bottom: 3px; }
+
+/* Hörproben */
+.hoerproben { margin: 0 0 20px; display: flex; flex-direction: column; gap: 6px; }
+.hoerproben-titel { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--leise); margin-bottom: 2px; }
+.probe {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  background: #232327; border: 1px solid var(--linie); border-radius: 9px;
+  padding: 8px 12px; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer;
+}
+.probe:hover { border-color: #46464e; }
+.probe-symbol { flex: none; width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent var(--akzent); }
+.probe.spielt .probe-symbol { width: 10px; height: 12px; border: 0; border-left: 3px solid var(--akzent); border-right: 3px solid var(--akzent); }
+.probe-text { flex: 1; }
+.probe-zeit { flex: none; font-size: 12px; color: var(--leise); font-variant-numeric: tabular-nums; }
+.probe-balken { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; }
+.probe-balken span { display: block; height: 100%; width: 0; background: var(--akzent); }
+
+/* Standalone- und Android-Fassung */
+.fassungen { margin-top: 14px; border-top: 1px dashed var(--linie); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.fassung { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+.fassung-name { color: var(--leise); }
+
+/* ---------- Abschnitte ---------- */
+.abschnitt { padding: 56px 0; border-top: 1px solid var(--linie); }
+.abschnitt h2 { font-size: 30px; margin: 0 0 14px; }
+.abschnitt p { color: var(--leise); max-width: 720px; }
+.spalten { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; margin-top: 24px; }
+.spalten h3 { margin: 0 0 6px; font-size: 17px; }
+.spalten p { margin: 0; font-size: 15px; }
+.spende { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  background: linear-gradient(120deg, #241c10, var(--flaeche)); border: 1px solid #3a2e19; border-radius: var(--radius); padding: 30px 32px; }
+.spende h2 { margin: 0 0 6px; }
+.spende p { margin: 0; }
+.spende-notiz { font-size: 14px; color: var(--leise); margin-top: 8px !important; display: none; }
+
+/* ---------- Fußzeile ---------- */
+.fuss { border-top: 1px solid var(--linie); padding: 36px 0 48px; color: var(--leise); font-size: 14px; }
+.fuss .breite { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: start; }
+.fuss nav { display: flex; gap: 18px; margin-bottom: 10px; }
+.fuss nav a { color: var(--text); }
+.fuss p { margin: 4px 0; }
+
+/* ---------- Großansicht der Bilder ---------- */
+.gross { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; padding: 24px; }
+.gross.offen { display: flex; }
+.gross img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+
+/* ---------- Rechtliche Seiten ---------- */
+.text-seite { max-width: 760px; padding: 56px 24px 72px; margin: 0 auto; }
+.text-seite h1 { margin-top: 0; }
+.text-seite h2 { margin-top: 32px; font-size: 20px; }
+.platzhalter { background: #3a2e19; color: #ffd796; padding: 1px 6px; border-radius: 4px; }
+.entwurf { border: 1px solid #6b4a14; background: #241c10; padding: 14px 18px; border-radius: 10px; color: #ffd796; }
+
+/* ---------- Handy ---------- */
+@media (max-width: 720px) {
+  .kopf nav { gap: 14px; }
+  .kopf nav a.nur-gross { display: none; }
+  .held { grid-template-columns: 1fr; padding-top: 44px; }
+  .raster { grid-template-columns: 1fr; }
+  .fuss .breite { grid-template-columns: 1fr; }
+}

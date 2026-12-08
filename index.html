@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neuhaus Instruments – Plug-ins für Windows</title>
+  <meta name="description" content="Eigene Synthesizer, Drum-Maschinen und Effekte als VST3-Plug-ins für Windows. Demos kostenlos zum Ausprobieren.">
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+
+  <header class="kopf">
+    <div class="breite">
+      <a class="marke" href="index.html">Neuhaus <span>Instruments</span></a>
+      <nav>
+        <a href="#plugins">Plug-ins</a>
+        <a href="#demos" class="nur-gross">Demos</a>
+        <a href="#unterstuetzen">Unterstützen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="breite">
+    <section class="held">
+      <div>
+        <h1>Eigene Klangwerkzeuge.<br><em>Zum Ausprobieren.</em></h1>
+        <p>Synthesizer, Drum-Maschinen und Effekte als VST®3-Plug-ins für Windows – entworfen in Deutschland, gebaut für die Arbeit im Studio. Jede Demo kannst du kostenlos laden.</p>
+        <div class="fakten">
+          <span class="chip"><span id="anzahl">8</span> Plug-ins</span>
+          <span class="chip">Windows 10 / 11 · 64 Bit</span>
+          <span class="chip">Demos kostenlos</span>
+        </div>
+      </div>
+      <img class="vst-logo" src="bilder/vst-compatible-logo.png" alt="VST Compatible – VST is a registered trademark of Steinberg Media Technologies GmbH">
+    </section>
+
+    <section id="plugins">
+      <div class="raster" id="produkte">
+        <!-- Die Karten werden aus produkte.js gebaut -->
+      </div>
+    </section>
+
+    <section class="abschnitt" id="demos">
+      <h2>So funktionieren die Demos</h2>
+      <p>Die Vollversionen sind noch nicht erhältlich. Die Preise auf den Karten sind die geplanten Preise. Bis dahin kannst du jede Demo kostenlos laden und ausprobieren. Die Demo kann alles wie die Vollversion – nur wird nichts gespeichert, und nach 2 Minuten kommt alle 10 Sekunden ein kurzes Rauschen.</p>
+      <div class="spalten">
+        <div>
+          <h3>1 · Laden</h3>
+          <p>Demo laden und die ZIP-Datei entpacken.</p>
+        </div>
+        <div>
+          <h3>2 · Installieren</h3>
+          <p>Den Ordner mit der Endung <code>.vst3</code> nach <code>C:\Program Files\Common Files\VST3</code> kopieren.</p>
+        </div>
+        <div>
+          <h3>3 · Spielen</h3>
+          <p>Deine Musiksoftware neu starten oder nach neuen Plug-ins suchen lassen. Einige Plug-ins laufen zusätzlich als eigenes Programm.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt" id="unterstuetzen">
+      <div class="spende">
+        <div>
+          <h2>Gefallen dir die Plug-ins?</h2>
+          <p>Mit einer kleinen Spende hilfst du, dass neue Plug-ins und Updates entstehen.</p>
+          <p class="spende-notiz" id="spende-notiz">Spenden ist bald möglich – danke fürs Interesse!</p>
+        </div>
+        <a class="knopf haupt" id="spenden-knopf" href="#unterstuetzen">♥ Spenden</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <div class="breite">
+      <img class="vst-logo" src="bilder/vst-compatible-logo.png" alt="VST Compatible – VST is a registered trademark of Steinberg Media Technologies GmbH">
+      <div>
+        <nav>
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </nav>
+        <p>© <span id="jahr"></span> Neuhaus Instruments. Unabhängige, eigene Entwicklungen.</p>
+        <p>VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
+        <p>Windows ist eine Marke der Microsoft Corporation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="gross" id="gross"><img alt="Großansicht"></div>
+
+  <script src="produkte.js?v=6"></script>
+  <script src="seite.js?v=5"></script>
+</body>
+</html>

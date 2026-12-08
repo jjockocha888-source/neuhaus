@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <!-- Hintergrund der Karten: Sechsecke als kleine 3D-Würfel, darüber feine Marmor-Adern.
+       Alle Farben liegen zwischen #141416 und #232326, also höchstens 30 % dunkler bzw. heller
+       als das Kartengrau #1c1c1f. -->
+  <defs>
+    <!-- ein Sechseck (Spitze oben, Seite 12) aus drei Flächen: oben hell, links mittel, rechts dunkel -->
+    <g id="w">
+      <path d="M0 0 L-10.392 -6 L0 -12 L10.392 -6 Z" fill="#212124"/>
+      <path d="M0 0 L-10.392 -6 L-10.392 6 L0 12 Z" fill="#1c1c1f"/>
+      <path d="M0 0 L10.392 -6 L10.392 6 L0 12 Z" fill="#18181a"/>
+      <path d="M0 -12 L10.392 -6 L10.392 6 L0 12 L-10.392 6 L-10.392 -6 Z" fill="none" stroke="#141416" stroke-width=".6"/>
+    </g>
+    <pattern id="hex" width="20.785" height="36" patternUnits="userSpaceOnUse">
+      <use href="#w" x="10.392" y="12"/>
+      <use href="#w" x="0" y="30"/>
+      <use href="#w" x="20.785" y="30"/>
+      <use href="#w" x="0" y="-6"/>
+      <use href="#w" x="20.785" y="-6"/>
+      <use href="#w" x="10.392" y="48"/>
+    </pattern>
+    <!-- dunkle Adern -->
+    <filter id="dunkel" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="turbulence" baseFrequency="0.0045 0.011" numOctaves="4" seed="11" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.078  0 0 0 0 0.078  0 0 0 0 0.086  -3 0 0 0 0.75"/>
+    </filter>
+    <!-- helle Schlieren -->
+    <filter id="hell" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.003" numOctaves="3" seed="4" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.137  0 0 0 0 0.137  0 0 0 0 0.149  0 2.6 0 0 -1.25"/>
+    </filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#hex)"/>
+  <rect width="600" height="600" filter="url(#hell)" opacity=".7"/>
+  <rect width="600" height="600" filter="url(#dunkel)" opacity=".8"/>
+</svg>
