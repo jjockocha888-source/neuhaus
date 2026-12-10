@@ -15,7 +15,7 @@ const VORSCHAU_PUNKTE = 3; // so viele Stichpunkte zeigt die Vorschau
 function vorschauBauen(p) {
   return `
     <a class="vorschau" href="${seiteVon(p)}" aria-label="${p.name} ansehen">
-      <img class="vorschau-bild" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy">
+      <img class="vorschau-bild" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy" decoding="async">
       <div class="vorschau-inhalt">
         <div class="art">${p.art}</div>
         <h3>${p.name}</h3>
@@ -38,7 +38,7 @@ function produktSeiteBauen(p) {
   return `
     <a class="zurueck" href="index.html#plugins">← Alle Instrumente</a>
     <div class="produkt-oben">
-      <img class="bild produkt-bild" src="${p.bild}" alt="Oberfläche von ${p.name}">
+      <img class="bild produkt-bild" src="${p.bild}" alt="Oberfläche von ${p.name}" fetchpriority="high" decoding="async">
       <div class="tafel produkt-kasse">
         <div class="art">${p.art}</div>
         <h1>${p.name}</h1>

@@ -35,7 +35,7 @@ const PRODUKTE = [
     id: "stahlwerk",
     name: "Neuhaus Stahlwerk",
     art: "Instrument",
-    bild: "bilder/neuhaus-stahlwerk.png",
+    bild: "bilder/neuhaus-stahlwerk.webp",
     kurz: "Analoger Synthesizer mit bissigem Filter – zweistimmig, einstimmig oder achtstimmig.",
     punkte: [
       "2 Oszillatoren mit je 4 Wellenformen und analogem Driften",
@@ -72,7 +72,7 @@ const PRODUKTE = [
     id: "drum-machine",
     name: "Neuhaus Drum Machine",
     art: "Instrument",
-    bild: "bilder/neuhaus-drum-machine.png?v=2",
+    bild: "bilder/neuhaus-drum-machine.webp",
     kurz: "Drum-Synthesizer mit 16 Spuren und Step-Sequenzer – alle Klänge werden berechnet, keine Samples.",
     punkte: [
       "16 Spuren, 27 Klangerzeuger: analog, FM, physikalische Modelle, Grundbausteine und Eingang",
@@ -108,7 +108,7 @@ const PRODUKTE = [
     id: "ukw-sampler",
     name: "Neuhaus UKW Sampler",
     art: "Instrument + Programm",
-    bild: "bilder/neuhaus-ukw-sampler.png",
+    bild: "bilder/neuhaus-ukw-sampler.webp",
     kurz: "Sampler-Station mit künstlichem Radio. Das Radio ist komplett berechnet und empfängt keine echten Sender.",
     punkte: [
       "Künstliches Radio: 99 Bänder mit je 22 erfundenen Sendern und 12 Sendungsarten – keine echten Sender",
@@ -147,7 +147,7 @@ const PRODUKTE = [
     id: "vakuum-voice",
     name: "Neuhaus Vakuum Voice Synthesizer",
     art: "Instrument",
-    bild: "bilder/neuhaus-vakuum-voice.png",
+    bild: "bilder/neuhaus-vakuum-voice.webp",
     kurz: "Sprechender und singender Synthesizer – Englisch, Deutsch und Russisch.",
     punkte: [
       "Spricht und singt Englisch, Deutsch und Russisch",
@@ -184,7 +184,7 @@ const PRODUKTE = [
     id: "vakuum-synthesizer",
     name: "Neuhaus Vakuum Synthesizer",
     art: "Instrument + Programm",
-    bild: "bilder/neuhaus-vakuum-synthesizer.png",
+    bild: "bilder/neuhaus-vakuum-synthesizer.webp",
     kurz: "Einstimmiger Synthesizer mit nachgebildeter Hochspannungs-Gasentladung.",
     punkte: [
       "Modell einer Gasentladungsröhre: Zünden, Fehlzündung, Lichtbogen, Knistern",
@@ -223,7 +223,7 @@ const PRODUKTE = [
     id: "drone-voice-synth",
     name: "Neuhaus Drone Voice Synth",
     art: "Instrument + Programm",
-    bild: "bilder/neuhaus-drone-voice-synth.png",
+    bild: "bilder/neuhaus-drone-voice-synth.webp",
     kurz: "Experimenteller Stereo-Drone-Synthesizer für Flächen und Klanglandschaften.",
     punkte: [
       "Klingt sofort, ganz ohne Noten",
@@ -261,7 +261,7 @@ const PRODUKTE = [
     id: "fm-master-plug",
     name: "FM Master Plug",
     art: "Instrument",
-    bild: "bilder/fm-master-plug.png",
+    bild: "bilder/fm-master-plug.webp",
     kurz: "6-Operator-FM-Synthesizer und FM-Drum-Maschinen in einem Gerät.",
     punkte: [
       "6-Operator-FM mit 32 Algorithmen",
@@ -298,7 +298,7 @@ const PRODUKTE = [
     id: "master-plug",
     name: "Neuhaus Master Plug",
     art: "Effekt",
-    bild: "bilder/neuhaus-master-plug.png",
+    bild: "bilder/neuhaus-master-plug.webp",
     kurz: "Drive, Filter, Delay und Modulation in einem Effekt.",
     punkte: [
       "Sättigung: Röhre, Germanium oder Op-Amp",
