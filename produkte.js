@@ -19,10 +19,11 @@ const EINSTELLUNGEN = {
 
 // Jedes Plug-in ist ein Block { ... }.
 //   id:    kurzer Name für die Adresse der eigenen Seite (produkt.html?id=...) – nicht mehr ändern, sonst gehen Links kaputt
-//   preis: Zahl in Euro (ohne €-Zeichen) – nur das VST3-Plug-in
+//   preis: Zahl in Euro (ohne €-Zeichen) – nur das VST3-Plug-in; null = „Preis folgt“
 //   bundlePreis: Zahl in Euro für das Bundle (VST3 + Windows-Programm + Android-App)
 //   demo:  Dateiname im Ordner "downloads" (z. B. "Neuhaus_Stahlwerk_Demo.zip").
 //          Leer lassen ("") = Knopf zeigt „Demo folgt bald“.
+//   anleitung: PDF im Ordner "anleitungen"; leer lassen ("") = „Anleitung folgt bald“
 //   punkte:     die Eigenschaften (Liste, beliebig viele)
 //   hoerproben: je { titel, datei } – MP3 im Ordner "hoerproben"
 //   standalone / android: "bald"    = gibt es schon, Download folgt bald (noch kein Knopf)
@@ -327,5 +328,35 @@ const PRODUKTE = [
     anleitung: "anleitungen/Neuhaus_Master_Plug_Anleitung.pdf",
     standalone: "geplant",
     android: "geplant",
+  },
+  {
+    id: "mixer",
+    name: "Neuhaus Mixer",
+    art: "MIDI-Mischpult + Programm",
+    bild: "bilder/neuhaus-mixer.webp",
+    kurz: "MIDI-Mischpult, Taktgeber und Router für die acht Neuhaus-Instrumente. Jedes Instrument spielt seinen Ton selbst, der Mixer steuert.",
+    punkte: [
+      "8 Kanalzüge mit Pan, Filter, FX und Lautstärke, dazu Stumm und Solo",
+      "Gemeinsamer Takt: Start, Stopp, Fortsetzen, Tempo und TAP für alle Instrumente",
+      "MIDI-Router: Keyboards frei auf Instrumente verteilen, auch mehrere zugleich",
+      "MIDI-Learn: eigene Regler per Antippen zuordnen",
+      "FX-Seite mit 4 Plätzen je Instrument",
+      "8 Szenen-Plätze; Projekte speichern, laden, importieren und exportieren",
+      "Folgt auf Wunsch einer externen MIDI-Clock",
+      "Clock-Ausgleich von 0 bis 50 ms je Instrument",
+      "PANIK-Taste beendet hängende Noten sofort",
+      "Bedienung im Quer- und Hochformat",
+    ],
+    hoerproben: [],
+    preis: null,
+    demo: "",
+    anleitung: "",
+    midi: {
+      vst3: "gibt die Kanäle 1 bis 8 an die Musiksoftware aus und folgt deren Tempo",
+      standalone: "steuert die Neuhaus-Programme per MIDI (über ein virtuelles MIDI-Kabel)",
+      android: "steuert die Neuhaus-Apps direkt auf dem Gerät; Keyboards per USB oder Bluetooth",
+    },
+    standalone: "bald",
+    android: "bald",
   },
 ];
