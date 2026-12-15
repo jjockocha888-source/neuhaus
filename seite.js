@@ -5,6 +5,11 @@ function euro(zahl) {
   return zahl.toLocaleString("de-DE", { minimumFractionDigits: 0 }) + " €";
 }
 
+// Preis als Text; steht bei "preis" noch null, erscheint „Preis folgt“
+function preisText(p) {
+  return p.preis == null ? "Preis folgt" : euro(p.preis);
+}
+
 function seiteVon(p) {
   return "produkt.html?id=" + encodeURIComponent(p.id);
 }
@@ -22,7 +27,7 @@ function vorschauBauen(p) {
         <p class="kurz">${p.kurz}</p>
         <ul>${p.punkte.slice(0, VORSCHAU_PUNKTE).map((x) => `<li>${x}</li>`).join("")}</ul>
         <div class="vorschau-fuss">
-          <span><span class="vorschau-preis">${euro(p.preis)}</span> <span class="preis-hinweis">geplant</span></span>
+          <span><span class="vorschau-preis">${preisText(p)}</span>${p.preis == null ? "" : ` <span class="preis-hinweis">geplant</span>`}</span>
           <span class="vorschau-mehr">Ansehen →</span>
         </div>
       </div>
@@ -35,6 +40,10 @@ function produktSeiteBauen(p) {
     ? `<a class="knopf haupt" href="downloads/${encodeURI(p.demo)}" download>Demo kostenlos laden</a>`
     : `<span class="knopf haupt" aria-disabled="true" title="Die Demo-Fassung wird gerade vorbereitet">Demo folgt bald</span>`;
 
+  const anleitungKnopf = p.anleitung
+    ? `<a class="knopf neben" href="${p.anleitung}" target="_blank" rel="noopener">Anleitung (PDF)</a>`
+    : `<span class="knopf neben" aria-disabled="true">Anleitung folgt bald</span>`;
+
   return `
     <a class="zurueck" href="index.html#plugins">← Alle Instrumente</a>
     <div class="produkt-oben">
@@ -44,13 +53,13 @@ function produktSeiteBauen(p) {
         <h1>${p.name}</h1>
         <p class="kurz">${p.kurz}</p>
         <div class="preiszeile">
-          <span class="preis">${euro(p.preis)}</span>
-          <span class="preis-hinweis"><b>VST3-Plug-in</b> · ${EINSTELLUNGEN.preisHinweis}</span>
+          <span class="preis">${preisText(p)}</span>
+          <span class="preis-hinweis"><b>VST3-Plug-in</b> · ${p.preis == null ? "bald erhältlich" : EINSTELLUNGEN.preisHinweis}</span>
         </div>
         ${bundleBauen(p)}
         <div class="knoepfe">
           ${demoKnopf}
-          <a class="knopf neben" href="${p.anleitung}" target="_blank" rel="noopener">Anleitung (PDF)</a>
+          ${anleitungKnopf}
         </div>
         <div class="fassungen">
           ${fassungBauen("Windows-Programm (Standalone)", p.standalone)}
@@ -142,7 +151,7 @@ if (produktBereich) {
   if (p) {
     document.title = p.name + " – Neuhaus Instruments";
     const beschreibung = document.querySelector('meta[name="description"]');
-    if (beschreibung) beschreibung.content = p.name + ": " + p.kurz + " Demo kostenlos.";
+    if (beschreibung) beschreibung.content = p.name + ": " + p.kurz + (p.demo ? " Demo kostenlos." : "");
     produktBereich.innerHTML = produktSeiteBauen(p);
     document.getElementById("weitere").innerHTML = PRODUKTE.filter((x) => x !== p).map(vorschauBauen).join("");
   } else {
