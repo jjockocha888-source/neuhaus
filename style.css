@@ -155,7 +155,7 @@ a { color: var(--akzent); }
 .vorschau:hover .vorschau-mehr { text-decoration: underline; }
 
 /* ---------- Instrument-Seite (produkt.html) ---------- */
-.produkt-seite { padding: 28px 0 40px; }
+.produkt-seite { padding: 28px 24px 40px; }
 .zurueck { display: inline-block; margin-bottom: 18px; color: var(--leise); text-decoration: none; font-size: 15px; }
 .zurueck:hover { color: var(--text); }
 .tafel { background: var(--flaeche) url("bilder/hex-marmor.svg?v=2") repeat; background-size: 600px 600px;
