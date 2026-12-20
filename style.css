@@ -49,7 +49,7 @@ a { color: var(--akzent); }
 .vst-logo { width: 104px; height: auto; display: block; }
 
 /* ---------- Produktkarten ---------- */
-.raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; padding-bottom: 40px; }
+.raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-bottom: 40px; }
 .karte {
   background: var(--flaeche);
   border: 1px solid var(--linie);
@@ -145,7 +145,7 @@ a { color: var(--akzent); }
   background: var(--flaeche) url("bilder/hex-marmor.svg?v=2") repeat; background-size: 600px 600px; }
 .vorschau h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.25; }
 .vorschau .kurz { color: var(--leise); margin: 0 0 10px; font-size: 14px; line-height: 1.45; }
-.vorschau ul { margin: 0 0 14px; padding-left: 16px; font-size: 13px; line-height: 1.4; }
+.vorschau ul { margin: 0 0 14px; padding-left: 16px; font-size: 13px; line-height: 1.4; overflow-wrap: break-word; }
 .vorschau li { margin-bottom: 3px; }
 .vorschau li::marker { color: var(--akzent); }
 .vorschau-fuss { margin-top: auto; border-top: 1px solid var(--linie); padding-top: 10px;
