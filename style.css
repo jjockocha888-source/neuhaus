@@ -127,6 +127,10 @@ a { color: var(--akzent); }
 .midi-zeile { display: grid; grid-template-columns: 128px 1fr; gap: 10px; font-size: 14px; line-height: 1.4; }
 .midi-name { color: var(--leise); }
 .midi-text { color: var(--text); }
+.midi-mehr { font-size: 14px; font-weight: 600; text-decoration: none; margin-top: 2px; }
+.midi-mehr:hover { text-decoration: underline; }
+.produkt-kasse .frueher { margin: -4px 0 8px; font-size: 14px; color: var(--leise); }
+.produkt-kasse .demo-hinweis { margin: 10px 0 0; font-size: 13px; color: var(--leise); }
 @media (max-width: 520px) { .midi-zeile { grid-template-columns: 1fr; gap: 2px; } }
 
 /* ---------- Startseite: kleine, anklickbare Vorschauen ---------- */
@@ -197,6 +201,30 @@ a { color: var(--akzent); }
 .gross { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; padding: 24px; }
 .gross.offen { display: flex; }
 .gross img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+
+/* ---------- MIDI-Seite (midi.html) ---------- */
+.midi-seite { padding: 48px 24px 64px; }
+.midi-seite h1 { margin: 0 0 10px; font-size: clamp(30px, 4.5vw, 44px); line-height: 1.1; }
+.midi-seite h2 { margin: 48px 0 10px; font-size: 26px; }
+.midi-seite h2, .midi-seite .geraet { scroll-margin-top: 84px; }
+.midi-seite p { color: var(--leise); max-width: 760px; margin: 0 0 14px; }
+.midi-seite .tafel { margin-bottom: 18px; }
+.tabelle { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tabelle th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--leise); font-weight: 600; }
+.tabelle th, .tabelle td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--linie); vertical-align: top; }
+.tabelle tr:last-child td { border-bottom: 0; }
+.tabelle .zahl { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--akzent); font-weight: 600; width: 1%; padding-right: 22px; }
+.geraet-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.geraet h3 { margin: 0 0 6px; font-size: 20px; }
+.geraet h3 a { color: var(--text); text-decoration: none; }
+.geraet h3 a:hover { color: var(--akzent); }
+.geraet p { margin-bottom: 0; font-size: 15px; }
+.geraet details { margin-top: 14px; border-top: 1px dashed var(--linie); padding-top: 12px; }
+.geraet summary { cursor: pointer; color: var(--akzent); font-weight: 600; font-size: 15px; }
+.cc-liste { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 26px; font-size: 14px; }
+.cc-liste li { display: flex; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--linie); }
+.cc-liste b { flex: none; width: 58px; color: var(--akzent); font-variant-numeric: tabular-nums; }
+.geraet .fussnote { margin-top: 12px; font-size: 13px; }
 
 /* ---------- Rechtliche Seiten ---------- */
 .text-seite { max-width: 760px; padding: 56px 24px 72px; margin: 0 auto; }

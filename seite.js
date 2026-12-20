@@ -51,6 +51,7 @@ function produktSeiteBauen(p) {
       <div class="tafel produkt-kasse">
         <div class="art">${p.art}</div>
         <h1>${p.name}</h1>
+        ${p.frueher ? `<p class="frueher">früher ${p.frueher}</p>` : ""}
         <p class="kurz">${p.kurz}</p>
         <div class="preiszeile">
           <span class="preis">${preisText(p)}</span>
@@ -61,6 +62,7 @@ function produktSeiteBauen(p) {
           ${demoKnopf}
           ${anleitungKnopf}
         </div>
+        ${p.demo && p.demoHinweis ? `<p class="demo-hinweis">${p.demoHinweis}</p>` : ""}
         <div class="fassungen">
           ${fassungBauen("Windows-Programm (Standalone)", p.standalone)}
           ${fassungBauen("Android-App", p.android)}
@@ -95,17 +97,19 @@ function bundleBauen(p) {
     </div>`;
 }
 
-// MIDI: was VST3, Windows-Programm und Android-App per MIDI können (nur vorhandene Einträge)
+// MIDI: was das Gerät per MIDI kann (nur vorhandene Einträge), dazu der Link zur vollständigen Belegung
 function midiBauen(p) {
   if (!p.midi) return "";
-  const zeilen = [["vst3", "VST3-Plug-in"], ["standalone", "Windows-Programm"], ["android", "Android-App"]]
+  const zeilen = [["noten", "Noten"], ["trommel", "Trommel-Kanal"], ["regler", "Regler"], ["takt", "Takt"], ["ausgabe", "MIDI-Ausgabe"],
+    ["vst3", "VST3-Plug-in"], ["standalone", "Windows-Programm"], ["android", "Android-App"], ["mixer", "Neuhaus Mixer"]]
     .filter(([k]) => p.midi[k])
     .map(([k, titel]) => `<div class="midi-zeile"><span class="midi-name">${titel}</span><span class="midi-text">${p.midi[k]}</span></div>`);
   if (!zeilen.length) return "";
   return `
     <div class="midi">
-      <div class="hoerproben-titel">MIDI-Verbindung</div>
+      <div class="hoerproben-titel">MIDI</div>
       ${zeilen.join("")}
+      <a class="midi-mehr" href="midi.html#${p.id}">Zur MIDI-Belegung →</a>
     </div>`;
 }
 
@@ -114,7 +118,7 @@ function hoerprobenBauen(p) {
   if (!p.hoerproben || !p.hoerproben.length) return "";
   return `
     <div class="hoerproben">
-      <div class="hoerproben-titel">Hörproben</div>
+      <div class="hoerproben-titel">Hörproben${p.probenHinweis ? " · " + p.probenHinweis : ""}</div>
       ${p.hoerproben.map((h) => `
         <button class="probe" type="button" data-datei="${encodeURI(h.datei)}" aria-label="Hörprobe abspielen: ${h.titel}">
           <span class="probe-symbol" aria-hidden="true"></span>

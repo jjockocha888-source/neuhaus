@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIDI-Belegung – Neuhaus Instruments</title>
+  <meta name="description" content="MIDI-Kanäle, Takt und CC-Belegung der Neuhaus-Instrumente und des Neuhaus Mixers.">
+  <link rel="canonical" href="https://neuhaus-instruments.de/midi.html">
+  <meta name="theme-color" content="#131315">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="bilder/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neuhaus Instruments">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="MIDI-Belegung – Neuhaus Instruments">
+  <meta property="og:description" content="MIDI-Kanäle, Takt und CC-Belegung der Neuhaus-Instrumente und des Neuhaus Mixers.">
+  <meta property="og:url" content="https://neuhaus-instruments.de/midi.html">
+  <meta property="og:image" content="https://neuhaus-instruments.de/bilder/teilen-vorschau.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+
+  <header class="kopf">
+    <div class="breite">
+      <a class="marke" href="index.html">Neuhaus <span>Instruments</span></a>
+      <nav>
+        <a href="index.html#plugins">Plug-ins</a>
+        <a href="midi.html">MIDI</a>
+        <a href="index.html#demos" class="nur-gross">Demos</a>
+        <a href="index.html#unterstuetzen">Unterstützen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="breite midi-seite">
+    <h1>MIDI-Belegung</h1>
+    <p>So spielst und steuerst du die Neuhaus-Instrumente per MIDI – einzeln mit Keyboard und Musiksoftware oder gemeinsam über den <a href="produkt.html?id=mixer">Neuhaus Mixer</a>. Stand: Mixer 1.1.0, Dezember 2026.</p>
+
+    <h2 id="mixer">Steuerung über den Neuhaus Mixer</h2>
+    <p>Jedes Instrument hat im Mixer einen festen Kanal und spielt seinen Ton selbst. Der Mixer sendet nur MIDI.</p>
+
+    <div class="tafel">
+      <table class="tabelle">
+        <thead><tr><th>Kanal</th><th>Instrument</th></tr></thead>
+        <tbody>
+          <tr><td class="zahl">1</td><td><a href="#vakuum-synthesizer">Neuhaus Vakuum Synthesizer</a></td></tr>
+          <tr><td class="zahl">2</td><td><a href="#vakuum-voice">Neuhaus Vakuum Voice Synthesizer</a></td></tr>
+          <tr><td class="zahl">3</td><td><a href="#ukw-sampler">Neuhaus Sampler &amp; Slicer</a></td></tr>
+          <tr><td class="zahl">4</td><td><a href="#stahlwerk">Neuhaus Klangofen</a></td></tr>
+          <tr><td class="zahl">5</td><td><a href="#master-plug">Neuhaus Master Plug</a></td></tr>
+          <tr><td class="zahl">6</td><td><a href="#drum-machine">Neuhaus Drum Machine</a></td></tr>
+          <tr><td class="zahl">7</td><td><a href="#drone-voice-synth">Neuhaus Drone Voice Synth</a></td></tr>
+          <tr><td class="zahl">8</td><td><a href="#fm-master-plug">Neuhaus FM</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tafel">
+      <table class="tabelle">
+        <thead><tr><th>Befehl</th><th>Wirkung je Kanal</th></tr></thead>
+        <tbody>
+          <tr><td class="zahl">CC 7</td><td>Lautstärke: 100 = 0 dB, 127 = +6 dB</td></tr>
+          <tr><td class="zahl">CC 10</td><td>Panorama: 64 = Mitte</td></tr>
+          <tr><td class="zahl">CC 20</td><td>Stumm ab Wert 64. Solo schaltet die übrigen Kanäle stumm.</td></tr>
+          <tr><td class="zahl">CC 74</td><td>Filter</td></tr>
+          <tr><td class="zahl">CC 120</td><td>Alle Klänge aus</td></tr>
+          <tr><td class="zahl">CC 121</td><td>Controller zurücksetzen</td></tr>
+          <tr><td class="zahl">CC 123</td><td>Alle Noten beenden</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Die Instrumente verstehen außerdem CC 21–24 (Effektstärke), CC 25–28 (Effektart) und CC 91 (Effektanteil). Der Mixer 1.1.0 sendet diese Befehle nicht.</p>
+
+    <h2 id="takt">Takt und Transport</h2>
+    <div class="tafel">
+      <table class="tabelle">
+        <thead><tr><th>Nachricht</th><th>Bedeutung</th></tr></thead>
+        <tbody>
+          <tr><td class="zahl">F8</td><td>MIDI-Clock, 24 Impulse pro Viertelnote</td></tr>
+          <tr><td class="zahl">FA</td><td>Start von vorn</td></tr>
+          <tr><td class="zahl">FB</td><td>Fortsetzen</td></tr>
+          <tr><td class="zahl">FC</td><td>Stopp</td></tr>
+          <tr><td class="zahl">F2</td><td>Songposition in Sechzehntelnoten</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Ist ein Instrument mit dem Mixer verbunden, startet und stoppt sein Pattern mit dem Mixer. Ein Pattern hat bis zu 16 Schritte mit Tonhöhe, Akzent und Notenlänge. Drum Machine und Sampler &amp; Slicer haben zusätzlich eigene Sequenzer.</p>
+
+    <h2 id="geraete">Die Instrumente im Einzelnen</h2>
+    <p>Diese Angaben gelten für den direkten MIDI-Eingang, also für Keyboard und Musiksoftware.</p>
+
+    <article class="tafel geraet" id="vakuum-synthesizer">
+      <div class="geraet-kopf">
+        <h3><a href="produkt.html?id=vakuum-synthesizer">Neuhaus Vakuum Synthesizer</a></h3>
+        <span class="chip">Mixer-Kanal 1</span>
+      </div>
+      <p>Einstimmig, die letzte Note hat Vorrang. Noten 0–6 lösen die Akzentarten 1–7 aus. Auf dem Trommel-Kanal spielen die Noten 35–83 die Klänge 1–49. Eingang Omni oder Kanal 1–16. Programmwechsel 0–48 wählt die Klänge. Pitch Bend ±2 Halbtöne.</p>
+        <details>
+          <summary>CC-Belegung (30)</summary>
+          <ul class="cc-liste">
+            <li><b>CC 1</b><span>Modulationsrad</span></li>
+            <li><b>CC 7 †</b><span>Lautstärke</span></li>
+            <li><b>CC 64</b><span>Haltepedal</span></li>
+            <li><b>CC 70</b><span>Ton</span></li>
+            <li><b>CC 71</b><span>Zeit</span></li>
+            <li><b>CC 72</b><span>Biegen</span></li>
+            <li><b>CC 73</b><span>Falten</span></li>
+            <li><b>CC 74 †</b><span>Funken</span></li>
+            <li><b>CC 75</b><span>Filter</span></li>
+            <li><b>CC 76</b><span>Feinstimmung</span></li>
+            <li><b>CC 77</b><span>Gleiten</span></li>
+            <li><b>CC 78</b><span>Akzent Menge</span></li>
+            <li><b>CC 79</b><span>Akzent Form</span></li>
+            <li><b>CC 80</b><span>Akzent Zeit</span></li>
+            <li><b>CC 81</b><span>Resonanz</span></li>
+            <li><b>CC 82</b><span>Pendel &gt; Zeit</span></li>
+            <li><b>CC 83</b><span>Pendel &gt; Biegen</span></li>
+            <li><b>CC 84</b><span>Pendel &gt; Falten</span></li>
+            <li><b>CC 85</b><span>Pendel &gt; Funken</span></li>
+            <li><b>CC 86</b><span>Pendel &gt; Filter</span></li>
+            <li><b>CC 87</b><span>Pendel Tempo</span></li>
+            <li><b>CC 88</b><span>Druck</span></li>
+            <li><b>CC 89</b><span>Tiefen</span></li>
+            <li><b>CC 90</b><span>Höhen</span></li>
+            <li><b>CC 102</b><span>Auslösung</span></li>
+            <li><b>CC 103</b><span>Akzent</span></li>
+            <li><b>CC 104</b><span>Mod-Rad Ziel</span></li>
+            <li><b>CC 105</b><span>Filterart</span></li>
+            <li><b>CC 106</b><span>Pendel Form</span></li>
+            <li><b>CC 107</b><span>Pendel Sync</span></li>
+          </ul>
+          <p class="fussnote">† In der App und im Programm können Befehle des Neuhaus Mixers auf derselben Nummer Vorrang haben.</p>
+        </details>
+    </article>
+
+    <article class="tafel geraet" id="vakuum-voice">
+      <div class="geraet-kopf">
+        <h3><a href="produkt.html?id=vakuum-voice">Neuhaus Vakuum Voice Synthesizer</a></h3>
+        <span class="chip">Mixer-Kanal 2</span>
+      </div>
+      <p>Noten starten die Leseköpfe am Wortanfang und bestimmen auf Wunsch die Tonhöhe. Pitch Bend ±2 Halbtöne.</p>
+    </article>
+
+    <article class="tafel geraet" id="ukw-sampler">
+      <div class="geraet-kopf">
+        <h3><a href="produkt.html?id=ukw-sampler">Neuhaus Sampler &amp; Slicer</a></h3>
+        <span class="chip">Mixer-Kanal 3</span>
+      </div>
+      <p>Noten mit Anschlagstärke, eigener Schlag-Kanal, Pitch Bend, Modulationsrad und Haltepedal. Programmwechsel 0–15 für zwei Bänke mit je acht Plätzen. Empfängt MIDI-Clock, Start, Fortsetzen und Stopp. Auf Wunsch sendet er Noten auf Kanal 1, die Hebel als CC 14–17 und die Taster als Noten 36–49 auf Kanal 16.</p>
+        <details>
+          <summary>CC-Belegung (75)</summary>
+          <ul class="cc-liste">
+            <li><b>CC 1</b><span>Modulationsrad</span></li>
+            <li><b>CC 5</b><span>Gleiten</span></li>
+            <li><b>CC 7 †</b><span>Lautstärke</span></li>
+            <li><b>CC 11</b><span>Klang Pegel</span></li>
+            <li><b>CC 12</b><span>Ausgang links</span></li>
+            <li><b>CC 13</b><span>Ausgang rechts</span></li>
+            <li><b>CC 14</b><span>Hebel A quer</span></li>
+            <li><b>CC 15</b><span>Hebel A hoch</span></li>
+            <li><b>CC 16</b><span>Hebel B quer</span></li>
+            <li><b>CC 17</b><span>Hebel B hoch</span></li>
+            <li><b>CC 18</b><span>Druck</span></li>
+            <li><b>CC 19</b><span>Rücklauf</span></li>
+            <li><b>CC 20 †</b><span>Klang 1</span></li>
+            <li><b>CC 21 †</b><span>Klang 2</span></li>
+            <li><b>CC 22 †</b><span>Klang 3</span></li>
+            <li><b>CC 23 †</b><span>Klang 4</span></li>
+            <li><b>CC 24 †</b><span>Klang 5</span></li>
+            <li><b>CC 25 †</b><span>Klang 6</span></li>
+            <li><b>CC 26 †</b><span>Klang 7</span></li>
+            <li><b>CC 27 †</b><span>Klang 8</span></li>
+            <li><b>CC 28 †</b><span>Hüllkurve 1</span></li>
+            <li><b>CC 29</b><span>Hüllkurve 2</span></li>
+            <li><b>CC 30</b><span>Hüllkurve 3</span></li>
+            <li><b>CC 31</b><span>Hüllkurve 4</span></li>
+            <li><b>CC 33</b><span>Folge 1</span></li>
+            <li><b>CC 34</b><span>Folge 2</span></li>
+            <li><b>CC 35</b><span>Folge 3</span></li>
+            <li><b>CC 36</b><span>Folge 4</span></li>
+            <li><b>CC 37</b><span>Folge 5</span></li>
+            <li><b>CC 38</b><span>Folge 6</span></li>
+            <li><b>CC 39</b><span>Folge 7</span></li>
+            <li><b>CC 40</b><span>Folge 8</span></li>
+            <li><b>CC 41</b><span>Summeneffekt 1</span></li>
+            <li><b>CC 42</b><span>Summeneffekt 2</span></li>
+            <li><b>CC 43</b><span>Summeneffekt 3</span></li>
+            <li><b>CC 44</b><span>Summeneffekt 4</span></li>
+            <li><b>CC 50</b><span>Bandlauf</span></li>
+            <li><b>CC 51</b><span>Band Eingang</span></li>
+            <li><b>CC 52</b><span>Effekt 1</span></li>
+            <li><b>CC 53</b><span>Effekt 2</span></li>
+            <li><b>CC 54</b><span>Effekt 3</span></li>
+            <li><b>CC 55</b><span>Effekt 4</span></li>
+            <li><b>CC 56</b><span>Modulator 1</span></li>
+            <li><b>CC 57</b><span>Modulator 2</span></li>
+            <li><b>CC 58</b><span>Modulator 3</span></li>
+            <li><b>CC 59</b><span>Modulator 4</span></li>
+            <li><b>CC 60</b><span>Tempo</span></li>
+            <li><b>CC 61</b><span>Metronom</span></li>
+            <li><b>CC 64</b><span>Haltepedal</span></li>
+            <li><b>CC 70</b><span>Krach Dichte</span></li>
+            <li><b>CC 71</b><span>Krach Biss</span></li>
+            <li><b>CC 72</b><span>Krach Sieb</span></li>
+            <li><b>CC 73</b><span>Krach Rücklauf</span></li>
+            <li><b>CC 74 †</b><span>Krach Splitter</span></li>
+            <li><b>CC 75</b><span>Krach Radio</span></li>
+            <li><b>CC 76</b><span>Krach Pegel</span></li>
+            <li><b>CC 77</b><span>Krach Ausklang</span></li>
+            <li><b>CC 78</b><span>Spur 1 Pegel</span></li>
+            <li><b>CC 79</b><span>Spur 2 Pegel</span></li>
+            <li><b>CC 80</b><span>Spur 3 Pegel</span></li>
+            <li><b>CC 81</b><span>Spur 4 Pegel</span></li>
+            <li><b>CC 82</b><span>Spur 1 Panorama</span></li>
+            <li><b>CC 83</b><span>Spur 2 Panorama</span></li>
+            <li><b>CC 84</b><span>Spur 3 Panorama</span></li>
+            <li><b>CC 85</b><span>Radio Frequenz</span></li>
+            <li><b>CC 86</b><span>Radio Störung</span></li>
+            <li><b>CC 87</b><span>Radio Schwund</span></li>
+            <li><b>CC 88</b><span>Radio Pegel</span></li>
+            <li><b>CC 89</b><span>Aufnahme Pegel</span></li>
+            <li><b>CC 90</b><span>Aufnahme Schwelle</span></li>
+            <li><b>CC 91 †</b><span>Spur 4 Panorama</span></li>
+            <li><b>CC 92</b><span>Bass</span></li>
+            <li><b>CC 93</b><span>Mitten</span></li>
+            <li><b>CC 94</b><span>Höhen</span></li>
+            <li><b>CC 95</b><span>Klangregelung Menge</span></li>
+          </ul>
+          <p class="fussnote">† In der App und im Programm können Befehle des Neuhaus Mixers auf derselben Nummer Vorrang haben.</p>
+          <p class="fussnote">Dazu CC 46–49 für die Fernsteuerung, CC 102–113 für die Taster und CC 114–115 für die Hebeldrücker (ab Wert 64). Ein Teil der Regler stammt aus Version 1.0 (UKW Sampler) und ist auf der neuen Oberfläche nicht zu sehen.</p>
+        </details>
+    </article>
+
+    <article class="tafel geraet" id="stahlwerk">
+      <div class="geraet-kopf">
+        <h3><a href="produkt.html?id=stahlwerk">Neuhaus Klangofen</a></h3>
+        <span class="chip">Mixer-Kanal 4</span>
+      </div>
+      <p>Noten mit Anschlagstärke. Pitch Bend für beide Oszillatoren mit ±1, 2, 3, 5, 7 oder 12 Halbtönen. CC 1 steuert das Vibrato, CC 64 das Haltepedal. Arpeggiator und Modulation können dem Songtempo folgen.</p>
+    </article>
+
+    <article class="tafel geraet" id="master-plug">
+      <div class="geraet-kopf">
+        <h3><a href="produkt.html?id=master-plug">Neuhaus Master Plug</a></h3>
+        <span class="chip">Mixer-Kanal 5</span>
+      </div>
+      <p>Bearbeitet anliegendes Audio und wird nicht über Noten gespielt. Der Mixer startet den eingebauten Testklang. LFO und Delay können dem Songtempo folgen.</p>
+    </article>
+
+    <article class="tafel geraet" id="drum-machine">
+      <div class="geraet-kopf">
+        <h3><a href="produkt.html?id=drum-machine">Neuhaus Drum Machine</a></h3>
+        <span class="chip">Mixer-Kanal 6</span>
+      </div>
+      <p>Note 36 spielt Spur 1, Note 37 Spur 2 und so weiter bis Note 51 für Spur 16, jeweils mit Anschlagstärke. Der Sequenzer folgt Tempo, Start/Stopp und Songposition der Musiksoftware.</p>
+    </article>
+
+    <article class="tafel geraet" id="drone-voice-synth">
+      <div class="geraet-kopf">
+        <h3><a href="produkt.html?id=drone-voice-synth">Neuhaus Drone Voice Synth</a></h3>
+        <span class="chip">Mixer-Kanal 7</span>
+      </div>
+      <p>Eine Note verschiebt alle drei Stimmen gemeinsam, Note 60 ist die Ausgangslage. Die letzte Note hat Vorrang. Pitch Bend ±1, 2, 3, 5, 7, 12 oder 24 Halbtöne. Eingang Omni oder Kanal 1–16, Ausgang Kanal 1–16. Auf Wunsch MIDI Thru und alle Reglerbewegungen als CC.</p>
+        <details>
+          <summary>CC-Belegung (44)</summary>
+          <ul class="cc-liste">
+            <li><b>CC 1</b><span>Modulationsrad: Pendel-Tempo</span></li>
+            <li><b>CC 5</b><span>Glide</span></li>
+            <li><b>CC 7 †</b><span>Pegel Gesamt</span></li>
+            <li><b>CC 14</b><span>Stimme 1 Tonhöhe</span></li>
+            <li><b>CC 15</b><span>Stimme 1 Form</span></li>
+            <li><b>CC 16</b><span>Stimme 1 Decay</span></li>
+            <li><b>CC 17</b><span>Stimme 1 Velocity</span></li>
+            <li><b>CC 18</b><span>Stimme 1 LFO Tempo</span></li>
+            <li><b>CC 19</b><span>Stimme 1 LFO Tiefe</span></li>
+            <li><b>CC 20 †</b><span>Stimme 2 Tonhöhe</span></li>
+            <li><b>CC 21 †</b><span>Stimme 2 Form</span></li>
+            <li><b>CC 22 †</b><span>Stimme 2 Decay</span></li>
+            <li><b>CC 23 †</b><span>Stimme 2 Velocity</span></li>
+            <li><b>CC 24 †</b><span>Stimme 2 LFO Tempo</span></li>
+            <li><b>CC 25 †</b><span>Stimme 2 LFO Tiefe</span></li>
+            <li><b>CC 26 †</b><span>Stimme 3 Tonhöhe</span></li>
+            <li><b>CC 27 †</b><span>Stimme 3 Form</span></li>
+            <li><b>CC 28 †</b><span>Stimme 3 Decay</span></li>
+            <li><b>CC 29</b><span>Stimme 3 Velocity</span></li>
+            <li><b>CC 30</b><span>Stimme 3 LFO Tempo</span></li>
+            <li><b>CC 31</b><span>Stimme 3 LFO Tiefe</span></li>
+            <li><b>CC 64</b><span>Haltepedal</span></li>
+            <li><b>CC 70</b><span>Pegel Stimme 1</span></li>
+            <li><b>CC 71</b><span>Pegel Stimme 2</span></li>
+            <li><b>CC 72</b><span>Pegel Stimme 3</span></li>
+            <li><b>CC 81</b><span>Würfeln (ab Wert 64)</span></li>
+            <li><b>CC 83</b><span>Alle Pendel löschen (ab Wert 64)</span></li>
+            <li><b>CC 84</b><span>Rückgängig (ab Wert 64)</span></li>
+            <li><b>CC 85</b><span>Stimme 1 Drone / Anschlag</span></li>
+            <li><b>CC 86</b><span>Stimme 2 Drone / Anschlag</span></li>
+            <li><b>CC 87</b><span>Stimme 3 Drone / Anschlag</span></li>
+            <li><b>CC 89</b><span>Stimme 1 stumm</span></li>
+            <li><b>CC 90</b><span>Stimme 2 stumm</span></li>
+            <li><b>CC 91 †</b><span>Stimme 3 stumm</span></li>
+            <li><b>CC 102</b><span>Sättigung</span></li>
+            <li><b>CC 103</b><span>Farbe</span></li>
+            <li><b>CC 104</b><span>Echo Zeit</span></li>
+            <li><b>CC 105</b><span>Echo Wiederholungen</span></li>
+            <li><b>CC 106</b><span>Echo Anteil</span></li>
+            <li><b>CC 107</b><span>Hall Größe</span></li>
+            <li><b>CC 108</b><span>Hall Anteil</span></li>
+            <li><b>CC 109</b><span>Pendel Tempo</span></li>
+            <li><b>CC 110</b><span>Diode</span></li>
+            <li><b>CC 118</b><span>Takt frei / Host</span></li>
+          </ul>
+          <p class="fussnote">† In der App und im Programm können Befehle des Neuhaus Mixers auf derselben Nummer Vorrang haben.</p>
+        </details>
+    </article>
+
+    <article class="tafel geraet" id="fm-master-plug">
+      <div class="geraet-kopf">
+        <h3><a href="produkt.html?id=fm-master-plug">Neuhaus FM</a></h3>
+        <span class="chip">Mixer-Kanal 8</span>
+      </div>
+      <p>Noten mit Anschlagstärke. Pitch Bend einstellbar von 0 bis 24 Halbtönen, ab Werk 2. CC 1 verstärkt das Vibrato, CC 64 ist das Haltepedal. LFO, Arpeggiator und Delay können dem Songtempo folgen.</p>
+    </article>
+
+    <h2 id="rueckmeldung">Für Technik-Interessierte: Rückmeldung an den Mixer</h2>
+    <p>Der Mixer fragt die Geräte mit <code>F0 7E 7F 06 01 F7</code> ab, sie antworten mit Kennung und Version. Die Stereo-Pegel kommen als <code>F0 7D 4E 48 01 kk ll rr F7</code>: <code>kk</code> ist der Kanal 1–8, <code>ll</code> und <code>rr</code> sind die Spitzenwerte links und rechts. 127 entspricht 0 dBFS, zwei Schritte entsprechen 1 dB.</p>
+  </main>
+
+  <footer class="fuss">
+    <div class="breite">
+      <img class="vst-logo" src="bilder/vst-compatible-logo.png" alt="VST Compatible – VST is a registered trademark of Steinberg Media Technologies GmbH">
+      <div>
+        <nav>
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </nav>
+        <p>© <span id="jahr"></span> Neuhaus Instruments. Unabhängige, eigene Entwicklungen.</p>
+        <p>VST is a registered trademark of Steinberg Media Technologies GmbH.</p>
+        <p>Windows ist eine Marke der Microsoft Corporation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById("jahr").textContent = new Date().getFullYear();</script>
+</body>
+</html>
