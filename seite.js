@@ -46,7 +46,7 @@ function produktSeiteBauen(p) {
 
   return `
     <a class="zurueck" href="index.html#plugins">← Alle Instrumente</a>
-    <div class="produkt-oben">
+    <div class="produkt-raster${p.hoerproben && p.hoerproben.length ? "" : " ohne-proben"}">
       <img class="bild produkt-bild" src="${p.bild}" alt="Oberfläche von ${p.name}" fetchpriority="high" decoding="async">
       <div class="tafel produkt-kasse">
         <div class="art">${p.art}</div>
@@ -68,17 +68,18 @@ function produktSeiteBauen(p) {
           ${fassungBauen("Android-App", p.android)}
         </div>
       </div>
-    </div>
-    <div class="produkt-unten">
-      <div class="tafel">
+      ${tafelBauen("produkt-proben", hoerprobenBauen(p))}
+      <div class="tafel produkt-eigenschaften">
         <div class="hoerproben-titel">Eigenschaften</div>
         <ul class="eigenschaften">${p.punkte.map((x) => `<li>${x}</li>`).join("")}</ul>
       </div>
-      <div class="tafel">
-        ${hoerprobenBauen(p)}
-        ${midiBauen(p)}
-      </div>
+      ${tafelBauen("produkt-midi", midiBauen(p))}
     </div>`;
+}
+
+// Kasten nur zeigen, wenn er auch Inhalt hat
+function tafelBauen(klasse, inhalt) {
+  return inhalt ? `<div class="tafel ${klasse}">${inhalt}</div>` : "";
 }
 
 // Bundle: VST3 + Windows-Programm + Android-App zu einem eigenen (höheren) Preis, noch ohne Kauf-Knopf
