@@ -49,7 +49,7 @@ a { color: var(--akzent); }
 .vst-logo { width: 104px; height: auto; display: block; }
 
 /* ---------- Produktkarten ---------- */
-.raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; padding-bottom: 40px; }
+.raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-bottom: 40px; }
 .karte {
   background: var(--flaeche);
   border: 1px solid var(--linie);
@@ -127,6 +127,10 @@ a { color: var(--akzent); }
 .midi-zeile { display: grid; grid-template-columns: 128px 1fr; gap: 10px; font-size: 14px; line-height: 1.4; }
 .midi-name { color: var(--leise); }
 .midi-text { color: var(--text); }
+.midi-mehr { font-size: 14px; font-weight: 600; text-decoration: none; margin-top: 2px; }
+.midi-mehr:hover { text-decoration: underline; }
+.produkt-kasse .frueher { margin: -4px 0 8px; font-size: 14px; color: var(--leise); }
+.produkt-kasse .demo-hinweis { margin: 10px 0 0; font-size: 13px; color: var(--leise); }
 @media (max-width: 520px) { .midi-zeile { grid-template-columns: 1fr; gap: 2px; } }
 
 /* ---------- Startseite: kleine, anklickbare Vorschauen ---------- */
@@ -141,7 +145,7 @@ a { color: var(--akzent); }
   background: var(--flaeche) url("bilder/hex-marmor.svg?v=2") repeat; background-size: 600px 600px; }
 .vorschau h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.25; }
 .vorschau .kurz { color: var(--leise); margin: 0 0 10px; font-size: 14px; line-height: 1.45; }
-.vorschau ul { margin: 0 0 14px; padding-left: 16px; font-size: 13px; line-height: 1.4; }
+.vorschau ul { margin: 0 0 14px; padding-left: 16px; font-size: 13px; line-height: 1.4; overflow-wrap: break-word; }
 .vorschau li { margin-bottom: 3px; }
 .vorschau li::marker { color: var(--akzent); }
 .vorschau-fuss { margin-top: auto; border-top: 1px solid var(--linie); padding-top: 10px;
@@ -151,27 +155,47 @@ a { color: var(--akzent); }
 .vorschau:hover .vorschau-mehr { text-decoration: underline; }
 
 /* ---------- Instrument-Seite (produkt.html) ---------- */
-.produkt-seite { padding: 28px 0 40px; }
+.produkt-seite { padding: 28px 24px 40px; }
 .zurueck { display: inline-block; margin-bottom: 18px; color: var(--leise); text-decoration: none; font-size: 15px; }
 .zurueck:hover { color: var(--text); }
 .tafel { background: var(--flaeche) url("bilder/hex-marmor.svg?v=2") repeat; background-size: 600px 600px;
   border: 1px solid var(--linie); border-radius: var(--radius); padding: 22px; }
-.produkt-oben { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+/* Zwei gleich breite Spalten. Links Bild und Hörproben, zusammen so hoch wie die Kasse rechts; darunter Eigenschaften und MIDI */
+.produkt-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr auto; gap: 22px;
+  grid-template-areas: "bild kasse" "proben kasse" "eigenschaften midi"; }
+.produkt-raster.ohne-proben { grid-template-areas: "bild kasse" "midi kasse" "eigenschaften eigenschaften"; }
+.produkt-bild { grid-area: bild; }
+.produkt-kasse { grid-area: kasse; display: flex; flex-direction: column; }
+.produkt-proben { grid-area: proben; display: flex; }
+.produkt-eigenschaften { grid-area: eigenschaften; }
+.produkt-midi { grid-area: midi; display: flex; }
 .produkt-bild { width: 100%; display: block; background: #0b0b0c; border: 1px solid var(--linie); border-radius: var(--radius);
   padding: 10px; cursor: zoom-in; }
 .produkt-kasse h1 { margin: 0 0 8px; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; }
 .produkt-kasse .kurz { color: var(--leise); margin: 0 0 16px; }
 .produkt-kasse .preiszeile { margin-top: 0; }
-.produkt-unten { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 22px; margin-top: 22px; align-items: start; }
-.produkt-unten ul.eigenschaften { margin: 6px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.5; }
-.produkt-unten ul.eigenschaften li { margin-bottom: 5px; }
-.produkt-unten ul.eigenschaften li::marker { color: var(--akzent); }
-.produkt-unten .hoerproben { margin-bottom: 0; }
-.produkt-unten .midi { margin-top: 18px; }
+.produkt-kasse .knoepfe .knopf { flex: 1 1 200px; }
+.produkt-kasse .bundle-rechts { margin-left: auto; }
+.produkt-kasse .fassungen, .produkt-kasse .fassung { flex: 1 0 auto; }
+.produkt-raster ul.eigenschaften { margin: 6px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.5; }
+.produkt-raster ul.eigenschaften li { margin-bottom: 5px; break-inside: avoid; }
+.produkt-raster ul.eigenschaften li::marker { color: var(--akzent); }
+/* Hörproben, MIDI-Zeilen und Fassungen füllen die ganze Höhe ihres Kastens */
+.produkt-raster .hoerproben { flex: 1; margin-bottom: 0; }
+.produkt-raster .probe { flex: 1 0 auto; }
+.produkt-raster .midi { flex: 1; margin-top: 0; border-top: 0; padding-top: 0; gap: 0; }
+.produkt-raster .midi-zeile { flex: 1 0 auto; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--linie); }
+.produkt-raster .midi-mehr { margin-top: 14px; }
 .weitere-titel { font-size: 22px; margin: 44px 0 16px; }
+/* Weitere Instrumente: 4, 2 oder 1 Spalte, damit bei acht Karten keine Lücke bleibt */
+#weitere { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (min-width: 901px) { .ohne-proben ul.eigenschaften { columns: 2; column-gap: 44px; } }
+@media (max-width: 1100px) { #weitere { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
-  .produkt-oben, .produkt-unten { grid-template-columns: 1fr; }
+  .produkt-raster, .produkt-raster.ohne-proben { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: none; }
+  .produkt-raster > * { grid-area: auto; }
 }
+@media (max-width: 560px) { #weitere { grid-template-columns: 1fr; } }
 
 /* ---------- Abschnitte ---------- */
 .abschnitt { padding: 56px 0; border-top: 1px solid var(--linie); }
@@ -197,6 +221,30 @@ a { color: var(--akzent); }
 .gross { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; padding: 24px; }
 .gross.offen { display: flex; }
 .gross img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+
+/* ---------- MIDI-Seite (midi.html) ---------- */
+.midi-seite { padding: 48px 24px 64px; }
+.midi-seite h1 { margin: 0 0 10px; font-size: clamp(30px, 4.5vw, 44px); line-height: 1.1; }
+.midi-seite h2 { margin: 48px 0 10px; font-size: 26px; }
+.midi-seite h2, .midi-seite .geraet { scroll-margin-top: 84px; }
+.midi-seite p { color: var(--leise); max-width: 760px; margin: 0 0 14px; }
+.midi-seite .tafel { margin-bottom: 18px; }
+.tabelle { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tabelle th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--leise); font-weight: 600; }
+.tabelle th, .tabelle td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--linie); vertical-align: top; }
+.tabelle tr:last-child td { border-bottom: 0; }
+.tabelle .zahl { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--akzent); font-weight: 600; width: 1%; padding-right: 22px; }
+.geraet-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.geraet h3 { margin: 0 0 6px; font-size: 20px; }
+.geraet h3 a { color: var(--text); text-decoration: none; }
+.geraet h3 a:hover { color: var(--akzent); }
+.geraet p { margin-bottom: 0; font-size: 15px; }
+.geraet details { margin-top: 14px; border-top: 1px dashed var(--linie); padding-top: 12px; }
+.geraet summary { cursor: pointer; color: var(--akzent); font-weight: 600; font-size: 15px; }
+.cc-liste { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 26px; font-size: 14px; }
+.cc-liste li { display: flex; gap: 12px; padding: 5px 0; border-bottom: 1px solid var(--linie); }
+.cc-liste b { flex: none; width: 58px; color: var(--akzent); font-variant-numeric: tabular-nums; }
+.geraet .fussnote { margin-top: 12px; font-size: 13px; }
 
 /* ---------- Rechtliche Seiten ---------- */
 .text-seite { max-width: 760px; padding: 56px 24px 72px; margin: 0 auto; }

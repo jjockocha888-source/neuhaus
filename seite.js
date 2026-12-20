@@ -5,6 +5,11 @@ function euro(zahl) {
   return zahl.toLocaleString("de-DE", { minimumFractionDigits: 0 }) + " €";
 }
 
+// Preis als Text; steht bei "preis" noch null, erscheint „Preis folgt“
+function preisText(p) {
+  return p.preis == null ? "Preis folgt" : euro(p.preis);
+}
+
 function seiteVon(p) {
   return "produkt.html?id=" + encodeURIComponent(p.id);
 }
@@ -22,7 +27,7 @@ function vorschauBauen(p) {
         <p class="kurz">${p.kurz}</p>
         <ul>${p.punkte.slice(0, VORSCHAU_PUNKTE).map((x) => `<li>${x}</li>`).join("")}</ul>
         <div class="vorschau-fuss">
-          <span><span class="vorschau-preis">${euro(p.preis)}</span> <span class="preis-hinweis">geplant</span></span>
+          <span><span class="vorschau-preis">${preisText(p)}</span>${p.preis == null ? "" : ` <span class="preis-hinweis">geplant</span>`}</span>
           <span class="vorschau-mehr">Ansehen →</span>
         </div>
       </div>
@@ -35,39 +40,46 @@ function produktSeiteBauen(p) {
     ? `<a class="knopf haupt" href="downloads/${encodeURI(p.demo)}" download>Demo kostenlos laden</a>`
     : `<span class="knopf haupt" aria-disabled="true" title="Die Demo-Fassung wird gerade vorbereitet">Demo folgt bald</span>`;
 
+  const anleitungKnopf = p.anleitung
+    ? `<a class="knopf neben" href="${p.anleitung}" target="_blank" rel="noopener">Anleitung (PDF)</a>`
+    : `<span class="knopf neben" aria-disabled="true">Anleitung folgt bald</span>`;
+
   return `
     <a class="zurueck" href="index.html#plugins">← Alle Instrumente</a>
-    <div class="produkt-oben">
+    <div class="produkt-raster${p.hoerproben && p.hoerproben.length ? "" : " ohne-proben"}">
       <img class="bild produkt-bild" src="${p.bild}" alt="Oberfläche von ${p.name}" fetchpriority="high" decoding="async">
       <div class="tafel produkt-kasse">
         <div class="art">${p.art}</div>
         <h1>${p.name}</h1>
+        ${p.frueher ? `<p class="frueher">früher ${p.frueher}</p>` : ""}
         <p class="kurz">${p.kurz}</p>
         <div class="preiszeile">
-          <span class="preis">${euro(p.preis)}</span>
-          <span class="preis-hinweis"><b>VST3-Plug-in</b> · ${EINSTELLUNGEN.preisHinweis}</span>
+          <span class="preis">${preisText(p)}</span>
+          <span class="preis-hinweis"><b>VST3-Plug-in</b> · ${p.preis == null ? "bald erhältlich" : EINSTELLUNGEN.preisHinweis}</span>
         </div>
         ${bundleBauen(p)}
         <div class="knoepfe">
           ${demoKnopf}
-          <a class="knopf neben" href="${p.anleitung}" target="_blank" rel="noopener">Anleitung (PDF)</a>
+          ${anleitungKnopf}
         </div>
+        ${p.demo && p.demoHinweis ? `<p class="demo-hinweis">${p.demoHinweis}</p>` : ""}
         <div class="fassungen">
           ${fassungBauen("Windows-Programm (Standalone)", p.standalone)}
           ${fassungBauen("Android-App", p.android)}
         </div>
       </div>
-    </div>
-    <div class="produkt-unten">
-      <div class="tafel">
+      ${tafelBauen("produkt-proben", hoerprobenBauen(p))}
+      <div class="tafel produkt-eigenschaften">
         <div class="hoerproben-titel">Eigenschaften</div>
         <ul class="eigenschaften">${p.punkte.map((x) => `<li>${x}</li>`).join("")}</ul>
       </div>
-      <div class="tafel">
-        ${hoerprobenBauen(p)}
-        ${midiBauen(p)}
-      </div>
+      ${tafelBauen("produkt-midi", midiBauen(p))}
     </div>`;
+}
+
+// Kasten nur zeigen, wenn er auch Inhalt hat
+function tafelBauen(klasse, inhalt) {
+  return inhalt ? `<div class="tafel ${klasse}">${inhalt}</div>` : "";
 }
 
 // Bundle: VST3 + Windows-Programm + Android-App zu einem eigenen (höheren) Preis, noch ohne Kauf-Knopf
@@ -86,17 +98,19 @@ function bundleBauen(p) {
     </div>`;
 }
 
-// MIDI: was VST3, Windows-Programm und Android-App per MIDI können (nur vorhandene Einträge)
+// MIDI: was das Gerät per MIDI kann (nur vorhandene Einträge), dazu der Link zur vollständigen Belegung
 function midiBauen(p) {
   if (!p.midi) return "";
-  const zeilen = [["vst3", "VST3-Plug-in"], ["standalone", "Windows-Programm"], ["android", "Android-App"]]
+  const zeilen = [["noten", "Noten"], ["trommel", "Trommel-Kanal"], ["regler", "Regler"], ["takt", "Takt"], ["ausgabe", "MIDI-Ausgabe"],
+    ["vst3", "VST3-Plug-in"], ["standalone", "Windows-Programm"], ["android", "Android-App"], ["mixer", "Neuhaus Mixer"]]
     .filter(([k]) => p.midi[k])
     .map(([k, titel]) => `<div class="midi-zeile"><span class="midi-name">${titel}</span><span class="midi-text">${p.midi[k]}</span></div>`);
   if (!zeilen.length) return "";
   return `
     <div class="midi">
-      <div class="hoerproben-titel">MIDI-Verbindung</div>
+      <div class="hoerproben-titel">MIDI</div>
       ${zeilen.join("")}
+      <a class="midi-mehr" href="midi.html#${p.id}">Zur MIDI-Belegung →</a>
     </div>`;
 }
 
@@ -105,7 +119,7 @@ function hoerprobenBauen(p) {
   if (!p.hoerproben || !p.hoerproben.length) return "";
   return `
     <div class="hoerproben">
-      <div class="hoerproben-titel">Hörproben</div>
+      <div class="hoerproben-titel">Hörproben${p.probenHinweis ? " · " + p.probenHinweis : ""}</div>
       ${p.hoerproben.map((h) => `
         <button class="probe" type="button" data-datei="${encodeURI(h.datei)}" aria-label="Hörprobe abspielen: ${h.titel}">
           <span class="probe-symbol" aria-hidden="true"></span>
@@ -142,7 +156,7 @@ if (produktBereich) {
   if (p) {
     document.title = p.name + " – Neuhaus Instruments";
     const beschreibung = document.querySelector('meta[name="description"]');
-    if (beschreibung) beschreibung.content = p.name + ": " + p.kurz + " Demo kostenlos.";
+    if (beschreibung) beschreibung.content = p.name + ": " + p.kurz + (p.demo ? " Demo kostenlos." : "");
     produktBereich.innerHTML = produktSeiteBauen(p);
     document.getElementById("weitere").innerHTML = PRODUKTE.filter((x) => x !== p).map(vorschauBauen).join("");
   } else {
