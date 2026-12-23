@@ -154,7 +154,7 @@ if (produktBereich) {
   const id = new URLSearchParams(location.search).get("id");
   const p = PRODUKTE.find((x) => x.id === id);
   if (p) {
-    document.title = p.name + " – Neuhaus Instruments";
+    document.title = p.name + " – Totmann Instruments";
     const beschreibung = document.querySelector('meta[name="description"]');
     if (beschreibung) beschreibung.content = p.name + ": " + p.kurz + (p.demo ? " Demo kostenlos." : "");
     produktBereich.innerHTML = produktSeiteBauen(p);
