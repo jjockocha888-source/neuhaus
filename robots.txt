@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://neuhaus-instruments.de/sitemap.xml
+Sitemap: https://totmann-instruments.de/sitemap.xml

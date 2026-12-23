@@ -1,5 +1,5 @@
 // ============================================================
-//  NEUHAUS INSTRUMENTS – alle Inhalte der Seite an EINER Stelle
+//  TOTMANN INSTRUMENTS – alle Inhalte der Seite an EINER Stelle
 //  Hier änderst du Preise, Texte, Demo-Dateien und den Spenden-Link.
 //  Nach dem Ändern: Datei speichern, Seite im Browser neu laden.
 // ============================================================

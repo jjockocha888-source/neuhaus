@@ -1,4 +1,4 @@
-/* Neuhaus Instruments – Aussehen der Seite
+/* Totmann Instruments – Aussehen der Seite
    Farben stehen ganz oben: hier lässt sich der ganze Look ändern. */
 :root {
   --grund: #131315;        /* Hintergrund */
@@ -32,13 +32,17 @@ a { color: var(--akzent); }
 }
 .kopf .breite { display: flex; align-items: center; gap: 24px; height: 64px; }
 .marke { font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; color: var(--text); font-size: 26px; /* 15 px + 75 % */ }
-.marke span { color: var(--akzent); }
+.marke { display: inline-flex; align-items: center; gap: 12px; }
+.marke-zeichen { width: 40px; height: 40px; flex: none; }
+.marke-name span { color: var(--akzent); }
 .kopf nav { margin-left: auto; display: flex; gap: 22px; }
 .kopf nav a { color: var(--leise); text-decoration: none; font-size: 15px; }
 .kopf nav a:hover { color: var(--text); }
 
 /* ---------- Begrüßung ---------- */
 .held { padding: 72px 0 40px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+.held-logos { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.firmen-logo { width: 270px; height: auto; display: block; }
 .held h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.08; margin: 0 0 18px; letter-spacing: -.01em; }
 .held h1 em { font-style: normal; color: var(--akzent); }
 .held p { color: var(--leise); font-size: 18px; max-width: 620px; margin: 0 0 26px; }
@@ -261,7 +265,11 @@ a { color: var(--akzent); }
   .kopf .breite { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 2px; }
   .marke { font-size: 21px; white-space: nowrap; }
   .kopf nav { margin-left: 0; }
+  .marke { gap: 10px; }
+  .marke-zeichen { width: 34px; height: 34px; }
   .held { grid-template-columns: 1fr; padding-top: 44px; }
+  .held-logos { flex-direction: row; justify-content: space-between; }
+  .firmen-logo { width: 170px; }
   .raster { grid-template-columns: 1fr; }
   .fuss .breite { grid-template-columns: 1fr; }
 }
