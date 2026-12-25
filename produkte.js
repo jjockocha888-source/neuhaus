@@ -373,6 +373,7 @@ const PRODUKTE = [
     name: "Totmann Bing Bong",
     art: "Instrument + Android-App",
     status: "kommt in Kürze",
+    bild: "bilder/totmann-bing-bong.webp",
     kurz: "Stereo-Sample-Instrument mit Steckfeld: Kabel stecken, Regler wischen – und es spielt von selbst.",
     punkte: [
       "Spielt von selbst: Ab Werk ist GATE mit TRIG verkabelt",
@@ -400,6 +401,7 @@ const PRODUKTE = [
     name: "Totmann Groovebox",
     art: "Groovebox + Android-App",
     status: "kommt in Kürze",
+    bild: "bilder/totmann-groovebox.webp",
     kurz: "Sample-Groovebox: aufnehmen, schneiden, programmieren, mischen und Effekte fahren – alles in einer App.",
     punkte: [
       "16 Klänge mit Steps auf einer Seite, dazu Takte, Raster, Swing und Accent",
