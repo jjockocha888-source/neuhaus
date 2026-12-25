@@ -29,6 +29,7 @@ const EINSTELLUNGEN = {
 //   standalone / android: "bald"    = gibt es schon, Download folgt bald (noch kein Knopf)
 //                         "geplant" = noch nicht gebaut, Knopf zeigt „bald verfügbar“
 //                         später Dateiname im Ordner "downloads" = Download-Knopf wird aktiv
+//   karte: Kartengrafik für die Startseite (fehlt sie, erscheint die neutrale Karte mit Schädel)
 //   frueher: früherer Name, steht klein unter dem Namen (weglassen, wenn es keinen gibt)
 //   demoHinweis / probenHinweis: kurzer Hinweis, solange Demo oder Hörproben noch eine ältere Version zeigen
 //         – nach dem Austausch der Dateien die Zeile löschen
@@ -42,6 +43,7 @@ const PRODUKTE = [
     frueher: "Neuhaus Stahlwerk",
     art: "Instrument + Programm",
     bild: "bilder/neuhaus-klangofen.webp",
+    karte: "bilder/karte-klangofen.webp",
     kurz: "Analoger Synthesizer mit bissigem Filter – zweistimmig, einstimmig oder achtstimmig.",
     punkte: [
       "2 Oszillatoren mit je 4 Wellenformen und analogem Driften",
@@ -163,6 +165,7 @@ const PRODUKTE = [
     name: "Neuhaus Vakuum Voice Synthesizer",
     art: "Instrument + Programm",
     bild: "bilder/neuhaus-vakuum-voice.webp",
+    karte: "bilder/karte-vakuum-voice.webp",
     kurz: "Sprechender Synthesizer: Vier Leseköpfe fahren durch vier Wörter – Englisch, Deutsch und Russisch.",
     punkte: [
       "4 Wörter mit bis zu 9 Buchstaben, jedes mit eigenem Lesekopf (LFO)",
@@ -243,6 +246,7 @@ const PRODUKTE = [
     name: "Neuhaus Drone Voice Synth",
     art: "Instrument + Programm",
     bild: "bilder/neuhaus-drone-voice-synth.webp",
+    karte: "bilder/karte-drone-voice-synth.webp",
     kurz: "Drone-Synthesizer mit drei Stimmen – eine helle und zwei tiefe – für Flächen und Klanglandschaften.",
     punkte: [
       "Klingt sofort, ganz ohne Noten",
@@ -285,6 +289,7 @@ const PRODUKTE = [
     frueher: "FM Master Plug",
     art: "Instrument + Programm",
     bild: "bilder/neuhaus-fm.webp",
+    karte: "bilder/karte-fm.webp",
     kurz: "6-Operator-FM-Synthesizer und FM-Drum-Maschinen in einem Gerät.",
     punkte: [
       "6-Operator-FM mit 32 Algorithmen",

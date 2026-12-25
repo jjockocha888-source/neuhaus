@@ -18,17 +18,18 @@ function seiteVon(p) {
 const VORSCHAU_PUNKTE = 3; // so viele Stichpunkte zeigt die Vorschau
 
 function vorschauBauen(p) {
+  const nr = String(PRODUKTE.indexOf(p) + 1).padStart(2, "0");
   return `
     <a class="vorschau" href="${seiteVon(p)}" aria-label="${p.name} ansehen">
-      <img class="vorschau-bild" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy" decoding="async">
+      <img class="vorschau-karte" src="${p.karte || "bilder/karte-leer.webp"}" alt="" loading="lazy" decoding="async">
+      <div class="vorschau-kopf"><span class="vorschau-nr">${nr}</span><span class="art">${p.art}</span></div>
       <div class="vorschau-inhalt">
-        <div class="art">${p.art}</div>
         <h3>${p.name}</h3>
         <p class="kurz">${p.kurz}</p>
         <ul>${p.punkte.slice(0, VORSCHAU_PUNKTE).map((x) => `<li>${x}</li>`).join("")}</ul>
         <div class="vorschau-fuss">
           <span><span class="vorschau-preis">${preisText(p)}</span>${p.preis == null ? "" : ` <span class="preis-hinweis">geplant</span>`}</span>
-          <span class="vorschau-mehr">Ansehen →</span>
+          <span class="vorschau-mehr">Ansehen <span class="pfeil" aria-hidden="true">→</span></span>
         </div>
       </div>
     </a>`;
