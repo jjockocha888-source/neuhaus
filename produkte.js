@@ -29,6 +29,10 @@ const EINSTELLUNGEN = {
 //   standalone / android: "bald"    = gibt es schon, Download folgt bald (noch kein Knopf)
 //                         "geplant" = noch nicht gebaut, Knopf zeigt „bald verfügbar“
 //                         später Dateiname im Ordner "downloads" = Download-Knopf wird aktiv
+//   demoAndroid: Android-Demo (APK) im Ordner "downloads"; gibt es keine Windows-Demo, wird sie zum Hauptknopf
+//   preisArt: wofür der Preis gilt (Standard "VST3-Plug-in"), z. B. "Android-App"
+//   status: kurzer Hinweis auf Karte und Seite, z. B. "kommt in Kürze" (weglassen, wenn nicht nötig)
+//   bild: Bildschirmfoto; fehlt es, zeigt die Seite die neutrale Karte
 //   karte: Kartengrafik für die Startseite (fehlt sie, erscheint die neutrale Karte mit Schädel)
 //   frueher: früherer Name, steht klein unter dem Namen (weglassen, wenn es keinen gibt)
 //   demoHinweis / probenHinweis: kurzer Hinweis, solange Demo oder Hörproben noch eine ältere Version zeigen
@@ -119,8 +123,8 @@ const PRODUKTE = [
   },
   {
     id: "ukw-sampler",
-    name: "Neuhaus Sampler & Slicer",
-    frueher: "Neuhaus UKW Sampler",
+    name: "Totmann SamplerSlicer",
+    frueher: "Neuhaus Sampler & Slicer",
     art: "Instrument + Programm",
     bild: "bilder/neuhaus-sampler-slicer.webp",
     kurz: "Pattern-Maschine mit sechs Spuren und einem Live-Sampler, der die Aufnahme auf Knopfdruck zerschneidet.",
@@ -146,7 +150,8 @@ const PRODUKTE = [
     ],
     preis: 59,
     bundlePreis: 79,
-    demo: "Neuhaus_Sampler_Slicer_Demo.zip",
+    demo: "Totmann_SamplerSlicer_Demo.zip",
+    demoAndroid: "Totmann_SamplerSlicer_Demo.apk",
     probenHinweis: "aus Version 1.0 (UKW Sampler)",
     demoHinweis: "Die Anleitung beschreibt noch Version 1.0 (UKW Sampler). Die aktuelle Kurzhilfe zeigt die Taste HILFE im Gerät.",
     anleitung: "anleitungen/Neuhaus_UKW_Sampler_Anleitung.pdf",
@@ -361,6 +366,60 @@ const PRODUKTE = [
       mixer: "Kanal 5 – der Mixer startet den eingebauten Testklang",
     },
     standalone: "bald",
+    android: "bald",
+  },
+  {
+    id: "bing-bong",
+    name: "Totmann Bing Bong",
+    art: "Instrument + Android-App",
+    status: "kommt in Kürze",
+    kurz: "Stereo-Sample-Instrument mit Steckfeld: Kabel stecken, Regler wischen – und es spielt von selbst.",
+    punkte: [
+      "Spielt von selbst: Ab Werk ist GATE mit TRIG verkabelt",
+      "Steckfeld mit virtuellen Kabeln: antippen oder ziehen, mehrere Kabel je Buchse",
+      "Drei Ebenen je Regler: normal, mit SHIFT und mit BANK",
+      "Muster zufällig oder umgekehrt über die Buchsen G und C, Neustart über R",
+      "LENGTH: rechts vorwärts mit Ausklang, links rückwärts und anschwellend",
+      "Eigene WAV-, AIFF- und FLAC-Dateien: bis 32 Bänke mit 3 bis 32 Samples",
+      "Muster mit Rhythmen, Skalen und Sequenzlänge",
+      "Tempo per TAP",
+      "Audioeingang – das Mikrofonrecht wird erst beim Einschalten erfragt",
+      "Auf dem Handy: Weiterspielen bei ausgeschaltetem Bildschirm",
+    ],
+    preis: null,
+    preisArt: "Android-App",
+    demo: "",
+    demoAndroid: "Totmann_Bing_Bong_Demo.apk",
+    demoHinweis: "Frühe Fassung 0.1.0 für Android. In der Demo gibt es kein MIDI, kein Speichern und keinen Export.",
+    anleitung: "",
+    standalone: "geplant",
+    android: "bald",
+  },
+  {
+    id: "groovebox",
+    name: "Totmann Groovebox",
+    art: "Groovebox + Android-App",
+    status: "kommt in Kürze",
+    kurz: "Sample-Groovebox: aufnehmen, schneiden, programmieren, mischen und Effekte fahren – alles in einer App.",
+    punkte: [
+      "16 Klänge mit Steps auf einer Seite, dazu Takte, Raster, Swing und Accent",
+      "One-Shots in sieben Gruppen zu je 16, alle selbst erzeugt",
+      "Eigene WAV- und MP3-Dateien importieren, bis 6 Sekunden je Klang",
+      "Aufnehmen über das Mikrofon, Zuschneiden, Slices und Loops in Beats",
+      "Effekte als Insert, auf Bus A, Bus B und Master, mit FX-Hold und Makros",
+      "Motion: Reglerbewegungen aufzeichnen, weich oder gehalten",
+      "Mixer mit Fadern, Pan, Sends, Stumm und Solo",
+      "Song-Modus: Pattern aneinanderreihen und als WAV exportieren",
+      "Projekte zwischen Handy und PC tauschen",
+      "Ohne Konto, Cloud oder Internet",
+    ],
+    preis: null,
+    preisArt: "Android-App",
+    demo: "",
+    demoAndroid: "Totmann_Groovebox_Demo.apk",
+    demoHinweis: "Frühe Fassung 0.11.1 für Android. In der Demo gibt es kein MIDI, kein Speichern und keinen Export.",
+    anleitung: "",
+    standalone: "geplant",
     android: "bald",
   },
   {
