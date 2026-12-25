@@ -22,6 +22,7 @@ function vorschauBauen(p) {
   return `
     <a class="vorschau" href="${seiteVon(p)}" aria-label="${p.name} ansehen">
       <img class="vorschau-karte" src="${p.karte || "bilder/karte-leer.webp"}" alt="" loading="lazy" decoding="async">
+      <img class="vorschau-bild" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy" decoding="async">
       <div class="vorschau-kopf"><span class="vorschau-nr">${nr}</span><span class="art">${p.art}</span></div>
       <div class="vorschau-inhalt">
         <h3>${p.name}</h3>

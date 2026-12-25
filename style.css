@@ -198,6 +198,8 @@ a { color: var(--akzent); }
 #produkte .vorschau:last-child:nth-child(4n+1) .vorschau-karte { position: absolute; left: 0; top: 0; bottom: 0; width: max(220px, 24%); height: 100%; aspect-ratio: auto;
   -webkit-mask-image: linear-gradient(90deg, #000 65%, transparent); mask-image: linear-gradient(90deg, #000 65%, transparent); }
 #produkte .vorschau:last-child:nth-child(4n+1) .vorschau-kopf { position: static; padding-top: 22px; }
+#produkte .vorschau:last-child:nth-child(4n+1) .vorschau-bild { position: absolute; right: 22px; top: 50%; width: min(32%, 420px); margin: 0; transform: translateY(-50%) rotate(-.6deg); }
+@media (min-width: 721px) { #produkte .vorschau:last-child:nth-child(4n+1) .vorschau-inhalt { margin-right: min(40%, 500px); } }
 #produkte .vorschau:last-child:nth-child(4n+1) .vorschau-inhalt { margin-top: 18px; max-width: 860px; }
 
 .vorschau {
@@ -207,7 +209,7 @@ a { color: var(--akzent); }
   transition: transform .25s, border-color .25s, box-shadow .25s;
 }
 /* Kartengrafik: Ring mit Schädel und Bernstein-Welle, unten weich ins Dunkel auslaufend */
-.vorschau-karte { display: block; width: 100%; aspect-ratio: 506 / 540; object-fit: cover; object-position: center 52%;
+.vorschau-karte { display: block; width: 100%; aspect-ratio: 506 / 400; object-fit: cover; object-position: center 52%;
   -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
   transition: transform .6s ease, filter .3s; filter: saturate(.95) brightness(.95); }
 .vorschau:hover, .vorschau:focus-visible { transform: translateY(-4px); border-color: var(--akzent-dunkel); outline: none;
@@ -217,7 +219,12 @@ a { color: var(--akzent); }
   text-shadow: 0 1px 8px rgba(0,0,0,.9); }
 .vorschau-nr { font-family: var(--schrift-logo); font-size: 26px; font-weight: 500; color: var(--akzent); line-height: 1; }
 .vorschau-kopf .art { margin: 0; font-family: var(--schrift-logo); font-size: 11px; letter-spacing: .22em; color: var(--text); opacity: .8; text-align: right; }
-.vorschau-inhalt { flex: 1; margin-top: -34px; position: relative; padding: 0 18px 18px; display: flex; flex-direction: column; }
+/* Bildschirmfoto des Plug-ins: wie ein aufgeklebtes Foto über der Grafik */
+.vorschau-bild { position: relative; z-index: 1; display: block; width: calc(100% - 36px); margin: -64px 18px 16px; aspect-ratio: 16 / 9; object-fit: contain;
+  background: #0b0b0c; padding: 5px; border: 1px solid #3a3936; border-radius: 3px; box-shadow: 0 10px 26px rgba(0,0,0,.7); transform: rotate(-.6deg);
+  transition: transform .3s; }
+.vorschau:hover .vorschau-bild { transform: rotate(0deg) scale(1.02); }
+.vorschau-inhalt { flex: 1; margin-top: 0; position: relative; padding: 0 18px 18px; display: flex; flex-direction: column; }
 .vorschau h3 { margin: 0 0 8px; font-size: clamp(24px, 2.1vw, 32px); line-height: 1.02; text-transform: uppercase; font-weight: 600; letter-spacing: .01em; }
 .vorschau .kurz { color: #c9c7c2; margin: 0 0 10px; font-size: 14px; line-height: 1.45; }
 .vorschau ul { margin: 0 0 14px; padding-left: 16px; font-size: 13px; line-height: 1.4; color: var(--leise); overflow-wrap: break-word; }
@@ -237,6 +244,7 @@ a { color: var(--akzent); }
   #produkte .vorschau:last-child:nth-child(4n+1) .vorschau-karte { position: static; width: 100%; aspect-ratio: 506 / 420; height: auto;
     -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent); mask-image: linear-gradient(180deg, #000 72%, transparent); }
   #produkte .vorschau:last-child:nth-child(4n+1) .vorschau-kopf { position: absolute; }
+  #produkte .vorschau:last-child:nth-child(4n+1) .vorschau-bild { position: relative; right: auto; top: auto; width: calc(100% - 36px); margin: -64px 18px 16px; transform: rotate(-.6deg); }
   #produkte .vorschau:last-child:nth-child(4n+1) .vorschau-inhalt { margin-top: -34px; }
 }
 
