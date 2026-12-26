@@ -21,7 +21,7 @@ const EINSTELLUNGEN = {
 //   id:    kurzer Name für die Adresse der eigenen Seite (produkt.html?id=...) – nicht mehr ändern, sonst gehen Links kaputt
 //   preis: Zahl in Euro (ohne €-Zeichen) – nur das VST3-Plug-in; null = „Preis folgt“
 //   bundlePreis: Zahl in Euro für das Bundle (VST3 + Windows-Programm + Android-App)
-//   demo:  Dateiname im Ordner "downloads" (z. B. "Neuhaus_Klangofen_Demo.zip").
+//   demo:  Dateiname im Ordner "downloads" (z. B. "Totmann_Klangofen_Demo.zip").
 //          Leer lassen ("") = Knopf zeigt „Demo folgt bald“.
 //   anleitung: PDF im Ordner "anleitungen"; leer lassen ("") = „Anleitung folgt bald“
 //   punkte:     die Eigenschaften (Liste, beliebig viele)
@@ -44,10 +44,10 @@ const EINSTELLUNGEN = {
 const PRODUKTE = [
   {
     id: "stahlwerk",
-    name: "Neuhaus Klangofen",
+    name: "Totmann Klangofen",
     frueher: "Neuhaus Stahlwerk",
     art: "Instrument + Programm",
-    bild: "bilder/neuhaus-klangofen.webp",
+    bild: "bilder/totmann-klangofen.webp",
     karte: "bilder/karte-klangofen.webp",
     kurz: "Analoger Synthesizer mit bissigem Filter – zweistimmig, einstimmig oder achtstimmig.",
     punkte: [
@@ -73,8 +73,8 @@ const PRODUKTE = [
     ],
     preis: 39,
     bundlePreis: 59,
-    demo: "Neuhaus_Klangofen_Demo.zip",
-    anleitung: "anleitungen/Neuhaus_Klangofen_Anleitung.pdf",
+    demo: "Totmann_Klangofen_Demo.zip",
+    anleitung: "anleitungen/Totmann_Klangofen_Anleitung.pdf",
     midi: {
       noten: "Noten mit Anschlagstärke; Pitch Bend für beide Oszillatoren, einstellbar von ±1 bis ±12 Halbtönen",
       regler: "Modulationsrad steuert das Vibrato, CC 64 das Haltepedal",
@@ -86,9 +86,9 @@ const PRODUKTE = [
   },
   {
     id: "drum-machine",
-    name: "Neuhaus Drum Machine",
+    name: "Totmann Drum Machine",
     art: "Instrument + Programm",
-    bild: "bilder/neuhaus-drum-machine.webp",
+    bild: "bilder/totmann-drum-machine.webp",
     kurz: "Drum-Synthesizer mit 16 Spuren und Step-Sequenzer – alle Klänge werden berechnet, keine Samples.",
     punkte: [
       "16 Spuren, 27 Klangerzeuger: analog, FM, physikalische Modelle, Grundbausteine und Eingang",
@@ -112,8 +112,8 @@ const PRODUKTE = [
     ],
     preis: 49,
     bundlePreis: 69,
-    demo: "Neuhaus_Drum_Machine_Demo.zip",
-    anleitung: "anleitungen/Neuhaus_Drum_Machine_Anleitung.pdf",
+    demo: "Totmann_Drum_Machine_Demo.zip",
+    anleitung: "anleitungen/Totmann_Drum_Machine_Anleitung.pdf",
     midi: {
       noten: "Noten 36–51 spielen die Spuren 1–16 mit Anschlagstärke",
       takt: "Der Sequenzer folgt Tempo, Start/Stopp und Songposition der Musiksoftware",
@@ -168,9 +168,9 @@ const PRODUKTE = [
   },
   {
     id: "vakuum-voice",
-    name: "Neuhaus Vakuum Voice Synthesizer",
+    name: "Totmann Vakuum Voice Synthesizer",
     art: "Instrument + Programm",
-    bild: "bilder/neuhaus-vakuum-voice.webp",
+    bild: "bilder/totmann-vakuum-voice.webp",
     karte: "bilder/karte-vakuum-voice.webp",
     kurz: "Sprechender Synthesizer: Vier Leseköpfe fahren durch vier Wörter – Englisch, Deutsch und Russisch.",
     punkte: [
@@ -196,9 +196,9 @@ const PRODUKTE = [
     ],
     preis: 39,
     bundlePreis: 59,
-    demo: "Neuhaus_Vakuum_Voice_Synthesizer_Demo.zip",
+    demo: "Totmann_Vakuum_Voice_Synthesizer_Demo.zip",
     probenHinweis: "aus Version 1.0",
-    anleitung: "anleitungen/Neuhaus_Vakuum_Voice_Synthesizer_Anleitung.pdf",
+    anleitung: "anleitungen/Totmann_Vakuum_Voice_Synthesizer_Anleitung.pdf",
     midi: {
       noten: "Noten starten die Leseköpfe am Wortanfang und bestimmen auf Wunsch die Tonhöhe; Pitch Bend ±2 Halbtöne",
       takt: "Leseköpfe und Echo folgen auf Wunsch dem Songtempo",
@@ -209,9 +209,9 @@ const PRODUKTE = [
   },
   {
     id: "vakuum-synthesizer",
-    name: "Neuhaus Vakuum Synthesizer",
+    name: "Totmann Vakuum Synthesizer",
     art: "Instrument + Programm",
-    bild: "bilder/neuhaus-vakuum-synthesizer.webp",
+    bild: "bilder/totmann-vakuum-synthesizer.webp",
     kurz: "Einstimmiger Synthesizer mit nachgebildeter Hochspannungs-Gasentladung.",
     punkte: [
       "Modell einer Gasentladungsröhre: Zünden, Fehlzündung, Lichtbogen, Knistern",
@@ -236,8 +236,8 @@ const PRODUKTE = [
     ],
     preis: 29,
     bundlePreis: 49,
-    demo: "Neuhaus_Vakuum_Synthesizer_Demo.zip",
-    anleitung: "anleitungen/Neuhaus_Vakuum_Synthesizer_Anleitung.pdf",
+    demo: "Totmann_Vakuum_Synthesizer_Demo.zip",
+    anleitung: "anleitungen/Totmann_Vakuum_Synthesizer_Anleitung.pdf",
     midi: {
       noten: "einstimmig, die letzte Note hat Vorrang; Noten 0–6 lösen die 7 Akzentarten aus; Pitch Bend ±2 Halbtöne",
       trommel: "auf dem Trommel-Kanal spielen die Noten 35–83 die Klänge 1–49",
@@ -249,9 +249,9 @@ const PRODUKTE = [
   },
   {
     id: "drone-voice-synth",
-    name: "Neuhaus Drone Voice Synth",
+    name: "Totmann Drone Voice Synth",
     art: "Instrument + Programm",
-    bild: "bilder/neuhaus-drone-voice-synth.webp",
+    bild: "bilder/totmann-drone-voice-synth.webp",
     karte: "bilder/karte-drone-voice-synth.webp",
     kurz: "Drone-Synthesizer mit drei Stimmen – eine helle und zwei tiefe – für Flächen und Klanglandschaften.",
     punkte: [
@@ -276,9 +276,9 @@ const PRODUKTE = [
     ],
     preis: 29,
     bundlePreis: 49,
-    demo: "Neuhaus_Drone_Voice_Synth_Demo.zip",
+    demo: "Totmann_Drone_Voice_Synth_Demo.zip",
     probenHinweis: "aus Version 1.0",
-    anleitung: "anleitungen/Neuhaus_Drone_Voice_Synth_Anleitung.pdf",
+    anleitung: "anleitungen/Totmann_Drone_Voice_Synth_Anleitung.pdf",
     midi: {
       noten: "eine Note verschiebt alle drei Stimmen gemeinsam, Note 60 ist die Ausgangslage; Pitch Bend von ±1 bis ±24 Halbtönen",
       regler: "alle Klangregler über CC; Modulationsrad steuert das Pendel-Tempo, CC 64 das Haltepedal",
@@ -291,10 +291,10 @@ const PRODUKTE = [
   },
   {
     id: "fm-master-plug",
-    name: "Neuhaus FM",
+    name: "Totmann FM",
     frueher: "FM Master Plug",
     art: "Instrument + Programm",
-    bild: "bilder/neuhaus-fm.webp",
+    bild: "bilder/totmann-fm.webp",
     karte: "bilder/karte-fm.webp",
     kurz: "6-Operator-FM-Synthesizer und FM-Drum-Maschinen in einem Gerät.",
     punkte: [
@@ -320,8 +320,8 @@ const PRODUKTE = [
     ],
     preis: 39,
     bundlePreis: 59,
-    demo: "Neuhaus_FM_Demo.zip",
-    anleitung: "anleitungen/Neuhaus_FM_Anleitung.pdf",
+    demo: "Totmann_FM_Demo.zip",
+    anleitung: "anleitungen/Totmann_FM_Anleitung.pdf",
     midi: {
       noten: "Noten mit Anschlagstärke; Pitch Bend einstellbar von 0 bis 24 Halbtönen",
       regler: "Modulationsrad verstärkt das Vibrato, CC 64 ist das Haltepedal",
@@ -333,9 +333,9 @@ const PRODUKTE = [
   },
   {
     id: "master-plug",
-    name: "Neuhaus Master Plug",
+    name: "Totmann Master Plug",
     art: "Effekt + Programm",
-    bild: "bilder/neuhaus-master-plug.webp",
+    bild: "bilder/totmann-master-plug.webp",
     kurz: "Drive, Filter, Delay und Modulation in einem Effekt.",
     punkte: [
       "Sättigung: Röhre, Germanium oder Op-Amp",
@@ -360,8 +360,8 @@ const PRODUKTE = [
     ],
     preis: 29,
     bundlePreis: 49,
-    demo: "Neuhaus_Master_Plug_Demo.zip",
-    anleitung: "anleitungen/Neuhaus_Master_Plug_Anleitung.pdf",
+    demo: "Totmann_Master_Plug_Demo.zip",
+    anleitung: "anleitungen/Totmann_Master_Plug_Anleitung.pdf",
     midi: {
       takt: "LFO und Delay folgen auf Wunsch dem Songtempo",
       mixer: "Kanal 5 – der Mixer startet den eingebauten Testklang",
@@ -460,7 +460,7 @@ const PRODUKTE = [
     name: "Totmann Mixer",
     frueher: "Neuhaus Mixer",
     art: "MIDI-Mischpult + Programm",
-    bild: "bilder/neuhaus-mixer.webp",
+    bild: "bilder/totmann-mixer.webp",
     kurz: "MIDI-Mischpult und Taktgeber für die acht Totmann-Instrumente. Jedes Instrument spielt seinen Ton selbst, der Mixer steuert.",
     punkte: [
       "8 feste Kanäle, einer für jedes Totmann-Instrument",
