@@ -6,7 +6,7 @@
   <title>Totmann Instruments – Plug-ins für Windows</title>
   <meta name="description" content="Eigene Synthesizer, Drum-Maschinen und Effekte als VST3-Plug-ins für Windows. Demos kostenlos zum Ausprobieren.">
   <link rel="canonical" href="https://totmann-instruments.de/">
-  <meta name="theme-color" content="#131315">
+  <meta name="theme-color" content="#101213">
   <link rel="icon" href="favicon.ico?v=2" sizes="any">
   <link rel="icon" href="bilder/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="bilder/apple-touch-icon.png?v=2">
@@ -22,7 +22,9 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Totmann Instruments – Eigene Klangwerkzeuge. Zum Ausprobieren.">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="preload" href="schriften/oswald-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="bilder/hero-hintergrund-schaedel.webp" as="image" media="(min-width: 721px)">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -38,24 +40,26 @@
     </div>
   </header>
 
-  <main class="breite">
-    <section class="held">
-      <div>
+  <section class="held">
+    <div class="breite held-innen">
+      <div class="held-text">
+        <div class="label">VST®3-Plug-ins für Windows</div>
         <h1>Eigene Klangwerkzeuge.<br><em>Zum Ausprobieren.</em></h1>
         <p>Synthesizer, Drum-Maschinen und Effekte, entworfen in Deutschland. Als VST®3-Plug-in für Windows, bald auch als Standalone und als Android-App. Mit MIDI-Clock und steuerbar über externe MIDI-Controller.</p>
         <div class="fakten">
-          <span class="chip"><span id="anzahl">9</span> Plug-ins</span>
+          <span class="chip"><span id="anzahl">12</span> Instrumente</span>
           <span class="chip">Windows 10 / 11 · 64 Bit</span>
           <span class="chip">Demos kostenlos</span>
         </div>
+        <a class="knopf haupt held-knopf" href="#plugins">Plug-ins entdecken <span aria-hidden="true">→</span></a>
       </div>
-      <div class="held-logos">
-        <img class="firmen-logo" src="bilder/totmann-logo.svg" alt="Totmann Instruments" width="1060" height="988">
-        <img class="vst-logo" src="bilder/vst-compatible-logo.png" alt="VST Compatible – VST is a registered trademark of Steinberg Media Technologies GmbH">
-      </div>
-    </section>
+      <img class="vst-logo held-vst" src="bilder/vst-compatible-logo.png" alt="VST Compatible – VST is a registered trademark of Steinberg Media Technologies GmbH">
+    </div>
+  </section>
 
+  <main class="breite weit">
     <section id="plugins">
+      <div class="label abschnitt-label">Alle Plug-ins</div>
       <div class="raster" id="produkte">
         <!-- Die Karten werden aus produkte.js gebaut -->
       </div>
@@ -67,11 +71,11 @@
       <div class="spalten">
         <div>
           <h3>1 · Laden</h3>
-          <p>Demo laden und die ZIP-Datei entpacken.</p>
+          <p>Demo laden und die ZIP-Datei entpacken. Android-Demos sind eine APK-Datei: auf dem Handy öffnen und die Installation aus dieser Quelle erlauben.</p>
         </div>
         <div>
           <h3>2 · Installieren</h3>
-          <p>Den Ordner mit der Endung <code>.vst3</code> nach <code>C:\Program Files\Common Files\VST3</code> kopieren.</p>
+          <p>Den Ordner mit der Endung <code>.vst3</code> nach <code>C:\Program Files\Common Files\VST3</code> kopieren. Liegt in der ZIP-Datei eine Setup-Datei, reicht ein Doppelklick darauf, sie richtet alles ein.</p>
         </div>
         <div>
           <h3>3 · Spielen</h3>
@@ -111,7 +115,7 @@
     </div>
   </footer>
 
-  <script src="produkte.js?v=12"></script>
-  <script src="seite.js?v=11"></script>
+  <script src="produkte.js?v=13"></script>
+  <script src="seite.js?v=12"></script>
 </body>
 </html>

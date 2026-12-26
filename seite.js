@@ -18,17 +18,20 @@ function seiteVon(p) {
 const VORSCHAU_PUNKTE = 3; // so viele Stichpunkte zeigt die Vorschau
 
 function vorschauBauen(p) {
+  const nr = String(PRODUKTE.indexOf(p) + 1).padStart(2, "0");
   return `
-    <a class="vorschau" href="${seiteVon(p)}" aria-label="${p.name} ansehen">
-      <img class="vorschau-bild" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy" decoding="async">
+    <a class="vorschau${p.id === "mixer" ? " breit" : ""}" href="${seiteVon(p)}" aria-label="${p.name} ansehen">
+      <img class="vorschau-karte" src="${p.karte || "bilder/karte-leer.webp"}" alt="" loading="lazy" decoding="async">
+      ${p.bild ? `<img class="vorschau-bild" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy" decoding="async">` : ""}
+      <div class="vorschau-kopf"><span class="vorschau-nr">${nr}</span><span class="art">${p.art}</span></div>
+      ${p.status ? `<span class="status">${p.status}</span>` : ""}
       <div class="vorschau-inhalt">
-        <div class="art">${p.art}</div>
         <h3>${p.name}</h3>
         <p class="kurz">${p.kurz}</p>
         <ul>${p.punkte.slice(0, VORSCHAU_PUNKTE).map((x) => `<li>${x}</li>`).join("")}</ul>
         <div class="vorschau-fuss">
           <span><span class="vorschau-preis">${preisText(p)}</span>${p.preis == null ? "" : ` <span class="preis-hinweis">geplant</span>`}</span>
-          <span class="vorschau-mehr">Ansehen →</span>
+          <span class="vorschau-mehr">Ansehen <span class="pfeil" aria-hidden="true">→</span></span>
         </div>
       </div>
     </a>`;
@@ -36,9 +39,13 @@ function vorschauBauen(p) {
 
 // ------------------------------------------------------------ Instrument-Seite: alles zu einem Instrument
 function produktSeiteBauen(p) {
+  // Windows-Demo (ZIP) als Hauptknopf; gibt es nur eine Android-Demo (APK), wird sie zum Hauptknopf
+  const androidDemo = (klasse, text) => `<a class="knopf ${klasse}" href="downloads/${encodeURI(p.demoAndroid)}" download type="application/vnd.android.package-archive">${text}</a>`;
   const demoKnopf = p.demo
-    ? `<a class="knopf haupt" href="downloads/${encodeURI(p.demo)}" download>Demo kostenlos laden</a>`
-    : `<span class="knopf haupt" aria-disabled="true" title="Die Demo-Fassung wird gerade vorbereitet">Demo folgt bald</span>`;
+    ? `<a class="knopf haupt" href="downloads/${encodeURI(p.demo)}" download>Demo kostenlos laden</a>${p.demoAndroid ? androidDemo("neben", "Android-Demo (APK)") : ""}`
+    : p.demoAndroid
+      ? androidDemo("haupt", "Android-Demo kostenlos laden")
+      : `<span class="knopf haupt" aria-disabled="true" title="Die Demo-Fassung wird gerade vorbereitet">Demo folgt bald</span>`;
 
   const anleitungKnopf = p.anleitung
     ? `<a class="knopf neben" href="${p.anleitung}" target="_blank" rel="noopener">Anleitung (PDF)</a>`
@@ -47,22 +54,24 @@ function produktSeiteBauen(p) {
   return `
     <a class="zurueck" href="index.html#plugins">← Alle Instrumente</a>
     <div class="produkt-raster${p.hoerproben && p.hoerproben.length ? "" : " ohne-proben"}">
-      <img class="bild produkt-bild" src="${p.bild}" alt="Oberfläche von ${p.name}" fetchpriority="high" decoding="async">
+      <img class="bild produkt-bild" src="${p.bild || "bilder/karte-leer.webp"}" alt="${p.bild ? "Oberfläche von " + p.name : ""}" fetchpriority="high" decoding="async"${p.bild ? "" : ' style="object-fit:cover;max-height:520px"'}>
       <div class="tafel produkt-kasse">
         <div class="art">${p.art}</div>
+        ${p.status ? `<span class="status status-seite">${p.status}</span>` : ""}
         <h1>${p.name}</h1>
         ${p.frueher ? `<p class="frueher">früher ${p.frueher}</p>` : ""}
         <p class="kurz">${p.kurz}</p>
         <div class="preiszeile">
           <span class="preis">${preisText(p)}</span>
-          <span class="preis-hinweis"><b>VST3-Plug-in</b> · ${p.preis == null ? "bald erhältlich" : EINSTELLUNGEN.preisHinweis}</span>
+          <span class="preis-hinweis"><b>${p.preisArt || "VST3-Plug-in"}</b> · ${p.preis == null ? "bald erhältlich" : EINSTELLUNGEN.preisHinweis}</span>
         </div>
         ${bundleBauen(p)}
         <div class="knoepfe">
           ${demoKnopf}
           ${anleitungKnopf}
         </div>
-        ${p.demo && p.demoHinweis ? `<p class="demo-hinweis">${p.demoHinweis}</p>` : ""}
+        ${(p.demo || p.demoAndroid) && p.demoHinweis ? `<p class="demo-hinweis">${p.demoHinweis}</p>` : ""}
+        ${p.demoAndroid ? `<p class="demo-hinweis">Android: APK auf dem Handy öffnen und die Installation aus dieser Quelle erlauben.</p>` : ""}
         <div class="fassungen">
           ${fassungBauen("Windows-Programm (Standalone)", p.standalone)}
           ${fassungBauen("Android-App", p.android)}
@@ -156,7 +165,7 @@ if (produktBereich) {
   if (p) {
     document.title = p.name + " – Totmann Instruments";
     const beschreibung = document.querySelector('meta[name="description"]');
-    if (beschreibung) beschreibung.content = p.name + ": " + p.kurz + (p.demo ? " Demo kostenlos." : "");
+    if (beschreibung) beschreibung.content = p.name + ": " + p.kurz + (p.demo || p.demoAndroid ? " Demo kostenlos." : "");
     produktBereich.innerHTML = produktSeiteBauen(p);
     document.getElementById("weitere").innerHTML = PRODUKTE.filter((x) => x !== p).map(vorschauBauen).join("");
   } else {
