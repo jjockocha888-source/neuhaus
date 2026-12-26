@@ -227,6 +227,7 @@ a { color: var(--akzent); }
 /* „kommt in Kürze“ */
 .status { position: absolute; z-index: 2; left: 18px; top: 52px; font-family: var(--schrift-logo); font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
   color: #1a1205; background: var(--akzent); padding: 4px 10px; border-radius: 2px; transform: rotate(-2deg); box-shadow: 0 4px 12px rgba(0,0,0,.5); }
+.status-karte { display: none; }
 .status-seite { position: static; display: inline-block; align-self: flex-start; width: fit-content; margin: 6px 0 4px; }
 .vorschau:not(:has(.vorschau-bild)) .vorschau-inhalt { margin-top: -30px; }
 .vorschau-inhalt { flex: 1; margin-top: 0; position: relative; padding: 0 18px 18px; display: flex; flex-direction: column; }
@@ -253,6 +254,23 @@ a { color: var(--akzent); }
   #produkte .vorschau.breit .vorschau-inhalt { margin-top: -34px; }
 }
 
+/* Bildschirmfoto im Hochformat (z. B. Bing Bong auf dem Handy): oberer Teil im höheren Rahmen */
+.vorschau-bild.hoch { aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; }
+
+/* Handy: das Bildschirmfoto beginnt so weit unter der Nummer, wie die Nummer vom oberen Rand entfernt ist (je 16 px).
+   Die Kartengrafik liegt dahinter. */
+@media (max-width: 720px) {
+  #produkte .vorschau:has(.vorschau-bild) .vorschau-karte,
+  #weitere .vorschau:has(.vorschau-bild) .vorschau-karte { position: absolute; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: 506 / 400; }
+  #produkte .vorschau .vorschau-bild, #produkte .vorschau.breit .vorschau-bild,
+  #weitere .vorschau .vorschau-bild { margin: 58px 18px 18px; }
+  #produkte .vorschau:has(.vorschau-bild) .vorschau-inhalt,
+  #weitere .vorschau:has(.vorschau-bild) .vorschau-inhalt { margin-top: 0; }
+  /* „kommt in Kürze“ steht auf dem Handy über dem Namen, damit es das Bildschirmfoto nicht verdeckt */
+  .vorschau:has(.vorschau-bild) > .status { display: none; }
+  .vorschau:has(.vorschau-bild) .status-karte { display: inline-block; position: static; align-self: flex-start; margin: 0 0 12px; }
+}
+
 /* ---------- Instrument-Seite (produkt.html) ---------- */
 .produkt-seite { padding: 28px 24px 40px; }
 .zurueck { display: inline-block; margin-bottom: 18px; color: var(--leise); text-decoration: none; font-size: 15px; }
@@ -270,6 +288,7 @@ a { color: var(--akzent); }
 .produkt-midi { grid-area: midi; display: flex; }
 .produkt-bild { width: 100%; display: block; background: #0b0b0c; border: 1px solid var(--linie); border-radius: var(--radius);
   padding: 10px; cursor: zoom-in; }
+.produkt-bild.hoch { max-height: 760px; object-fit: contain; }
 .produkt-kasse h1 { margin: 0 0 8px; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; }
 .produkt-kasse .kurz { color: var(--leise); margin: 0 0 16px; }
 .produkt-kasse .preiszeile { margin-top: 0; }
