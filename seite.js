@@ -22,10 +22,11 @@ function vorschauBauen(p) {
   return `
     <a class="vorschau${p.id === "mixer" ? " breit" : ""}" href="${seiteVon(p)}" aria-label="${p.name} ansehen">
       <img class="vorschau-karte" src="${p.karte || "bilder/karte-leer.webp"}" alt="" loading="lazy" decoding="async">
-      ${p.bild ? `<img class="vorschau-bild" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy" decoding="async">` : ""}
+      ${p.bild ? `<img class="vorschau-bild${p.bildHoch ? " hoch" : ""}" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy" decoding="async">` : ""}
       <div class="vorschau-kopf"><span class="vorschau-nr">${nr}</span><span class="art">${p.art}</span></div>
       ${p.status ? `<span class="status">${p.status}</span>` : ""}
       <div class="vorschau-inhalt">
+        ${p.status ? `<span class="status status-karte">${p.status}</span>` : ""}
         <h3>${p.name}</h3>
         <p class="kurz">${p.kurz}</p>
         <ul>${p.punkte.slice(0, VORSCHAU_PUNKTE).map((x) => `<li>${x}</li>`).join("")}</ul>
@@ -54,7 +55,7 @@ function produktSeiteBauen(p) {
   return `
     <a class="zurueck" href="index.html#plugins">← Alle Instrumente</a>
     <div class="produkt-raster${p.hoerproben && p.hoerproben.length ? "" : " ohne-proben"}">
-      <img class="bild produkt-bild" src="${p.bild || "bilder/karte-leer.webp"}" alt="${p.bild ? "Oberfläche von " + p.name : ""}" fetchpriority="high" decoding="async"${p.bild ? "" : ' style="object-fit:cover;max-height:520px"'}>
+      <img class="bild produkt-bild${p.bildHoch ? " hoch" : ""}" src="${p.bild || "bilder/karte-leer.webp"}" alt="${p.bild ? "Oberfläche von " + p.name : ""}" fetchpriority="high" decoding="async"${p.bild ? "" : ' style="object-fit:cover;max-height:520px"'}>
       <div class="tafel produkt-kasse">
         <div class="art">${p.art}</div>
         ${p.status ? `<span class="status status-seite">${p.status}</span>` : ""}
@@ -111,7 +112,7 @@ function bundleBauen(p) {
 function midiBauen(p) {
   if (!p.midi) return "";
   const zeilen = [["noten", "Noten"], ["trommel", "Trommel-Kanal"], ["regler", "Regler"], ["takt", "Takt"], ["ausgabe", "MIDI-Ausgabe"],
-    ["vst3", "VST3-Plug-in"], ["standalone", "Windows-Programm"], ["android", "Android-App"], ["mixer", "Neuhaus Mixer"]]
+    ["vst3", "VST3-Plug-in"], ["standalone", "Windows-Programm"], ["android", "Android-App"], ["mixer", "Totmann Mixer"]]
     .filter(([k]) => p.midi[k])
     .map(([k, titel]) => `<div class="midi-zeile"><span class="midi-name">${titel}</span><span class="midi-text">${p.midi[k]}</span></div>`);
   if (!zeilen.length) return "";
