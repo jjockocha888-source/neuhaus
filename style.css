@@ -268,6 +268,24 @@ a { color: var(--akzent); }
   #produkte .vorschau.breit .vorschau-inhalt { margin-top: -34px; }
 }
 
+/* Bildschirmfoto direkt unter der Nummer, die Kartengrafik liegt dahinter (nicht bei der breiten Mixer-Karte der Startseite) */
+@media (min-width: 721px) {
+.vorschau:not(#produkte .breit):has(.vorschau-bild) .vorschau-karte { position: absolute; left: 0; top: 0; width: 100%; height: auto; aspect-ratio: 506 / 400; }
+.vorschau:not(#produkte .breit) .vorschau-bild { margin: 54px 18px 18px; }
+/* „kommt in Kürze“ steht dann unter dem Bild */
+.vorschau:not(#produkte .breit):has(.vorschau-bild) > .status { display: none; }
+.vorschau:not(#produkte .breit):has(.vorschau-bild) .status-karte { display: inline-block; position: static; align-self: flex-start; margin: 0 0 12px; }
+}
+
+/* schmale Karten unter „Weitere Instrumente“: Preis und Art bleiben einzeilig */
+.vorschau-preis, .vorschau-kopf .art { white-space: nowrap; }
+#weitere .vorschau-preis { font-size: 21px; }
+#produkte .vorschau.breit .vorschau-fuss { flex-wrap: wrap; }
+@media (max-width: 370px) { .vorschau-preis { font-size: 21px; } }
+#weitere .vorschau-kopf .art { font-size: 10px; letter-spacing: .04em; }
+/* breite Mixer-Karte: Art neben der Nummer statt hinter dem Bild */
+@media (min-width: 721px) { #produkte .vorschau.breit .vorschau-kopf { justify-content: flex-start; gap: 18px; } }
+
 /* Bildschirmfoto im Hochformat (z. B. Bing Bong auf dem Handy): oberer Teil im höheren Rahmen */
 .vorschau-bild.hoch { aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; }
 
