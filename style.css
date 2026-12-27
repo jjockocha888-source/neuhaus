@@ -84,12 +84,12 @@ a { color: var(--akzent); }
 .held {
   position: relative; overflow: hidden; border-bottom: 1px solid var(--linie);
   min-height: min(88vh, 860px); display: flex; align-items: center;
-  background: var(--grund) url("bilder/hero-hintergrund-schaedel.webp") center right / cover no-repeat;
+  background: var(--grund) url("bilder/hero-schaedel-gross.webp") calc(68.4% + 3vw) 50% / auto 100% no-repeat; /* Kreis oben und unten leicht angeschnitten */
 }
 .held::before { content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(16,18,19,.96) 0%, rgba(16,18,19,.82) 30%, rgba(16,18,19,.25) 58%, rgba(16,18,19,0) 75%),
-    linear-gradient(0deg, rgba(16,18,19,1) 0%, rgba(16,18,19,0) 22%); }
+    linear-gradient(90deg, rgba(16,18,19,.96) 0%, rgba(16,18,19,.92) 34%, rgba(16,18,19,.74) 50%, rgba(16,18,19,.12) 66%, rgba(16,18,19,0) 74%),
+    linear-gradient(0deg, rgba(16,18,19,.8) 0%, rgba(16,18,19,0) 9%); }
 /* gerissene Papierkante am unteren Rand */
 .held::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 18px; background: var(--grund);
   clip-path: polygon(0 60%, 4% 35%, 9% 70%, 14% 40%, 18% 62%, 23% 30%, 29% 66%, 34% 45%, 40% 72%, 45% 38%, 51% 64%, 56% 42%, 62% 70%, 67% 36%, 73% 60%, 78% 44%, 84% 70%, 89% 40%, 95% 64%, 100% 46%, 100% 100%, 0 100%); }
@@ -102,7 +102,11 @@ a { color: var(--akzent); }
 .held p { color: #c9c7c2; font-size: 18px; max-width: 580px; margin: 0 0 26px; text-shadow: 0 1px 12px rgba(0,0,0,.8); }
 .held .fakten { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
 .held-knopf { padding: 14px 24px; }
-.held-vst { position: absolute; right: 24px; bottom: 34px; opacity: .8; }
+.held-vst { position: absolute; right: calc((min(100vw, 1180px) - 100vw) / 2 + 24px); bottom: 30px; opacity: .8; }
+@media (min-width: 721px) and (max-width: 1180px) {
+  .held { background-position: calc(68.4% + 13vw) 50%; }
+  .held .fakten { max-width: 470px; } .held p { max-width: 480px; }
+}
 .chip { font-family: var(--schrift-titel); border: 1px solid #3a3b3a; border-radius: 99px; padding: 6px 16px; font-size: 13px;
   letter-spacing: .08em; text-transform: uppercase; color: var(--text); background: rgba(16,18,19,.55); }
 
@@ -390,7 +394,7 @@ a { color: var(--akzent); }
   .marke-zeichen { width: 34px; height: 34px; }
   /* Handy: Schädel oben, Text darunter auf dunklem Verlauf */
   .held { min-height: 0; align-items: flex-end;
-    background-image: url("bilder/hero-hintergrund-schaedel-hoch.webp"); background-size: 100% auto; background-position: center top; }
+    background-image: url("bilder/hero-schaedel-gross-hoch.webp"); background-size: 100% auto; background-position: center top; }
   .held::before { background: linear-gradient(0deg, rgba(16,18,19,1) 0%, rgba(16,18,19,1) 55%, rgba(16,18,19,.2) 75%, rgba(16,18,19,0) 100%); }
   .held-innen { padding-top: 100vw; padding-bottom: 60px; }
   .held h1 { font-size: clamp(29px, 9.3vw, 60px); }
