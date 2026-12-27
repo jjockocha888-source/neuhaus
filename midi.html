@@ -324,6 +324,14 @@
       <p>Noten mit Anschlagstärke. Pitch Bend einstellbar von 0 bis 24 Halbtönen, ab Werk 2. CC 1 verstärkt das Vibrato, CC 64 ist das Haltepedal. LFO, Arpeggiator und Delay können dem Songtempo folgen.</p>
     </article>
 
+    <article class="tafel geraet" id="aetzwerk">
+      <div class="geraet-kopf">
+        <h3><a href="produkt.html?id=aetzwerk">Totmann Ätzwerk</a></h3>
+        <span class="chip">ohne Mixer-Kanal</span>
+      </div>
+      <p>Bei gestopptem Sequencer spielen Noten das Ätzwerk einstimmig auf allen Kanälen. Kräftiger Anschlag setzt einen Akzent, überlappende Noten gleiten. Pitch Bend und CC wertet es nicht aus. In der Musiksoftware folgt der Sequencer Tempo und Songposition, sobald im Ätzwerk Start gedrückt ist. Die Demo hat kein MIDI.</p>
+    </article>
+
     <h2 id="rueckmeldung">Für Technik-Interessierte: Rückmeldung an den Mixer</h2>
     <p>Der Mixer fragt die Geräte mit <code>F0 7E 7F 06 01 F7</code> ab, sie antworten mit Kennung und Version. Die Stereo-Pegel kommen als <code>F0 7D 4E 48 01 kk ll rr F7</code>: <code>kk</code> ist der Kanal 1–8, <code>ll</code> und <code>rr</code> sind die Spitzenwerte links und rechts. 127 entspricht 0 dBFS, zwei Schritte entsprechen 1 dB.</p>
   </main>
