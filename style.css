@@ -139,18 +139,9 @@ a { color: var(--akzent); }
 .karte li::marker { color: var(--akzent); }
 
 .preiszeile { margin-top: auto; border-top: 1px solid var(--linie); padding-top: 16px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.preis { font-size: 28px; font-weight: 700; color: var(--akzent); }
+.preis { font-size: 26px; font-weight: 600; color: var(--text); }
 .preis-hinweis { font-size: 13px; color: var(--leise); }
 .preis-hinweis b { color: var(--text); font-weight: 600; }
-
-/* Bundle: VST3 + Windows-Programm + Android-App */
-.bundle { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-  padding: 12px 14px; border: 1px solid #4a3b20; border-radius: 10px; background: rgba(227, 162, 59, .07); }
-.bundle-links { display: flex; flex-direction: column; gap: 2px; }
-.bundle-titel { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--akzent); font-weight: 700; }
-.bundle-inhalt { font-size: 14px; color: var(--text); }
-.bundle-rechts { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
-.bundle-preis { font-size: 22px; font-weight: 700; color: var(--akzent); }
 
 .knoepfe { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
 .knopf {
@@ -259,7 +250,7 @@ a { color: var(--akzent); }
 .nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .vorschau-fuss { border-top: 1px solid rgba(236,235,232,.12); padding-top: 12px;
   display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.vorschau-preis { font-family: var(--schrift-titel); font-size: 26px; font-weight: 500; color: var(--akzent); }
+.vorschau-preis { font-family: var(--schrift-titel); font-size: 20px; font-weight: 500; color: var(--text); }
 .vorschau-mehr { font-family: var(--schrift-titel); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--text); white-space: nowrap;
   display: inline-flex; align-items: center; gap: 8px; }
 .vorschau-mehr .pfeil { display: inline-grid; place-items: center; width: 30px; height: 30px; border: 1px solid rgba(236,235,232,.5); border-radius: 50%; letter-spacing: 0; transition: background .2s, color .2s, border-color .2s; }
@@ -286,7 +277,7 @@ a { color: var(--akzent); }
 
 /* schmale Karten unter „Weitere Instrumente“: Preis und Art bleiben einzeilig */
 .vorschau-preis, .vorschau-kopf .art { white-space: nowrap; }
-#weitere .vorschau-preis { font-size: 21px; }
+#weitere .vorschau-preis { font-size: 18px; }
 #produkte .vorschau.breit .vorschau-fuss { flex-wrap: wrap; }
 @media (max-width: 370px) { .vorschau-preis { font-size: 21px; } }
 #weitere .vorschau-kopf .art { font-size: 10px; letter-spacing: .04em; }
@@ -332,7 +323,6 @@ a { color: var(--akzent); }
 .produkt-kasse .kurz { color: var(--leise); margin: 0 0 16px; }
 .produkt-kasse .preiszeile { margin-top: 0; }
 .produkt-kasse .knoepfe .knopf { flex: 1 1 200px; }
-.produkt-kasse .bundle-rechts { margin-left: auto; }
 .produkt-kasse .fassungen, .produkt-kasse .fassung { flex: 0 0 auto; }
 .produkt-kasse .fassung .knopf { min-width: 170px; }
 .produkt-kasse .fassung .knopf.haupt { box-shadow: 0 0 14px rgba(227,162,59,.3); }

@@ -1,15 +1,6 @@
 // Baut die Startseite (kleine Vorschauen) und die Instrument-Seiten (produkt.html?id=...) aus produkte.js.
 // Hier musst du normalerweise nichts ändern.
 
-function euro(zahl) {
-  return zahl.toLocaleString("de-DE", { minimumFractionDigits: 0 }) + " €";
-}
-
-// Preis als Text; steht bei "preis" noch null, erscheint „Preis folgt“
-function preisText(p) {
-  return p.preis == null ? "Preis folgt" : euro(p.preis);
-}
-
 function seiteVon(p) {
   return "produkt.html?id=" + encodeURIComponent(p.id);
 }
@@ -70,7 +61,7 @@ function vorschauBauen(p) {
         <ul>${p.punkte.slice(0, VORSCHAU_PUNKTE).map((x) => `<li>${x}</li>`).join("")}</ul>
         ${schilderBauen(p)}
         <div class="vorschau-fuss">
-          <span><span class="vorschau-preis">${preisText(p)}</span>${p.preis == null ? "" : ` <span class="preis-hinweis">geplant</span>`}</span>
+          <span class="vorschau-preis" lang="en">${EINSTELLUNGEN.verkaufsHinweis}</span>
           <span class="vorschau-mehr">Ansehen <span class="pfeil" aria-hidden="true">→</span></span>
         </div>
       </div>
@@ -93,11 +84,7 @@ function produktSeiteBauen(p) {
         <h1>${p.name}</h1>
         ${p.frueher ? `<p class="frueher">früher ${p.frueher}</p>` : ""}
         <p class="kurz">${p.kurz}</p>
-        <div class="preiszeile">
-          <span class="preis">${preisText(p)}</span>
-          <span class="preis-hinweis"><b>${p.preisArt || "VST3-Plug-in"}</b> · ${p.preis == null ? "bald erhältlich" : EINSTELLUNGEN.preisHinweis}</span>
-        </div>
-        ${bundleBauen(p)}
+        <div class="preiszeile"><span class="preis" lang="en">${EINSTELLUNGEN.verkaufsHinweis}</span></div>
         <div class="fassungen">
           <div class="hoerproben-titel">${p.keineDemo ? "Demo" : "Kostenlose Demo"}</div>
           ${demosBauen(p)}
@@ -120,22 +107,6 @@ function produktSeiteBauen(p) {
 // Kasten nur zeigen, wenn er auch Inhalt hat
 function tafelBauen(klasse, inhalt) {
   return inhalt ? `<div class="tafel ${klasse}">${inhalt}</div>` : "";
-}
-
-// Bundle: VST3 + Windows-Programm + Android-App zu einem eigenen (höheren) Preis, noch ohne Kauf-Knopf
-function bundleBauen(p) {
-  if (!p.bundlePreis) return "";
-  return `
-    <div class="bundle">
-      <div class="bundle-links">
-        <span class="bundle-titel">Bundle</span>
-        <span class="bundle-inhalt">${EINSTELLUNGEN.bundleText}</span>
-      </div>
-      <div class="bundle-rechts">
-        <span class="bundle-preis">${euro(p.bundlePreis)}</span>
-        <span class="preis-hinweis">geplanter Preis</span>
-      </div>
-    </div>`;
 }
 
 // MIDI: was das Gerät per MIDI kann (nur vorhandene Einträge), dazu der Link zur vollständigen Belegung
