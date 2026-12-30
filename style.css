@@ -31,8 +31,8 @@
   --akzent: #e3a23b;       /* Bernstein: Knöpfe, Preise */
   --akzent-dunkel: #b97d1f;
   --radius: 6px;
-  /* dunkles Metall mit Waben: Kopfleiste und Streifen „Alle Plug-ins“; oben liegt ein leichter Schleier für die Lesbarkeit */
-  --waben: linear-gradient(rgba(12,13,14,.22), rgba(12,13,14,.22)), url("bilder/waben-metall.webp");
+  /* dunkles Metall mit Waben: Kopfleiste und Fläche hinter den Karten; oben liegt ein leichter Schleier für die Lesbarkeit */
+  --waben: linear-gradient(rgba(12,13,14,.22), rgba(12,13,14,.22)), url("bilder/waben-metall.webp?v=2");
   --schrift-titel: "Totmann Elf", "Inter", "Segoe UI", system-ui, sans-serif;
   --schrift-logo: "Oswald", "Archivo Narrow", "Arial Narrow", Impact, sans-serif;
   --schrift-text: "Totmann Elf", "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
@@ -69,7 +69,7 @@ a { color: var(--akzent); }
 /* ---------- Kopfzeile ---------- */
 .kopf {
   position: sticky; top: 0; z-index: 10;
-  background-color: var(--grund); background-image: var(--waben); background-position: center top; background-size: 1056px 228px;
+  background-color: var(--grund); background-image: var(--waben); background-position: center top; background-size: 1056px 912px;
   border-bottom: 1px solid #34352f;
   box-shadow: 0 6px 18px rgba(0,0,0,.45);
 }
@@ -200,11 +200,14 @@ a { color: var(--akzent); }
 .breite.weit { max-width: 1520px; }
 #plugins { padding: 46px 0 50px; position: relative; }
 .abschnitt-label { margin-bottom: 22px; position: relative; z-index: 1; text-shadow: 0 0 4px #0b0c0d, 0 0 10px #0b0c0d; }
-/* Waben-Streifen über die ganze Breite: von der gerissenen Kante des Schädelbilds bis zur Oberkante der Karten */
+/* Waben über die ganze Breite hinter allen Karten: gerade Kante, oben und unten auf wenigen Pixeln weich eingeblendet */
 body { overflow-x: clip; }
-.abschnitt-label::after { content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; top: -64px; bottom: -22px; pointer-events: none;
-  background-image: var(--waben); background-position: center top; background-size: 1056px 228px;
-  clip-path: polygon(0 11px, 4% 6px, 9% 13px, 14% 7px, 18% 11px, 23% 5px, 29% 12px, 34% 8px, 40% 13px, 45% 7px, 51% 12px, 56% 8px, 62% 13px, 67% 6px, 73% 11px, 78% 8px, 84% 13px, 89% 7px, 95% 12px, 100% 8px, 100% 100%, 0 100%); }
+#plugins::before { content: ""; position: absolute; left: calc(50% - 50vw); width: 100vw; top: -32px; bottom: 0; pointer-events: none;
+  background-image: var(--waben); background-position: center top; background-size: 1056px 912px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,.5) 16px, #000 32px, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,.5) 16px, #000 32px, #000 calc(100% - 32px), transparent); }
+#plugins .raster { position: relative; }
+.held:has(+ main #plugins) { border-bottom: 0; }
 .held:has(+ main #plugins)::after { display: none; }
 #produkte { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 /* Der Mixer (Klasse "breit") wird zur breiten Querkarte */
