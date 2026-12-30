@@ -231,7 +231,7 @@ body { overflow-x: clip; }
   transition: transform .6s ease, filter .3s; filter: saturate(.95) brightness(.95); }
 .vorschau:hover, .vorschau:focus-visible { transform: translateY(-4px); border-color: #ffc53d; outline: none;
   /* dicker gelber Rand als Schatten nach außen, damit in der Karte nichts verrutscht */
-  box-shadow: 0 0 0 3px #ffc53d, 0 0 22px rgba(255,197,61,.35), 0 18px 40px rgba(0,0,0,.55); }
+  box-shadow: 0 0 0 3px #ffc53d, 0 18px 40px rgba(0,0,0,.55); }
 .vorschau:hover .vorschau-karte { transform: scale(1.035); filter: saturate(1.1) brightness(1.05); }
 .vorschau-kopf { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 16px 18px 0;
   text-shadow: 0 1px 8px rgba(0,0,0,.9); }
@@ -244,6 +244,19 @@ body { overflow-x: clip; }
   background: #0b0b0c; padding: 5px; border: 1px solid #3a3936; border-radius: 3px; box-shadow: 0 10px 26px rgba(0,0,0,.7); transform: rotate(-.6deg);
   transition: transform .3s; }
 .vorschau:hover .vorschau-bild { transform: rotate(0deg) scale(1.02); }
+/* Maus auf der Karte: das Instrument tritt etwas zurück, dahinter bewegt sich die Grafik (glut.js) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .vorschau:not(.breit):hover .vorschau-bild:not(.hoch) { transform: rotate(0deg) scale(.86); box-shadow: 0 0 26px rgba(227,140,40,.5), 0 10px 26px rgba(0,0,0,.7); }
+  .vorschau:not(.breit):hover .vorschau-bild.hoch { transform: rotate(0deg) scale(.9); box-shadow: 0 0 26px rgba(227,140,40,.5), 0 10px 26px rgba(0,0,0,.7); }
+}
+.vorschau-bild { transition: transform .45s cubic-bezier(.2,.8,.3,1), box-shadow .45s; }
+.vorschau:hover .vorschau-kopf { text-shadow: 0 0 3px #000, 0 0 6px #000, 0 1px 10px #000; }
+.vorschau:hover .vorschau-nr { color: #ffd98a; }
+.glut-flaeche { pointer-events: none; }
+/* Funken: hinter Instrument und Schrift, enden vor dem Namen */
+.glut-funken { position: absolute; left: 0; top: 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 76%, transparent 89%); mask-image: linear-gradient(180deg, #000 76%, transparent 89%); }
+.glut-funken.frei { -webkit-mask-image: none; mask-image: none; }
 /* „kommt in Kürze“ */
 .status { position: absolute; z-index: 2; left: 18px; top: 52px; font-family: var(--schrift-titel); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
   color: var(--leise); background: var(--grund); border: 1px solid #3a3b3a; padding: 4px 10px; border-radius: 2px; transform: rotate(-2deg); box-shadow: 0 4px 12px rgba(0,0,0,.5); }
@@ -256,6 +269,15 @@ body { overflow-x: clip; }
 .mit-muster::before { content: ""; position: absolute; z-index: -1; inset: -14px 0 0; pointer-events: none;
   background: linear-gradient(rgba(12,13,14,.42), rgba(12,13,14,.42)), var(--muster) center / cover no-repeat;
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 34px); mask-image: linear-gradient(180deg, transparent, #000 34px); }
+/* jede zweite Karte gespiegelt, damit das Gitter nicht überall gleich aussieht */
+.vorschau:nth-child(even) .mit-muster::before { transform: scaleX(-1); }
+.mit-muster .schild:not(.da) { background: #131414; }
+/* breiter Mixer: Gitter über die ganze Höhe bis zum rechten Rand, links weich aus dem Schädelbild heraus */
+@media (min-width: 721px) {
+  #produkte .breit .vorschau-kopf { position: relative; z-index: 1; }
+  #produkte .breit .mit-muster::before { inset: -90px calc(-1 * (min(43cqw, 420px) + 34px)) 0 -20px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 110px); mask-image: linear-gradient(90deg, transparent, #000 110px); }
+}
 .mit-muster h3, .mit-muster .kurz, .mit-muster ul, .mit-muster .vorschau-fuss { text-shadow: 0 0 3px #0b0c0d, 0 0 7px #0b0c0d, 0 0 12px #0b0c0d; }
 .vorschau .mit-muster .kurz { color: #e2e0db; }
 .vorschau .mit-muster ul { color: #cfcdc8; }
