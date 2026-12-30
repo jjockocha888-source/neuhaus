@@ -52,7 +52,7 @@ function vorschauBauen(p) {
     <a class="vorschau${p.id === "mixer" ? " breit" : ""}" href="${seiteVon(p)}" aria-label="${p.name} ansehen">
       <img class="vorschau-karte" src="${p.karte || "bilder/karte-leer.webp"}" alt="" loading="lazy" decoding="async">
       ${p.bild ? `<img class="vorschau-bild${p.bildHoch ? " hoch" : ""}" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy" decoding="async">` : ""}
-      <div class="vorschau-kopf"><span class="vorschau-nr">${nr}</span><span class="art">${p.art}</span></div>
+      <div class="vorschau-kopf"><span class="vorschau-nr">${nr}</span><span class="art${p.art.length > 28 ? " lang" : ""}">${p.art}</span></div>
       ${p.status ? `<span class="status">${p.status}</span>` : ""}
       <div class="vorschau-inhalt${p.muster ? " mit-muster" : ""}"${p.muster ? ` style="--muster:url('${p.muster}')"` : ""}>
         ${p.status ? `<span class="status status-karte">${p.status}</span>` : ""}
