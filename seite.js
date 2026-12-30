@@ -61,7 +61,7 @@ function vorschauBauen(p) {
         <ul>${p.punkte.slice(0, VORSCHAU_PUNKTE).map((x) => `<li>${x}</li>`).join("")}</ul>
         ${schilderBauen(p)}
         <div class="vorschau-fuss">
-          <span class="vorschau-preis" lang="en">${EINSTELLUNGEN.verkaufsHinweis}</span>
+          <span class="vorschau-preis">${EINSTELLUNGEN.verkaufsHinweis}</span>
           <span class="vorschau-mehr">Ansehen <span class="pfeil" aria-hidden="true">→</span></span>
         </div>
       </div>
@@ -84,7 +84,7 @@ function produktSeiteBauen(p) {
         <h1>${p.name}</h1>
         ${p.frueher ? `<p class="frueher">früher ${p.frueher}</p>` : ""}
         <p class="kurz">${p.kurz}</p>
-        <div class="preiszeile"><span class="preis" lang="en">${EINSTELLUNGEN.verkaufsHinweis}</span></div>
+        <div class="preiszeile"><span class="preis">${EINSTELLUNGEN.verkaufsHinweis}</span></div>
         <div class="fassungen">
           <div class="hoerproben-titel">${p.keineDemo ? "Demo" : "Kostenlose Demo"}</div>
           ${demosBauen(p)}

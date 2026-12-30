@@ -11,7 +11,7 @@ const EINSTELLUNGEN = {
   spendenLink: "https://www.paypal.me/NeuhausInstruments",
 
   // Steht bei jedem Instrument anstelle eines Preises.
-  verkaufsHinweis: "Coming Soon",
+  verkaufsHinweis: "Preise folgen",
 };
 
 // Jedes Plug-in ist ein Block { ... }.
