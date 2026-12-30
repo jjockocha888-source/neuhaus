@@ -31,6 +31,8 @@
   --akzent: #e3a23b;       /* Bernstein: Knöpfe, Preise */
   --akzent-dunkel: #b97d1f;
   --radius: 6px;
+  /* dunkles Metall mit Waben: Kopfleiste und Fläche hinter den Karten; oben liegt ein leichter Schleier für die Lesbarkeit */
+  --waben: linear-gradient(rgba(12,13,14,.22), rgba(12,13,14,.22)), url("bilder/waben-metall.webp?v=2");
   --schrift-titel: "Totmann Elf", "Inter", "Segoe UI", system-ui, sans-serif;
   --schrift-logo: "Oswald", "Archivo Narrow", "Arial Narrow", Impact, sans-serif;
   --schrift-text: "Totmann Elf", "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
@@ -67,9 +69,9 @@ a { color: var(--akzent); }
 /* ---------- Kopfzeile ---------- */
 .kopf {
   position: sticky; top: 0; z-index: 10;
-  background: rgba(16, 18, 19, .86);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--linie);
+  background-color: var(--grund); background-image: var(--waben); background-position: center top; background-size: 1056px 912px;
+  border-bottom: 1px solid #34352f;
+  box-shadow: 0 6px 18px rgba(0,0,0,.45);
 }
 .kopf .breite { display: flex; align-items: center; gap: 24px; height: 64px; }
 .marke { font-family: var(--schrift-logo); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; color: var(--text); font-size: 26px; /* 15 px + 75 % */ }
@@ -196,8 +198,17 @@ a { color: var(--akzent); }
 /* ---------- Startseite: Karten mit Schädel-Wasserzeichen und Bernstein-Wellen ---------- */
 /* Startseite in voller Breite: vier Karten nebeneinander */
 .breite.weit { max-width: 1520px; }
-#plugins { padding: 46px 0 50px; }
-.abschnitt-label { margin-bottom: 22px; }
+#plugins { padding: 46px 0 50px; position: relative; }
+.abschnitt-label { margin-bottom: 22px; position: relative; z-index: 1; text-shadow: 0 0 4px #0b0c0d, 0 0 10px #0b0c0d; }
+/* Waben über die ganze Breite hinter allen Karten: gerade Kante, oben und unten auf wenigen Pixeln weich eingeblendet */
+body { overflow-x: clip; }
+#plugins::before { content: ""; position: absolute; left: calc(50% - 50vw); width: 100vw; top: -32px; bottom: 0; pointer-events: none;
+  background-image: var(--waben); background-position: center top; background-size: 1056px 912px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,.5) 16px, #000 32px, #000 calc(100% - 32px), transparent);
+  mask-image: linear-gradient(180deg, transparent, rgba(0,0,0,.5) 16px, #000 32px, #000 calc(100% - 32px), transparent); }
+#plugins .raster { position: relative; }
+.held:has(+ main #plugins) { border-bottom: 0; }
+.held:has(+ main #plugins)::after { display: none; }
 #produkte { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 /* Der Mixer (Klasse "breit") wird zur breiten Querkarte */
 #produkte .vorschau.breit { grid-column: 1 / -1; padding-left: max(220px, 24%); min-height: 280px; }
@@ -209,22 +220,25 @@ a { color: var(--akzent); }
 #produkte .vorschau.breit .vorschau-inhalt { margin-top: 18px; max-width: 860px; }
 
 .vorschau {
-  position: relative; overflow: hidden;
+  container-type: inline-size; position: relative; overflow: hidden;
   display: flex; flex-direction: column; text-decoration: none; color: var(--text);
-  background: #131414; border: 1px solid #2d2c2a; border-radius: var(--radius);
+  background: #131414; border: 1px solid var(--akzent-dunkel); border-radius: var(--radius);
   transition: transform .25s, border-color .25s, box-shadow .25s;
 }
 /* Kartengrafik: Ring mit Schädel und Bernstein-Welle, unten weich ins Dunkel auslaufend */
 .vorschau-karte { display: block; width: 100%; aspect-ratio: 506 / 400; object-fit: cover; object-position: center 52%;
   -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
   transition: transform .6s ease, filter .3s; filter: saturate(.95) brightness(.95); }
-.vorschau:hover, .vorschau:focus-visible { transform: translateY(-4px); border-color: var(--akzent-dunkel); outline: none;
-  box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(227,162,59,.15); }
+.vorschau:hover, .vorschau:focus-visible { transform: translateY(-4px); border-color: #ffc53d; outline: none;
+  /* dicker gelber Rand als Schatten nach außen, damit in der Karte nichts verrutscht */
+  box-shadow: 0 0 0 3px #ffc53d, 0 0 22px rgba(255,197,61,.35), 0 18px 40px rgba(0,0,0,.55); }
 .vorschau:hover .vorschau-karte { transform: scale(1.035); filter: saturate(1.1) brightness(1.05); }
 .vorschau-kopf { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 16px 18px 0;
   text-shadow: 0 1px 8px rgba(0,0,0,.9); }
 .vorschau-nr { font-family: var(--schrift-titel); font-size: 26px; font-weight: 500; color: var(--akzent); line-height: 1; }
-.vorschau-kopf .art { margin: 0; font-family: var(--schrift-titel); font-size: 11px; letter-spacing: .1em; color: var(--text); opacity: .8; text-align: right; }
+.vorschau-kopf .art { margin: 0; font-family: var(--schrift-titel); font-size: 14px; font-size: clamp(10px, 4.05cqw, 16px); font-weight: 600; line-height: 1.25; letter-spacing: .04em; color: var(--text); text-align: right; white-space: nowrap; }
+/* lange Zeilen (über 28 Zeichen) etwas kleiner, damit sie neben die Nummer passen */
+.vorschau-kopf .art.lang { font-size: 12px; font-size: clamp(9.5px, 3.65cqw, 16px); letter-spacing: 0; }
 /* Bildschirmfoto des Plug-ins: wie ein aufgeklebtes Foto über der Grafik */
 .vorschau-bild { position: relative; z-index: 1; display: block; width: calc(100% - 36px); margin: -64px 18px 16px; aspect-ratio: 16 / 9; object-fit: contain;
   background: #0b0b0c; padding: 5px; border: 1px solid #3a3936; border-radius: 3px; box-shadow: 0 10px 26px rgba(0,0,0,.7); transform: rotate(-.6deg);
@@ -237,6 +251,14 @@ a { color: var(--akzent); }
 .status-seite { position: static; display: inline-block; align-self: flex-start; width: fit-content; margin: 6px 0 4px; }
 .vorschau:not(:has(.vorschau-bild)) .vorschau-inhalt { margin-top: -30px; }
 .vorschau-inhalt { flex: 1; margin-top: 0; position: relative; padding: 0 18px 18px; display: flex; flex-direction: column; }
+/* Muster hinter Text und Schildern (Eintrag „muster“ in produkte.js): abgedunkelt, damit die Schrift lesbar bleibt */
+.mit-muster { isolation: isolate; }
+.mit-muster::before { content: ""; position: absolute; z-index: -1; inset: -14px 0 0; pointer-events: none;
+  background: linear-gradient(rgba(12,13,14,.42), rgba(12,13,14,.42)), var(--muster) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 34px); mask-image: linear-gradient(180deg, transparent, #000 34px); }
+.mit-muster h3, .mit-muster .kurz, .mit-muster ul, .mit-muster .vorschau-fuss { text-shadow: 0 0 3px #0b0c0d, 0 0 7px #0b0c0d, 0 0 12px #0b0c0d; }
+.vorschau .mit-muster .kurz { color: #e2e0db; }
+.vorschau .mit-muster ul { color: #cfcdc8; }
 .vorschau h3 { margin: 0 0 10px; font-size: clamp(20px, 1.55vw, 25px); line-height: 1.14; text-transform: uppercase; font-weight: 600; letter-spacing: .01em; }
 .vorschau .kurz { color: #c9c7c2; margin: 0 0 10px; font-size: 14px; line-height: 1.45; }
 .vorschau ul { margin: 0 0 14px; padding-left: 16px; font-size: 13px; line-height: 1.4; color: var(--leise); overflow-wrap: break-word; }
@@ -276,11 +298,10 @@ a { color: var(--akzent); }
 }
 
 /* schmale Karten unter „Weitere Instrumente“: Preis und Art bleiben einzeilig */
-.vorschau-preis, .vorschau-kopf .art { white-space: nowrap; }
+.vorschau-preis { white-space: nowrap; }
 #weitere .vorschau-preis { font-size: 18px; }
 #produkte .vorschau.breit .vorschau-fuss { flex-wrap: wrap; }
 @media (max-width: 370px) { .vorschau-preis { font-size: 21px; } }
-#weitere .vorschau-kopf .art { font-size: 10px; letter-spacing: .04em; }
 /* breite Mixer-Karte: Art neben der Nummer statt hinter dem Bild */
 @media (min-width: 721px) { #produkte .vorschau.breit .vorschau-kopf { justify-content: flex-start; gap: 18px; } }
 

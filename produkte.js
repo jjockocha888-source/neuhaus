@@ -29,6 +29,7 @@ const EINSTELLUNGEN = {
 //   bild: Bildschirmfoto; fehlt es, zeigt die Seite die neutrale Karte
 //   bildHoch: true = das Bildschirmfoto ist im Hochformat (Handy hochkant)
 //   karte: Kartengrafik für die Startseite (fehlt sie, erscheint die neutrale Karte mit Schädel)
+//   muster: Hintergrundbild hinter Text und Schildern der Karte (weglassen = schlichtes Dunkel)
 //   frueher: früherer Name, steht klein unter dem Namen (weglassen, wenn es keinen gibt)
 //   demoHinweis / probenHinweis: kurzer Hinweis, solange Demo oder Hörproben noch eine ältere Version zeigen
 //         – nach dem Austausch der Dateien die Zeile löschen
@@ -40,9 +41,10 @@ const PRODUKTE = [
     id: "stahlwerk",
     name: "Totmann Klangofen",
     frueher: "Neuhaus Stahlwerk",
-    art: "Instrument + Programm",
+    art: "Instrument + Programm + App",
     bild: "bilder/totmann-klangofen.webp",
     karte: "bilder/karte-klangofen.webp",
+    muster: "bilder/wabengitter.webp",
     kurz: "Analoger Synthesizer mit bissigem Filter – zweistimmig, einstimmig oder achtstimmig.",
     punkte: [
       "2 Oszillatoren mit je 4 Wellenformen und analogem Driften",
@@ -77,7 +79,7 @@ const PRODUKTE = [
   {
     id: "drum-machine",
     name: "Totmann Drum Machine",
-    art: "Instrument + Programm",
+    art: "Instrument + Programm + App",
     bild: "bilder/totmann-drum-machine.webp",
     kurz: "Drum-Synthesizer mit 16 Spuren und Step-Sequenzer – alle Klänge werden berechnet, keine Samples.",
     punkte: [
@@ -112,7 +114,7 @@ const PRODUKTE = [
     id: "ukw-sampler",
     name: "Totmann SamplerSlicer",
     frueher: "Neuhaus Sampler & Slicer",
-    art: "Instrument + Programm",
+    art: "Instrument + Programm + App",
     bild: "bilder/totmann-samplerslicer.webp",
     kurz: "Groove-Station mit Sampler: 12 Pattern laufen sofort los, REC macht aus dem, was gerade klingt, eine Schleife – und zerschneidet sie auf sechs Arten.",
     punkte: [
@@ -150,7 +152,7 @@ const PRODUKTE = [
   {
     id: "vakuum-voice",
     name: "Totmann Vakuum Voice Synthesizer",
-    art: "Instrument + Programm",
+    art: "Instrument + Programm + App",
     bild: "bilder/totmann-vakuum-voice.webp",
     karte: "bilder/karte-vakuum-voice.webp",
     kurz: "Sprechender Synthesizer: Vier Leseköpfe fahren durch vier Wörter – Englisch, Deutsch und Russisch.",
@@ -187,7 +189,7 @@ const PRODUKTE = [
   {
     id: "vakuum-synthesizer",
     name: "Totmann Vakuum Synthesizer",
-    art: "Instrument + Programm",
+    art: "Instrument + Programm + App",
     bild: "bilder/totmann-vakuum-synthesizer.webp",
     kurz: "Einstimmiger Synthesizer mit nachgebildeter Hochspannungs-Gasentladung.",
     punkte: [
@@ -223,7 +225,7 @@ const PRODUKTE = [
   {
     id: "drone-voice-synth",
     name: "Totmann Drone Voice Synth",
-    art: "Instrument + Programm",
+    art: "Instrument + Programm + App",
     bild: "bilder/totmann-drone-voice-synth.webp",
     karte: "bilder/karte-drone-voice-synth.webp",
     kurz: "Drone-Synthesizer mit drei Stimmen – eine helle und zwei tiefe – für Flächen und Klanglandschaften.",
@@ -262,7 +264,7 @@ const PRODUKTE = [
     id: "fm-master-plug",
     name: "Totmann FM",
     frueher: "FM Master Plug",
-    art: "Instrument + Programm",
+    art: "Instrument + Programm + App",
     bild: "bilder/totmann-fm.webp",
     karte: "bilder/karte-fm.webp",
     kurz: "6-Operator-FM-Synthesizer und FM-Drum-Maschinen in einem Gerät.",
@@ -299,7 +301,7 @@ const PRODUKTE = [
   {
     id: "master-plug",
     name: "Totmann Master Plug",
-    art: "Effekt + Programm",
+    art: "Effekt + Programm + App",
     bild: "bilder/totmann-master-plug.webp",
     kurz: "Drive, Filter, Delay und Modulation in einem Effekt.",
     punkte: [
@@ -333,7 +335,7 @@ const PRODUKTE = [
   {
     id: "aetzwerk",
     name: "Totmann Ätzwerk",
-    art: "Instrument + Programm",
+    art: "Instrument + Programm + App",
     bild: "bilder/totmann-aetzwerk.webp",
     kurz: "Acid-Synthesizer mit Sequencer: Basslinien, Akkorde und Drums aus einem Gerät – alles berechnet, keine Samples.",
     punkte: [
@@ -367,7 +369,7 @@ const PRODUKTE = [
   {
     id: "bing-bong",
     name: "Totmann Bing Bong",
-    art: "Instrument + Programm",
+    art: "Instrument + Programm + App",
     bild: "bilder/totmann-bing-bong-hoch.webp",
     bildHoch: true,
     kurz: "Stereo-Sample-Instrument mit Steckfeld: Kabel stecken, Regler wischen – und es spielt von selbst.",
@@ -415,7 +417,7 @@ const PRODUKTE = [
   {
     id: "mangler",
     name: "Totmann Mangler",
-    art: "Sample-Zerleger + Programm",
+    art: "Sample-Zerleger + Programm + App",
     bild: "bilder/totmann-mangler.webp",
     kurz: "Zerlegt und verformt Samples bis 30 Minuten Länge – zwei Spuren, Slices und Überblendregler, ganz ohne Internet.",
     punkte: [
@@ -440,7 +442,7 @@ const PRODUKTE = [
     id: "mixer",
     name: "Totmann Mixer",
     frueher: "Neuhaus Mixer",
-    art: "MIDI-Mischpult + Programm",
+    art: "MIDI-Mischpult + Programm + App",
     bild: "bilder/totmann-mixer.webp",
     kurz: "MIDI-Mischpult und Taktgeber für die acht Totmann-Instrumente. Jedes Instrument spielt seinen Ton selbst, der Mixer steuert.",
     punkte: [
