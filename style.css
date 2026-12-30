@@ -237,6 +237,14 @@ a { color: var(--akzent); }
 .status-seite { position: static; display: inline-block; align-self: flex-start; width: fit-content; margin: 6px 0 4px; }
 .vorschau:not(:has(.vorschau-bild)) .vorschau-inhalt { margin-top: -30px; }
 .vorschau-inhalt { flex: 1; margin-top: 0; position: relative; padding: 0 18px 18px; display: flex; flex-direction: column; }
+/* Muster hinter Text und Schildern (Eintrag „muster“ in produkte.js): abgedunkelt, damit die Schrift lesbar bleibt */
+.mit-muster { isolation: isolate; }
+.mit-muster::before { content: ""; position: absolute; z-index: -1; inset: -14px 0 0; pointer-events: none;
+  background: linear-gradient(rgba(12,13,14,.42), rgba(12,13,14,.42)), var(--muster) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 34px); mask-image: linear-gradient(180deg, transparent, #000 34px); }
+.mit-muster h3, .mit-muster .kurz, .mit-muster ul, .mit-muster .vorschau-fuss { text-shadow: 0 0 3px #0b0c0d, 0 0 7px #0b0c0d, 0 0 12px #0b0c0d; }
+.vorschau .mit-muster .kurz { color: #e2e0db; }
+.vorschau .mit-muster ul { color: #cfcdc8; }
 .vorschau h3 { margin: 0 0 10px; font-size: clamp(20px, 1.55vw, 25px); line-height: 1.14; text-transform: uppercase; font-weight: 600; letter-spacing: .01em; }
 .vorschau .kurz { color: #c9c7c2; margin: 0 0 10px; font-size: 14px; line-height: 1.45; }
 .vorschau ul { margin: 0 0 14px; padding-left: 16px; font-size: 13px; line-height: 1.4; color: var(--leise); overflow-wrap: break-word; }

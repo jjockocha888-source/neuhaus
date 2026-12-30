@@ -54,7 +54,7 @@ function vorschauBauen(p) {
       ${p.bild ? `<img class="vorschau-bild${p.bildHoch ? " hoch" : ""}" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy" decoding="async">` : ""}
       <div class="vorschau-kopf"><span class="vorschau-nr">${nr}</span><span class="art">${p.art}</span></div>
       ${p.status ? `<span class="status">${p.status}</span>` : ""}
-      <div class="vorschau-inhalt">
+      <div class="vorschau-inhalt${p.muster ? " mit-muster" : ""}"${p.muster ? ` style="--muster:url('${p.muster}')"` : ""}>
         ${p.status ? `<span class="status status-karte">${p.status}</span>` : ""}
         <h3>${p.name}</h3>
         <p class="kurz">${p.kurz}</p>

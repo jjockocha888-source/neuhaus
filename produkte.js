@@ -29,6 +29,7 @@ const EINSTELLUNGEN = {
 //   bild: Bildschirmfoto; fehlt es, zeigt die Seite die neutrale Karte
 //   bildHoch: true = das Bildschirmfoto ist im Hochformat (Handy hochkant)
 //   karte: Kartengrafik für die Startseite (fehlt sie, erscheint die neutrale Karte mit Schädel)
+//   muster: Hintergrundbild hinter Text und Schildern der Karte (weglassen = schlichtes Dunkel)
 //   frueher: früherer Name, steht klein unter dem Namen (weglassen, wenn es keinen gibt)
 //   demoHinweis / probenHinweis: kurzer Hinweis, solange Demo oder Hörproben noch eine ältere Version zeigen
 //         – nach dem Austausch der Dateien die Zeile löschen
@@ -43,6 +44,7 @@ const PRODUKTE = [
     art: "Instrument + Programm",
     bild: "bilder/totmann-klangofen.webp",
     karte: "bilder/karte-klangofen.webp",
+    muster: "bilder/wabengitter.webp",
     kurz: "Analoger Synthesizer mit bissigem Filter – zweistimmig, einstimmig oder achtstimmig.",
     punkte: [
       "2 Oszillatoren mit je 4 Wellenformen und analogem Driften",
