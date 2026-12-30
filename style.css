@@ -244,6 +244,16 @@ body { overflow-x: clip; }
   background: #0b0b0c; padding: 5px; border: 1px solid #3a3936; border-radius: 3px; box-shadow: 0 10px 26px rgba(0,0,0,.7); transform: rotate(-.6deg);
   transition: transform .3s; }
 .vorschau:hover .vorschau-bild { transform: rotate(0deg) scale(1.02); }
+/* Maus auf der Karte: das Instrument tritt etwas zurück, dahinter bewegt sich die Grafik (glut.js) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .vorschau:not(.breit):hover .vorschau-bild:not(.hoch) { transform: rotate(0deg) scale(.86); box-shadow: 0 0 26px rgba(227,140,40,.5), 0 10px 26px rgba(0,0,0,.7); }
+  .vorschau:not(.breit):hover .vorschau-bild.hoch { transform: rotate(0deg) scale(.9); box-shadow: 0 0 26px rgba(227,140,40,.5), 0 10px 26px rgba(0,0,0,.7); }
+}
+.vorschau-bild { transition: transform .45s cubic-bezier(.2,.8,.3,1), box-shadow .45s; }
+.vorschau:hover .vorschau-kopf { text-shadow: 0 0 3px #000, 0 0 6px #000, 0 1px 10px #000; }
+.vorschau:hover .vorschau-nr { color: #ffd98a; }
+.glut-flaeche { pointer-events: none; }
+.glut-funken { position: absolute; z-index: 2; left: 0; top: 0; pointer-events: none; }
 /* „kommt in Kürze“ */
 .status { position: absolute; z-index: 2; left: 18px; top: 52px; font-family: var(--schrift-titel); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
   color: var(--leise); background: var(--grund); border: 1px solid #3a3b3a; padding: 4px 10px; border-radius: 2px; transform: rotate(-2deg); box-shadow: 0 4px 12px rgba(0,0,0,.5); }

@@ -29,6 +29,8 @@ const EINSTELLUNGEN = {
 //   bild: Bildschirmfoto; fehlt es, zeigt die Seite die neutrale Karte
 //   bildHoch: true = das Bildschirmfoto ist im Hochformat (Handy hochkant)
 //   karte: Kartengrafik für die Startseite (fehlt sie, erscheint die neutrale Karte mit Schädel)
+//   bewegung: was die Kartengrafik tut, wenn die Maus darauf liegt: feuer, pegel, welle, zacken (weglassen = glühender Schädelring)
+//   glut: dazu das Bild mit nur den leuchtenden Teilen der Kartengrafik
 //   muster: Hintergrundbild hinter Text und Schildern der Karte (weglassen = schlichtes Dunkel)
 //   frueher: früherer Name, steht klein unter dem Namen (weglassen, wenn es keinen gibt)
 //   demoHinweis / probenHinweis: kurzer Hinweis, solange Demo oder Hörproben noch eine ältere Version zeigen
@@ -44,6 +46,8 @@ const PRODUKTE = [
     art: "Instrument + Programm + App",
     bild: "bilder/totmann-klangofen.webp",
     karte: "bilder/karte-klangofen.webp",
+    bewegung: "feuer",
+    glut: "bilder/glut-klangofen.webp",
     muster: "bilder/wabengitter.webp",
     kurz: "Analoger Synthesizer mit bissigem Filter – zweistimmig, einstimmig oder achtstimmig.",
     punkte: [
@@ -155,6 +159,8 @@ const PRODUKTE = [
     art: "Instrument + Programm + App",
     bild: "bilder/totmann-vakuum-voice.webp",
     karte: "bilder/karte-vakuum-voice.webp",
+    bewegung: "pegel",
+    glut: "bilder/glut-vakuum-voice.webp",
     kurz: "Sprechender Synthesizer: Vier Leseköpfe fahren durch vier Wörter – Englisch, Deutsch und Russisch.",
     punkte: [
       "4 Wörter mit bis zu 9 Buchstaben, jedes mit eigenem Lesekopf (LFO)",
@@ -228,6 +234,8 @@ const PRODUKTE = [
     art: "Instrument + Programm + App",
     bild: "bilder/totmann-drone-voice-synth.webp",
     karte: "bilder/karte-drone-voice-synth.webp",
+    bewegung: "welle",
+    glut: "bilder/glut-drone-voice-synth.webp",
     kurz: "Drone-Synthesizer mit drei Stimmen – eine helle und zwei tiefe – für Flächen und Klanglandschaften.",
     punkte: [
       "Klingt sofort, ganz ohne Noten",
@@ -267,6 +275,8 @@ const PRODUKTE = [
     art: "Instrument + Programm + App",
     bild: "bilder/totmann-fm.webp",
     karte: "bilder/karte-fm.webp",
+    bewegung: "zacken",
+    glut: "bilder/glut-fm.webp",
     kurz: "6-Operator-FM-Synthesizer und FM-Drum-Maschinen in einem Gerät.",
     punkte: [
       "6-Operator-FM mit 32 Algorithmen",

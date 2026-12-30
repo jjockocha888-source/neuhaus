@@ -49,7 +49,7 @@ const VORSCHAU_PUNKTE = 3; // so viele Stichpunkte zeigt die Vorschau
 function vorschauBauen(p) {
   const nr = String(PRODUKTE.indexOf(p) + 1).padStart(2, "0");
   return `
-    <a class="vorschau${p.id === "mixer" ? " breit" : ""}" href="${seiteVon(p)}" aria-label="${p.name} ansehen">
+    <a class="vorschau${p.id === "mixer" ? " breit" : ""}" href="${seiteVon(p)}" aria-label="${p.name} ansehen"${p.bewegung ? ` data-bewegung="${p.bewegung}"` : ""}${p.glut ? ` data-glut="${p.glut}"` : ""}>
       <img class="vorschau-karte" src="${p.karte || "bilder/karte-leer.webp"}" alt="" loading="lazy" decoding="async">
       ${p.bild ? `<img class="vorschau-bild${p.bildHoch ? " hoch" : ""}" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy" decoding="async">` : ""}
       <div class="vorschau-kopf"><span class="vorschau-nr">${nr}</span><span class="art${p.art.length > 28 ? " lang" : ""}">${p.art}</span></div>
