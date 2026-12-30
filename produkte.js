@@ -21,15 +21,15 @@ const EINSTELLUNGEN = {
 //   id:    kurzer Name für die Adresse der eigenen Seite (produkt.html?id=...) – nicht mehr ändern, sonst gehen Links kaputt
 //   preis: Zahl in Euro (ohne €-Zeichen) – nur das VST3-Plug-in; null = „Preis folgt“
 //   bundlePreis: Zahl in Euro für das Bundle (VST3 + Windows-Programm + Android-App)
-//   demo:  Dateiname im Ordner "downloads" (z. B. "Totmann_Klangofen_Demo.zip").
-//          Leer lassen ("") = Knopf zeigt „Demo folgt bald“.
+//   demos: die Demo-Dateien im Ordner "downloads", je Plattform { vst3, windows, android }
+//          Datei eingetragen = Knopf leuchtet orange und lädt; Plattform fehlt = dunkel, „bald verfügbar“.
+//          Stecken VST3 und Windows-Programm in derselben Datei, einfach beide Male denselben Namen eintragen.
+//          NUR DEMOS eintragen (Dateiname muss „Demo“ enthalten, sonst bleibt der Knopf dunkel).
+//          Vollversionen kommen nicht auf die Seite.
+//   keineDemo: Satz, warum es keine Demo gibt; ersetzt die Demo-Knöpfe auf der Instrument-Seite
 //   anleitung: PDF im Ordner "anleitungen"; leer lassen ("") = „Anleitung folgt bald“
 //   punkte:     die Eigenschaften (Liste, beliebig viele)
 //   hoerproben: je { titel, datei } – MP3 im Ordner "hoerproben"
-//   standalone / android: "bald"    = gibt es schon, Download folgt bald (noch kein Knopf)
-//                         "geplant" = noch nicht gebaut, Knopf zeigt „bald verfügbar“
-//                         später Dateiname im Ordner "downloads" = Download-Knopf wird aktiv
-//   demoAndroid: Android-Demo (APK) im Ordner "downloads"; gibt es keine Windows-Demo, wird sie zum Hauptknopf
 //   preisArt: wofür der Preis gilt (Standard "VST3-Plug-in"), z. B. "Android-App"
 //   status: kurzer Hinweis auf Karte und Seite, z. B. "kommt in Kürze" (weglassen, wenn nicht nötig)
 //   bild: Bildschirmfoto; fehlt es, zeigt die Seite die neutrale Karte
@@ -73,7 +73,7 @@ const PRODUKTE = [
     ],
     preis: 39,
     bundlePreis: 59,
-    demo: "Totmann_Klangofen_Demo.zip",
+    demos: { vst3: "Totmann_Klangofen_Demo.zip", windows: "Totmann_Klangofen_Demo.zip", android: "Totmann_Klangofen_Demo.apk" },
     anleitung: "anleitungen/Totmann_Klangofen_Anleitung.pdf",
     midi: {
       noten: "Noten mit Anschlagstärke; Pitch Bend für beide Oszillatoren, einstellbar von ±1 bis ±12 Halbtönen",
@@ -81,8 +81,6 @@ const PRODUKTE = [
       takt: "Arpeggiator und Modulation folgen auf Wunsch dem Songtempo",
       mixer: "Kanal 4",
     },
-    standalone: "bald",
-    android: "bald",
   },
   {
     id: "drum-machine",
@@ -112,15 +110,13 @@ const PRODUKTE = [
     ],
     preis: 49,
     bundlePreis: 69,
-    demo: "Totmann_Drum_Machine_Demo.zip",
+    demos: { vst3: "Totmann_Drum_Machine_Demo.zip", windows: "Totmann_Drum_Machine_Demo.zip", android: "Totmann_Drum_Machine_Demo.apk" },
     anleitung: "anleitungen/Totmann_Drum_Machine_Anleitung.pdf",
     midi: {
       noten: "Noten 36–51 spielen die Spuren 1–16 mit Anschlagstärke",
       takt: "Der Sequenzer folgt Tempo, Start/Stopp und Songposition der Musiksoftware",
       mixer: "Kanal 6",
     },
-    standalone: "bald",
-    android: "bald",
   },
   {
     id: "ukw-sampler",
@@ -153,8 +149,7 @@ const PRODUKTE = [
     ],
     preis: 59,
     bundlePreis: 79,
-    demo: "Totmann_SamplerSlicer_Demo.zip",
-    demoAndroid: "Totmann_SamplerSlicer_Demo.apk",
+    demos: { vst3: "Totmann_SamplerSlicer_Demo.zip", windows: "Totmann_SamplerSlicer_Demo.zip", android: "Totmann_SamplerSlicer_Demo.apk" },
     anleitung: "anleitungen/Totmann_SamplerSlicer_Anleitung.pdf",
     midi: {
       noten: "Noten mit Anschlagstärke, eigener Kanal für das Schlagzeug; Pitch Bend, Modulationsrad und Haltepedal",
@@ -163,8 +158,6 @@ const PRODUKTE = [
       ausgabe: "zuschaltbar: Noten auf Kanal 1, Hebel als CC 14–17, Taster als Noten 36–49 auf Kanal 16",
       mixer: "Kanal 3",
     },
-    standalone: "bald",
-    android: "bald",
   },
   {
     id: "vakuum-voice",
@@ -196,7 +189,7 @@ const PRODUKTE = [
     ],
     preis: 39,
     bundlePreis: 59,
-    demo: "Totmann_Vakuum_Voice_Synthesizer_Demo.zip",
+    demos: { vst3: "Totmann_Vakuum_Voice_Synthesizer_Demo.zip", windows: "Totmann_Vakuum_Voice_Synthesizer_Demo.zip", android: "Totmann_Vakuum_Voice_Synthesizer_Demo.apk" },
     probenHinweis: "aus Version 1.0",
     anleitung: "anleitungen/Totmann_Vakuum_Voice_Synthesizer_Anleitung.pdf",
     midi: {
@@ -204,8 +197,6 @@ const PRODUKTE = [
       takt: "Leseköpfe und Echo folgen auf Wunsch dem Songtempo",
       mixer: "Kanal 2",
     },
-    standalone: "bald",
-    android: "bald",
   },
   {
     id: "vakuum-synthesizer",
@@ -236,7 +227,7 @@ const PRODUKTE = [
     ],
     preis: 29,
     bundlePreis: 49,
-    demo: "Totmann_Vakuum_Synthesizer_Demo.zip",
+    demos: { vst3: "Totmann_Vakuum_Synthesizer_Demo.zip", windows: "Totmann_Vakuum_Synthesizer_Demo.zip", android: "Totmann_Vakuum_Synthesizer_Demo.apk" },
     anleitung: "anleitungen/Totmann_Vakuum_Synthesizer_Anleitung.pdf",
     midi: {
       noten: "einstimmig, die letzte Note hat Vorrang; Noten 0–6 lösen die 7 Akzentarten aus; Pitch Bend ±2 Halbtöne",
@@ -244,8 +235,6 @@ const PRODUKTE = [
       regler: "fast alle Regler über CC, Modulationsrad und Haltepedal; Programmwechsel 0–48 wählt die Klänge",
       mixer: "Kanal 1",
     },
-    standalone: "bald",
-    android: "bald",
   },
   {
     id: "drone-voice-synth",
@@ -276,7 +265,7 @@ const PRODUKTE = [
     ],
     preis: 29,
     bundlePreis: 49,
-    demo: "Totmann_Drone_Voice_Synth_Demo.zip",
+    demos: { vst3: "Totmann_Drone_Voice_Synth_Demo.zip", windows: "Totmann_Drone_Voice_Synth_Demo.zip", android: "Totmann_Drone_Voice_Synth_Demo.apk" },
     probenHinweis: "aus Version 1.0",
     anleitung: "anleitungen/Totmann_Drone_Voice_Synth_Anleitung.pdf",
     midi: {
@@ -286,8 +275,6 @@ const PRODUKTE = [
       takt: "Echo und Pendel folgen auf Wunsch dem Songtempo",
       mixer: "Kanal 7",
     },
-    standalone: "bald",
-    android: "bald",
   },
   {
     id: "fm-master-plug",
@@ -320,7 +307,7 @@ const PRODUKTE = [
     ],
     preis: 39,
     bundlePreis: 59,
-    demo: "Totmann_FM_Demo.zip",
+    demos: { vst3: "Totmann_FM_Demo.zip", windows: "Totmann_FM_Demo.zip", android: "Totmann_FM_Demo.apk" },
     anleitung: "anleitungen/Totmann_FM_Anleitung.pdf",
     midi: {
       noten: "Noten mit Anschlagstärke; Pitch Bend einstellbar von 0 bis 24 Halbtönen",
@@ -328,8 +315,6 @@ const PRODUKTE = [
       takt: "LFO, Arpeggiator und Delay folgen auf Wunsch dem Songtempo",
       mixer: "Kanal 8",
     },
-    standalone: "bald",
-    android: "bald",
   },
   {
     id: "master-plug",
@@ -360,14 +345,12 @@ const PRODUKTE = [
     ],
     preis: 29,
     bundlePreis: 49,
-    demo: "Totmann_Master_Plug_Demo.zip",
+    demos: { vst3: "Totmann_Master_Plug_Demo.zip", windows: "Totmann_Master_Plug_Demo.zip", android: "Totmann_Master_Plug_Demo.apk" },
     anleitung: "anleitungen/Totmann_Master_Plug_Anleitung.pdf",
     midi: {
       takt: "LFO und Delay folgen auf Wunsch dem Songtempo",
       mixer: "Kanal 5 – der Mixer startet den eingebauten Testklang",
     },
-    standalone: "bald",
-    android: "bald",
   },
   {
     id: "aetzwerk",
@@ -397,16 +380,13 @@ const PRODUKTE = [
       { titel: "Kettenfett: hart, mit Crunch", datei: "hoerproben/aetzwerk_5_kettenfett.mp3" },
     ],
     preis: null,
-    demo: "Totmann_Aetzwerk_Demo.zip",
-    demoAndroid: "Totmann_Aetzwerk_Demo.apk",
+    demos: { vst3: "Totmann_Aetzwerk_Demo.zip", windows: "Totmann_Aetzwerk_Demo.zip", android: "Totmann_Aetzwerk_Demo.apk" },
     demoHinweis: "Fassung 0.5.0. Windows: Setup-Datei für Programm und VST3-Plug-in. Sie ist noch nicht digital signiert, deshalb kann Windows beim Start warnen. In beiden Demos gibt es kein MIDI und kein Speichern.",
     anleitung: "anleitungen/Totmann_Aetzwerk_Anleitung.pdf",
     midi: {
       noten: "bei gestopptem Sequencer einstimmig spielbar; kräftiger Anschlag setzt einen Akzent, überlappende Noten gleiten (nur Vollversion)",
       takt: "Der Sequencer folgt Tempo und Songposition der Musiksoftware",
     },
-    standalone: "bald",
-    android: "bald",
   },
   {
     id: "bing-bong",
@@ -430,12 +410,9 @@ const PRODUKTE = [
       "Auf dem Handy: Weiterspielen bei ausgeschaltetem Bildschirm",
     ],
     preis: null,
-    demo: "Totmann_Bing_Bong_Demo.zip",
-    demoAndroid: "Totmann_Bing_Bong_Demo.apk",
-    demoHinweis: "Frühe Fassung 0.1.0. Windows: VST3-Plug-in, nimmt Noten an, gibt aber kein MIDI aus. Android: ganz ohne MIDI. In beiden Demos gibt es kein Speichern und keinen Export. <a href='downloads/Totmann_Bing_Bong_Lizenzen.txt' target='_blank' rel='noopener'>Lizenzhinweise</a>",
+    demos: { vst3: "Totmann_Bing_Bong_Demo.zip", android: "Totmann_Bing_Bong_Demo.apk" },
+    demoHinweis: "Windows: Fassung 0.3.0 als VST3-Plug-in mit 96 Klängen in 12 Bänken, 32 Rhythmen und 12 Presets; nimmt Noten an, gibt aber kein MIDI aus. Was sich bei den Buchsen geändert hat, steht in der Kurzanleitung in der ZIP-Datei. Android: Fassung 0.1.0, ganz ohne MIDI, die neue folgt. In beiden Demos gibt es kein Speichern und keinen Export. <a href='downloads/Totmann_Bing_Bong_Lizenzen.txt' target='_blank' rel='noopener'>Lizenzhinweise</a>",
     anleitung: "anleitungen/Totmann_Bing_Bong_Anleitung.pdf",
-    standalone: "bald",
-    android: "bald",
   },
   {
     id: "groovebox",
@@ -458,12 +435,9 @@ const PRODUKTE = [
       "Ohne Konto, Cloud oder Internet",
     ],
     preis: null,
-    demo: "Totmann_Groovebox_VST3_Demo.zip",
-    demoAndroid: "Totmann_Groovebox_Demo.apk",
+    demos: { vst3: "Totmann_Groovebox_VST3_Demo.zip", android: "Totmann_Groovebox_Demo.apk" },
     demoHinweis: "Frühe Fassung 0.11.1. Windows: VST3-Plug-in, folgt dem Takt der Musiksoftware. In beiden Demos gibt es kein MIDI, kein Speichern und keinen Export.",
     anleitung: "anleitungen/Totmann_Groovebox_Anleitung.pdf",
-    standalone: "bald",
-    android: "bald",
   },
   {
     id: "mangler",
@@ -487,12 +461,9 @@ const PRODUKTE = [
       "Auf dem Handy im Querformat: Regler antippen und wischen",
     ],
     preis: null,
-    demo: "Totmann_Mangler_Demo.zip",
-    demoAndroid: "Totmann_Mangler_Demo.apk",
+    demos: { vst3: "Totmann_Mangler_Demo.zip", windows: "Totmann_Mangler_Demo.zip", android: "Totmann_Mangler_Demo.apk" },
     demoHinweis: "Windows: Fassung 0.7.0 mit Setup-Datei für Programm und VST3-Plug-in. Sie ist noch nicht digital signiert, deshalb kann Windows beim Start warnen. Android: Fassung 0.6.0.",
     anleitung: "anleitungen/Totmann_Mangler_Anleitung.pdf",
-    standalone: "bald",
-    android: "bald",
   },
   {
     id: "mixer",
@@ -517,14 +488,13 @@ const PRODUKTE = [
     ],
     hoerproben: [],
     preis: null,
-    demo: "",
+    demos: {},
+    keineDemo: "Vom Mixer gibt es keine Demo: Die Demos kommen ohne MIDI, und der Mixer arbeitet nur mit MIDI.",
     anleitung: "",
     midi: {
       vst3: "gibt die Kanäle 1 bis 8 an die Musiksoftware aus und folgt deren Tempo",
       standalone: "steuert die Totmann-Programme per MIDI (über ein virtuelles MIDI-Kabel)",
       android: "steuert die Totmann-Apps direkt auf dem Gerät",
     },
-    standalone: "bald",
-    android: "bald",
   },
 ];

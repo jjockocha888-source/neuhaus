@@ -14,6 +14,44 @@ function seiteVon(p) {
   return "produkt.html?id=" + encodeURIComponent(p.id);
 }
 
+// ------------------------------------------------------------ Demos: was gibt es für welche Plattform?
+const PLATTFORMEN = [["vst3", "VST3", "VST3-Plug-in"], ["windows", "Windows", "Windows-Programm"], ["android", "Android", "Android-App"]];
+
+// Dateiname der Demo oder "" – nur Dateien mit „Demo“ im Namen, damit nie eine Vollversion auf die Seite gerät
+function demoDatei(p, plattform) {
+  const datei = (p.demos && p.demos[plattform]) || "";
+  return /demo/i.test(datei) ? datei : "";
+}
+function hatDemo(p) {
+  return PLATTFORMEN.some(([k]) => demoDatei(p, k));
+}
+
+// Startseite: kleine Schilder, orange = Demo zum Laden da, dunkel = noch nicht
+function schilderBauen(p) {
+  return `<div class="schilder">${PLATTFORMEN.map(([k, kurz]) => {
+    const da = demoDatei(p, k);
+    return `<span class="schild${da ? " da" : ""}">${kurz}<span class="nur-vorlesen">${da ? ": Demo verfügbar" : p.keineDemo ? ": keine Demo" : ": bald verfügbar"}</span></span>`;
+  }).join("")}</div>`;
+}
+
+// Instrument-Seite: eine Zeile je Plattform; dieselbe Datei für zwei Plattformen ergibt eine gemeinsame Zeile
+function demosBauen(p) {
+  if (p.keineDemo) return `<p class="demo-hinweis">${p.keineDemo}</p>`;
+  const zeilen = [];
+  PLATTFORMEN.forEach(([k, , name]) => {
+    const datei = demoDatei(p, k);
+    const gleiche = datei && zeilen.find((z) => z.datei === datei);
+    if (gleiche) gleiche.name += " + " + name; else zeilen.push({ name, datei });
+  });
+  return zeilen.map(({ name, datei }) => {
+    const apk = /\.apk$/i.test(datei);
+    return `<div class="fassung"><span class="fassung-name">${name}</span>
+      ${datei
+        ? `<a class="knopf haupt klein" href="downloads/${encodeURI(datei)}" download${apk ? ' type="application/vnd.android.package-archive"' : ""} aria-label="Demo laden: ${p.name}, ${name}">Demo laden${apk ? " (APK)" : ""}</a>`
+        : `<span class="knopf klein" aria-disabled="true">bald verfügbar</span>`}</div>`;
+  }).join("");
+}
+
 // ------------------------------------------------------------ Startseite: kleine, anklickbare Vorschau
 const VORSCHAU_PUNKTE = 3; // so viele Stichpunkte zeigt die Vorschau
 
@@ -30,6 +68,7 @@ function vorschauBauen(p) {
         <h3>${p.name}</h3>
         <p class="kurz">${p.kurz}</p>
         <ul>${p.punkte.slice(0, VORSCHAU_PUNKTE).map((x) => `<li>${x}</li>`).join("")}</ul>
+        ${schilderBauen(p)}
         <div class="vorschau-fuss">
           <span><span class="vorschau-preis">${preisText(p)}</span>${p.preis == null ? "" : ` <span class="preis-hinweis">geplant</span>`}</span>
           <span class="vorschau-mehr">Ansehen <span class="pfeil" aria-hidden="true">→</span></span>
@@ -40,17 +79,9 @@ function vorschauBauen(p) {
 
 // ------------------------------------------------------------ Instrument-Seite: alles zu einem Instrument
 function produktSeiteBauen(p) {
-  // Windows-Demo (ZIP) als Hauptknopf; gibt es nur eine Android-Demo (APK), wird sie zum Hauptknopf
-  const androidDemo = (klasse, text) => `<a class="knopf ${klasse}" href="downloads/${encodeURI(p.demoAndroid)}" download type="application/vnd.android.package-archive">${text}</a>`;
-  const demoKnopf = p.demo
-    ? `<a class="knopf haupt" href="downloads/${encodeURI(p.demo)}" download>Demo kostenlos laden</a>${p.demoAndroid ? androidDemo("neben", "Android-Demo (APK)") : ""}`
-    : p.demoAndroid
-      ? androidDemo("haupt", "Android-Demo kostenlos laden")
-      : `<span class="knopf haupt" aria-disabled="true" title="Die Demo-Fassung wird gerade vorbereitet">Demo folgt bald</span>`;
-
   const anleitungKnopf = p.anleitung
-    ? `<a class="knopf neben" href="${p.anleitung}" target="_blank" rel="noopener">Anleitung (PDF)</a>`
-    : `<span class="knopf neben" aria-disabled="true">Anleitung folgt bald</span>`;
+    ? `<a class="knopf haupt" href="${p.anleitung}" target="_blank" rel="noopener">Anleitung (PDF)</a>`
+    : `<span class="knopf" aria-disabled="true">Anleitung folgt bald</span>`;
 
   return `
     <a class="zurueck" href="index.html#plugins">← Alle Instrumente</a>
@@ -67,15 +98,14 @@ function produktSeiteBauen(p) {
           <span class="preis-hinweis"><b>${p.preisArt || "VST3-Plug-in"}</b> · ${p.preis == null ? "bald erhältlich" : EINSTELLUNGEN.preisHinweis}</span>
         </div>
         ${bundleBauen(p)}
-        <div class="knoepfe">
-          ${demoKnopf}
-          ${anleitungKnopf}
-        </div>
-        ${(p.demo || p.demoAndroid) && p.demoHinweis ? `<p class="demo-hinweis">${p.demoHinweis}</p>` : ""}
-        ${p.demoAndroid ? `<p class="demo-hinweis">Android: APK auf dem Handy öffnen und die Installation aus dieser Quelle erlauben.</p>` : ""}
         <div class="fassungen">
-          ${fassungBauen("Windows-Programm (Standalone)", p.standalone)}
-          ${fassungBauen("Android-App", p.android)}
+          <div class="hoerproben-titel">${p.keineDemo ? "Demo" : "Kostenlose Demo"}</div>
+          ${demosBauen(p)}
+        </div>
+        ${hatDemo(p) && p.demoHinweis ? `<p class="demo-hinweis">${p.demoHinweis}</p>` : ""}
+        ${demoDatei(p, "android") ? `<p class="demo-hinweis">Android: APK auf dem Handy öffnen und die Installation aus dieser Quelle erlauben.</p>` : ""}
+        <div class="knoepfe">
+          ${anleitungKnopf}
         </div>
       </div>
       ${tafelBauen("produkt-proben", hoerprobenBauen(p))}
@@ -140,18 +170,6 @@ function hoerprobenBauen(p) {
     </div>`;
 }
 
-// Standalone- und Android-Fassung: noch ohne klickbaren Knopf, nur mit Hinweis
-//   "bald" = gibt es schon, Download folgt · "geplant" = noch nicht gebaut, Knopf zeigt „bald verfügbar“ · Dateiname = Download-Knopf
-function fassungBauen(titel, wert) {
-  if (wert && wert !== "bald" && wert !== "geplant") {
-    return `<div class="fassung"><span class="fassung-name">${titel}</span>
-      <a class="knopf neben klein" href="downloads/${encodeURI(wert)}" download>Laden</a></div>`;
-  }
-  const hinweis = wert === "bald" ? "Download bald erhältlich" : "bald verfügbar";
-  return `<div class="fassung"><span class="fassung-name">${titel}</span>
-    <span class="knopf klein" aria-disabled="true">${hinweis}</span></div>`;
-}
-
 // ------------------------------------------------------------ welche Seite ist offen?
 const startRaster = document.getElementById("produkte");
 if (startRaster) {
@@ -166,7 +184,7 @@ if (produktBereich) {
   if (p) {
     document.title = p.name + " – Totmann Instruments";
     const beschreibung = document.querySelector('meta[name="description"]');
-    if (beschreibung) beschreibung.content = p.name + ": " + p.kurz + (p.demo || p.demoAndroid ? " Demo kostenlos." : "");
+    if (beschreibung) beschreibung.content = p.name + ": " + p.kurz + (hatDemo(p) ? " Demo kostenlos." : "");
     produktBereich.innerHTML = produktSeiteBauen(p);
     document.getElementById("weitere").innerHTML = PRODUKTE.filter((x) => x !== p).map(vorschauBauen).join("");
   } else {

@@ -162,7 +162,8 @@ a { color: var(--akzent); }
 .knopf.haupt:hover { background: #f0b552; }
 .knopf.neben { border-color: var(--linie); color: var(--text); background: transparent; }
 .knopf.neben:hover { border-color: var(--leise); }
-.knopf[aria-disabled="true"] { background: #2a2a2e; color: var(--leise); cursor: default; }
+/* noch nicht verfügbar: nimmt die Farbe des Hintergrunds an */
+.knopf[aria-disabled="true"] { background: transparent; border-color: var(--linie); color: var(--leise); cursor: default; }
 .knopf.klein { padding: 6px 12px; font-size: 12px; font-weight: 600; letter-spacing: .04em; border-radius: 3px; }
 
 /* Eigenschaften: etwas kompakter, weil es jetzt 10+ sind */
@@ -240,7 +241,7 @@ a { color: var(--akzent); }
 .vorschau:hover .vorschau-bild { transform: rotate(0deg) scale(1.02); }
 /* „kommt in Kürze“ */
 .status { position: absolute; z-index: 2; left: 18px; top: 52px; font-family: var(--schrift-titel); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
-  color: #1a1205; background: var(--akzent); padding: 4px 10px; border-radius: 2px; transform: rotate(-2deg); box-shadow: 0 4px 12px rgba(0,0,0,.5); }
+  color: var(--leise); background: var(--grund); border: 1px solid #3a3b3a; padding: 4px 10px; border-radius: 2px; transform: rotate(-2deg); box-shadow: 0 4px 12px rgba(0,0,0,.5); }
 .status-karte { display: none; }
 .status-seite { position: static; display: inline-block; align-self: flex-start; width: fit-content; margin: 6px 0 4px; }
 .vorschau:not(:has(.vorschau-bild)) .vorschau-inhalt { margin-top: -30px; }
@@ -250,7 +251,13 @@ a { color: var(--akzent); }
 .vorschau ul { margin: 0 0 14px; padding-left: 16px; font-size: 13px; line-height: 1.4; color: var(--leise); overflow-wrap: break-word; }
 .vorschau li { margin-bottom: 3px; }
 .vorschau li::marker { color: var(--akzent); }
-.vorschau-fuss { margin-top: auto; border-top: 1px solid rgba(236,235,232,.12); padding-top: 12px;
+/* Plattform-Schilder: orange = Demo zum Laden da, dunkel = noch nicht */
+.schilder { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 14px; }
+.schild { font-family: var(--schrift-titel); font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1;
+  padding: 6px 9px; border-radius: 3px; border: 1px solid #3a3b3a; color: var(--leise); }
+.schild.da { background: var(--akzent); border-color: var(--akzent); color: #1a1205; box-shadow: 0 0 12px rgba(227,162,59,.35); }
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.vorschau-fuss { border-top: 1px solid rgba(236,235,232,.12); padding-top: 12px;
   display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .vorschau-preis { font-family: var(--schrift-titel); font-size: 26px; font-weight: 500; color: var(--akzent); }
 .vorschau-mehr { font-family: var(--schrift-titel); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--text); white-space: nowrap;
@@ -326,7 +333,9 @@ a { color: var(--akzent); }
 .produkt-kasse .preiszeile { margin-top: 0; }
 .produkt-kasse .knoepfe .knopf { flex: 1 1 200px; }
 .produkt-kasse .bundle-rechts { margin-left: auto; }
-.produkt-kasse .fassungen, .produkt-kasse .fassung { flex: 1 0 auto; }
+.produkt-kasse .fassungen, .produkt-kasse .fassung { flex: 0 0 auto; }
+.produkt-kasse .fassung .knopf { min-width: 170px; }
+.produkt-kasse .fassung .knopf.haupt { box-shadow: 0 0 14px rgba(227,162,59,.3); }
 .produkt-raster ul.eigenschaften { margin: 6px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.5; }
 .produkt-raster ul.eigenschaften li { margin-bottom: 5px; break-inside: avoid; }
 .produkt-raster ul.eigenschaften li::marker { color: var(--akzent); }
