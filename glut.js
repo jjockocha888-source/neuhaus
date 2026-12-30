@@ -22,7 +22,7 @@
 precision highp float;
 varying vec2 v;
 uniform sampler2D bild, glut;
-uniform float t, k, art, v0, vh;   // Zeit, Stärke 0–1, Bewegungsart, Bildausschnitt
+uniform float t, k, art, v0, vh, ende;   // Zeit, Stärke 0–1, Bewegungsart, Bildausschnitt, 1 = vor dem Namen auslaufen
 float h(vec2 p){ p = fract(p*vec2(123.34, 345.45)); p += dot(p, p+34.345); return fract(p.x*p.y); }
 float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
   return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
@@ -84,7 +84,7 @@ void main(){
     float lauf = pow(.5 + .5*cos(win - t*2.2), 4.) + .8*pow(.5 + .5*cos(win + 2.4 + t*1.3), 7.);
     float glimm = smoothstep(.35, .7, w(q*.03 + vec2(0., t*.9)));
     neu = k*zone*hell*flamme(.10 + .85*lauf*(.3 + .9*glimm));
-    float s = clamp((800. - q.y)/330., 0., 1.);  // Flammen schlagen von unten hoch
+    float s = clamp((800. - 50.*ende - q.y)/330., 0., 1.);  // Flammen schlagen von unten hoch
     float quer = w(vec2(q.x*.018 + 40., q.y*.02 + t*2.1));
     float z = w(vec2(q.x*.032 + 1.1*quer, q.y*.011 + t*2.2));
     float zunge = smoothstep(.36 + .36*s, .72 + .36*s, z + .06);
@@ -92,7 +92,8 @@ void main(){
     neu += k*vec3(.10, .035, .0)*(1. - s);
   }
   neu *= 1. - k*.5*smoothstep(.24, .06, v.y);   // hinter der Kopfzeile ruhiger, damit sie lesbar bleibt
-  vec3 f = papier*(1. + k*.12) + neu;
+  neu *= 1. - k*ende*smoothstep(.76, .89, v.y);  // darunter steht der Name: dort bewegt sich nichts
+  vec3 f = papier*(1. + k*.12*(1. - ende*smoothstep(.76, .89, v.y))) + neu;
   f = mix(f, 1. - exp(-f*1.25), k*.45);
   gl_FragColor = vec4(f, 1.);
 }`;
@@ -114,7 +115,7 @@ void main(){
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(gl.getAttribLocation(programm, "p"), 2, gl.FLOAT, false, 0, 0);
   const wert = {};
-  ["bild", "glut", "t", "k", "art", "v0", "vh"].forEach((name) => { wert[name] = gl.getUniformLocation(programm, name); });
+  ["bild", "glut", "t", "k", "art", "v0", "vh", "ende"].forEach((name) => { wert[name] = gl.getUniformLocation(programm, name); });
   gl.uniform1i(wert.bild, 0); gl.uniform1i(wert.glut, 1);
 
   // Bilder erst laden, wenn eine Karte sie wirklich braucht; danach bleiben sie im Speicher
@@ -155,14 +156,16 @@ void main(){
     const sicht = Math.min(BILD_H, BILD_B*ho/br);
     gl.uniform1f(wert.vh, sicht/BILD_H); gl.uniform1f(wert.v0, LAGE*(BILD_H - sicht)/BILD_H);
     gl.uniform1f(wert.art, art);
+    const breit = k.matches("#produkte .breit"); // beim breiten Mixer steht die Grafik allein, ohne Text darauf
+    gl.uniform1f(wert.ende, breit ? 0 : 1);
+    funkenFlaeche.classList.toggle("frei", breit);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b || a);
     funkenFlaeche.width = br; funkenFlaeche.height = ho;
     funkenFlaeche.style.width = br + "px"; funkenFlaeche.style.height = ho + "px";
     funken = []; staerke = 0; vorher = performance.now();
     malen();
-    bild.after(flaeche);
-    k.append(funkenFlaeche);
+    bild.after(flaeche, funkenFlaeche); // beide liegen hinter Instrument und Schrift
     takt = requestAnimationFrame(runde);
   }
 
@@ -189,7 +192,7 @@ void main(){
     takt = requestAnimationFrame(runde);
   }
 
-  // Funken fliegen vor dem Instrument vorbei
+  // Funken steigen hinter dem Instrument auf
   function funkenMalen(dt) {
     const b = funkenFlaeche.width, ho = funkenFlaeche.height, viel = art === 0 ? 46 : 20;
     stift.clearRect(0, 0, b, ho);
