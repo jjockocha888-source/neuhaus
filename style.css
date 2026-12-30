@@ -220,10 +220,10 @@ body { overflow-x: clip; }
 #produkte .vorschau.breit .vorschau-inhalt { margin-top: 18px; max-width: 860px; }
 
 .vorschau {
-  container-type: inline-size; position: relative; overflow: hidden;
+  container-type: inline-size; position: relative; /* kein overflow: hidden, das Instrument darf beim Überfahren hinausragen */
   display: flex; flex-direction: column; text-decoration: none; color: var(--text);
   background: #131414; border: 1px solid var(--akzent-dunkel); border-radius: var(--radius);
-  transition: transform .25s, border-color .25s, box-shadow .25s;
+  transition: transform .25s, border-color .25s, box-shadow .25s, z-index 0s .45s;
 }
 /* Kartengrafik: Ring mit Schädel und Bernstein-Welle, unten weich ins Dunkel auslaufend */
 .vorschau-karte { display: block; width: 100%; aspect-ratio: 506 / 400; object-fit: cover; object-position: center 52%;
@@ -232,7 +232,8 @@ body { overflow-x: clip; }
 .vorschau:hover, .vorschau:focus-visible { transform: translateY(-4px); border-color: #ffc53d; outline: none;
   /* dicker gelber Rand als Schatten nach außen, damit in der Karte nichts verrutscht */
   box-shadow: 0 0 0 3px #ffc53d, 0 18px 40px rgba(0,0,0,.55); }
-.vorschau:hover .vorschau-karte { transform: scale(1.035); filter: saturate(1.1) brightness(1.05); }
+.vorschau-karte { border-radius: 5px 5px 0 0; }
+.vorschau:hover .vorschau-karte { filter: saturate(1.1) brightness(1.05); }
 .vorschau-kopf { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 16px 18px 0;
   text-shadow: 0 1px 8px rgba(0,0,0,.9); }
 .vorschau-nr { font-family: var(--schrift-titel); font-size: 26px; font-weight: 500; color: var(--akzent); line-height: 1; }
@@ -244,10 +245,10 @@ body { overflow-x: clip; }
   background: #0b0b0c; padding: 5px; border: 1px solid #3a3936; border-radius: 3px; box-shadow: 0 10px 26px rgba(0,0,0,.7); transform: rotate(-.6deg);
   transition: transform .3s; }
 .vorschau:hover .vorschau-bild { transform: rotate(0deg) scale(1.02); }
-/* Maus auf der Karte: das Instrument tritt etwas zurück, dahinter bewegt sich die Grafik (glut.js) */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .vorschau:not(.breit):hover .vorschau-bild:not(.hoch) { transform: rotate(0deg) scale(.86); box-shadow: 0 0 26px rgba(227,140,40,.5), 0 10px 26px rgba(0,0,0,.7); }
-  .vorschau:not(.breit):hover .vorschau-bild.hoch { transform: rotate(0deg) scale(.9); box-shadow: 0 0 26px rgba(227,140,40,.5), 0 10px 26px rgba(0,0,0,.7); }
+/* Maus auf der Karte: das Instrument wächst über Name und Kartenrand hinaus, dahinter bewegt sich die Grafik (glut.js) */
+.vorschau-bild { pointer-events: none; } /* der überstehende Teil fängt die Maus nicht ein */
+@media (hover: hover) {
+  .vorschau:hover, .vorschau:focus-visible { z-index: 5; transition: transform .25s, border-color .25s, box-shadow .25s, z-index 0s; }
 }
 .vorschau-bild { transition: transform .45s cubic-bezier(.2,.8,.3,1), box-shadow .45s; }
 .vorschau:hover .vorschau-kopf { text-shadow: 0 0 3px #000, 0 0 6px #000, 0 1px 10px #000; }
@@ -266,7 +267,7 @@ body { overflow-x: clip; }
 .vorschau-inhalt { flex: 1; margin-top: 0; position: relative; padding: 0 18px 18px; display: flex; flex-direction: column; }
 /* Muster hinter Text und Schildern (Eintrag „muster“ in produkte.js): abgedunkelt, damit die Schrift lesbar bleibt */
 .mit-muster { isolation: isolate; }
-.mit-muster::before { content: ""; position: absolute; z-index: -1; inset: -14px 0 0; pointer-events: none;
+.mit-muster::before { content: ""; border-radius: 0 0 5px 5px; position: absolute; z-index: -1; inset: -14px 0 0; pointer-events: none;
   background: linear-gradient(rgba(12,13,14,.42), rgba(12,13,14,.42)), var(--muster) center / cover no-repeat;
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 34px); mask-image: linear-gradient(180deg, transparent, #000 34px); }
 /* jede zweite Karte gespiegelt, damit das Gitter nicht überall gleich aussieht */
@@ -275,8 +276,11 @@ body { overflow-x: clip; }
 /* breiter Mixer: Gitter über die ganze Höhe bis zum rechten Rand, links weich aus dem Schädelbild heraus */
 @media (min-width: 721px) {
   #produkte .breit .vorschau-kopf { position: relative; z-index: 1; }
-  #produkte .breit .mit-muster::before { inset: -90px calc(-1 * (min(43cqw, 420px) + 34px)) 0 -20px;
+  #produkte .breit .mit-muster::before { content: none; }
+  #produkte .breit::before { content: ""; position: absolute; inset: 0 0 0 calc(max(220px, 24%) - 20px); border-radius: 0 5px 5px 0; pointer-events: none;
+    background: linear-gradient(rgba(12,13,14,.42), rgba(12,13,14,.42)), var(--muster) center / cover no-repeat;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 110px); mask-image: linear-gradient(90deg, transparent, #000 110px); }
+  #produkte .breit .vorschau-karte { border-radius: 5px 0 0 5px; }
 }
 .mit-muster h3, .mit-muster .kurz, .mit-muster ul, .mit-muster .vorschau-fuss { text-shadow: 0 0 3px #0b0c0d, 0 0 7px #0b0c0d, 0 0 12px #0b0c0d; }
 .vorschau .mit-muster .kurz { color: #e2e0db; }
@@ -469,4 +473,32 @@ body { overflow-x: clip; }
   .kopf nav a { letter-spacing: .05em; font-size: 12.5px; }
   .raster { grid-template-columns: 1fr; }
   .fuss .breite { grid-template-columns: 1fr; }
+}
+
+/* Instrument beim Überfahren groß: Das Bild liegt schon in voller Größe da und wird nur in Ruhe verkleinert.
+   So ist es unter der Maus unskaliert und ganz scharf. --gross = Vergrößerung, --w = Breite in Ruhe, --h = Höhe in Ruhe */
+@media (hover: hover) {
+  #produkte .vorschau:not(.breit), #weitere .vorschau { --gross: 1.24; }
+  @media (max-width: 1180px) { #produkte .vorschau:not(.breit) { --gross: 1.12; } }
+  @media (max-width: 1100px) { #weitere .vorschau { --gross: 1.12; } }
+  #produkte .vorschau:not(.breit) .vorschau-bild, #weitere .vorschau.vorschau.vorschau .vorschau-bild {
+    --w: calc(100cqw - 36px); --h: calc(var(--w) * .5625); --mehr: calc((var(--gross) - 1) / 2);
+    flex: none; max-width: none; width: calc(var(--w) * var(--gross)); padding: 6px;
+    margin: calc(54px - var(--h) * var(--mehr)) calc(18px - var(--w) * var(--mehr)) calc(18px - var(--h) * var(--mehr));
+    transform: rotate(-.6deg) scale(calc(1 / var(--gross))); }
+  #produkte .vorschau:not(.breit) .vorschau-bild.hoch, #weitere .vorschau.vorschau.vorschau .vorschau-bild.hoch {
+    --gross: 1.16; --h: calc(var(--w) * 1.25); transform-origin: 50% 12%;
+    margin-top: calc(54px - var(--h) * (var(--gross) - 1) * .12); margin-bottom: calc(18px - var(--h) * (var(--gross) - 1) * .88); }
+  #produkte .vorschau:is(:hover, :focus-visible) .vorschau-bild, #weitere .vorschau.vorschau:is(:hover, :focus-visible) .vorschau-bild {
+    transform: none; box-shadow: 0 0 18px rgba(227,140,40,.55), 0 4px 12px rgba(0,0,0,.6); }
+  /* Nummernzeile und Name machen dem großen Instrument Platz */
+  .vorschau-kopf, .vorschau h3 { transition: transform .45s cubic-bezier(.2,.8,.3,1); }
+  .vorschau:not(#produkte .breit):is(:hover, :focus-visible) .vorschau-kopf { transform: translateY(-7px); }
+  .vorschau:not(#produkte .breit):is(:hover, :focus-visible):not(:has(.hoch)) h3 { transform: translateY(6px); }
+}
+/* breiter Mixer: ebenso, wächst nach beiden Seiten */
+@media (hover: hover) and (min-width: 721px) {
+  #produkte .vorschau.breit .vorschau-bild { --w: min(32%, 420px); max-width: none; width: calc(var(--w) * 1.17); right: calc(22px - var(--w) * .092);
+    top: 0; bottom: 0; margin: auto 0; padding: 6px; transform-origin: 46% 50%; transform: rotate(-.6deg) scale(.8547); }
+  #produkte .vorschau.breit:is(:hover, :focus-visible) .vorschau-bild { transform: none; }
 }

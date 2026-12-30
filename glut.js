@@ -91,7 +91,7 @@ void main(){
     neu += k*flamme(zunge*zunge)*.9*(1. - .6*s);
     neu += k*vec3(.10, .035, .0)*(1. - s);
   }
-  neu *= 1. - k*.5*smoothstep(.24, .06, v.y);   // hinter der Kopfzeile ruhiger, damit sie lesbar bleibt
+  neu *= 1. - k*.35*smoothstep(.24, .06, v.y);   // hinter der Kopfzeile ruhiger, damit sie lesbar bleibt
   neu *= 1. - k*ende*smoothstep(.76, .89, v.y);  // darunter steht der Name: dort bewegt sich nichts
   vec3 f = papier*(1. + k*.12*(1. - ende*smoothstep(.76, .89, v.y))) + neu;
   f = mix(f, 1. - exp(-f*1.25), k*.45);
