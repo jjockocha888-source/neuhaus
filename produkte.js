@@ -12,6 +12,9 @@ const EINSTELLUNGEN = {
 
   // Steht bei jedem Instrument anstelle eines Preises.
   verkaufsHinweis: "Preise folgen",
+
+  // Hintergrundbild hinter Text und Schildern aller Karten ("" = schlichtes Dunkel)
+  kartenMuster: "bilder/wabengitter.webp",
 };
 
 // Jedes Plug-in ist ein Block { ... }.
@@ -31,7 +34,7 @@ const EINSTELLUNGEN = {
 //   karte: Kartengrafik für die Startseite (fehlt sie, erscheint die neutrale Karte mit Schädel)
 //   bewegung: was die Kartengrafik tut, wenn die Maus darauf liegt: feuer, pegel, welle, zacken (weglassen = glühender Schädelring)
 //   glut: dazu das Bild mit nur den leuchtenden Teilen der Kartengrafik
-//   muster: Hintergrundbild hinter Text und Schildern der Karte (weglassen = schlichtes Dunkel)
+//   muster: eigenes Hintergrundbild nur für diese Karte (weglassen = kartenMuster aus den EINSTELLUNGEN)
 //   frueher: früherer Name, steht klein unter dem Namen (weglassen, wenn es keinen gibt)
 //   demoHinweis / probenHinweis: kurzer Hinweis, solange Demo oder Hörproben noch eine ältere Version zeigen
 //         – nach dem Austausch der Dateien die Zeile löschen
@@ -48,7 +51,6 @@ const PRODUKTE = [
     karte: "bilder/karte-klangofen.webp",
     bewegung: "feuer",
     glut: "bilder/glut-klangofen.webp",
-    muster: "bilder/wabengitter.webp",
     kurz: "Analoger Synthesizer mit bissigem Filter – zweistimmig, einstimmig oder achtstimmig.",
     punkte: [
       "2 Oszillatoren mit je 4 Wellenformen und analogem Driften",

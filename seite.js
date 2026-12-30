@@ -47,6 +47,7 @@ function demosBauen(p) {
 const VORSCHAU_PUNKTE = 3; // so viele Stichpunkte zeigt die Vorschau
 
 function vorschauBauen(p) {
+  const muster = p.muster ?? EINSTELLUNGEN.kartenMuster;
   const nr = String(PRODUKTE.indexOf(p) + 1).padStart(2, "0");
   return `
     <a class="vorschau${p.id === "mixer" ? " breit" : ""}" href="${seiteVon(p)}" aria-label="${p.name} ansehen"${p.bewegung ? ` data-bewegung="${p.bewegung}"` : ""}${p.glut ? ` data-glut="${p.glut}"` : ""}>
@@ -54,7 +55,7 @@ function vorschauBauen(p) {
       ${p.bild ? `<img class="vorschau-bild${p.bildHoch ? " hoch" : ""}" src="${p.bild}" alt="Oberfläche von ${p.name}" loading="lazy" decoding="async">` : ""}
       <div class="vorschau-kopf"><span class="vorschau-nr">${nr}</span><span class="art${p.art.length > 28 ? " lang" : ""}">${p.art}</span></div>
       ${p.status ? `<span class="status">${p.status}</span>` : ""}
-      <div class="vorschau-inhalt${p.muster ? " mit-muster" : ""}"${p.muster ? ` style="--muster:url('${p.muster}')"` : ""}>
+      <div class="vorschau-inhalt${muster ? " mit-muster" : ""}"${muster ? ` style="--muster:url('${muster}')"` : ""}>
         ${p.status ? `<span class="status status-karte">${p.status}</span>` : ""}
         <h3>${p.name}</h3>
         <p class="kurz">${p.kurz}</p>

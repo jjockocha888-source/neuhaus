@@ -269,6 +269,15 @@ body { overflow-x: clip; }
 .mit-muster::before { content: ""; position: absolute; z-index: -1; inset: -14px 0 0; pointer-events: none;
   background: linear-gradient(rgba(12,13,14,.42), rgba(12,13,14,.42)), var(--muster) center / cover no-repeat;
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 34px); mask-image: linear-gradient(180deg, transparent, #000 34px); }
+/* jede zweite Karte gespiegelt, damit das Gitter nicht überall gleich aussieht */
+.vorschau:nth-child(even) .mit-muster::before { transform: scaleX(-1); }
+.mit-muster .schild:not(.da) { background: #131414; }
+/* breiter Mixer: Gitter über die ganze Höhe bis zum rechten Rand, links weich aus dem Schädelbild heraus */
+@media (min-width: 721px) {
+  #produkte .breit .vorschau-kopf { position: relative; z-index: 1; }
+  #produkte .breit .mit-muster::before { inset: -90px calc(-1 * (min(43cqw, 420px) + 34px)) 0 -20px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 110px); mask-image: linear-gradient(90deg, transparent, #000 110px); }
+}
 .mit-muster h3, .mit-muster .kurz, .mit-muster ul, .mit-muster .vorschau-fuss { text-shadow: 0 0 3px #0b0c0d, 0 0 7px #0b0c0d, 0 0 12px #0b0c0d; }
 .vorschau .mit-muster .kurz { color: #e2e0db; }
 .vorschau .mit-muster ul { color: #cfcdc8; }
