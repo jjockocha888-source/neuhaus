@@ -6,6 +6,8 @@ function seiteVon(p) {
 }
 
 // ------------------------------------------------------------ Demos: was gibt es für welche Plattform?
+// Die Demo-Dateien liegen im GitHub-Release „demos“, dort wird jeder Download gezählt
+const DEMO_BASIS = "https://github.com/jjockocha888-source/neuhaus/releases/download/demos/";
 const PLATTFORMEN = [["vst3", "VST3", "VST3-Plug-in"], ["windows", "Windows", "Windows-Programm"], ["android", "Android", "Android-App"]];
 
 // Dateiname der Demo oder "" – nur Dateien mit „Demo“ im Namen, damit nie eine Vollversion auf die Seite gerät
@@ -38,7 +40,7 @@ function demosBauen(p) {
     const apk = /\.apk$/i.test(datei);
     return `<div class="fassung"><span class="fassung-name">${name}</span>
       ${datei
-        ? `<a class="knopf haupt klein" href="downloads/${encodeURI(datei)}" download${apk ? ' type="application/vnd.android.package-archive"' : ""} aria-label="Demo laden: ${p.name}, ${name}">Demo laden${apk ? " (APK)" : ""}</a>`
+        ? `<a class="knopf haupt klein" href="${DEMO_BASIS}${encodeURIComponent(datei)}" download${apk ? ' type="application/vnd.android.package-archive"' : ""} aria-label="Demo laden: ${p.name}, ${name}">Demo laden${apk ? " (APK)" : ""}</a>`
         : `<span class="knopf klein" aria-disabled="true">bald verfügbar</span>`}</div>`;
   }).join("");
 }
